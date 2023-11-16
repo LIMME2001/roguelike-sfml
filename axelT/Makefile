@@ -2,7 +2,7 @@ CC=g++
 CCFLAGS=-std=c++17 -Wall -Wextra
 LDFLAGS=-lsfml-window -lsfml-graphics -lsfml-system
 
-SRCS := omegatroll.cc
+SRCS := move.cc omegatroll.cc
 
 outs := $(patsubst %.cc,%,$(SRCS))
 
