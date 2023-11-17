@@ -1,22 +1,63 @@
-CC=g++
-CCFLAGS=-std=c++17 -Wall -Wextra
-LDFLAGS=-lsfml-window -lsfml-graphics -lsfml-system
+#
+# Makefile
+#
 
-SRCS := move.cc omegatroll.cc drawtime.cc
+# Folders
+SRC = src
 
-outs := $(patsubst %.cc,%,$(SRCS))
+# this is the directory I will compile from (i.e. the argument to -I)
+IDIR := include
 
-all: $(outs)
-	
-drawtime: drawtime.cc
-	$(CC) $(CCFLAGS) $< -o $@ $(LDFLAGS)
+# all object files will be put here
+OBJDIR := objdir
 
-move: move.cc
-	$(CC) $(CCFLAGS) $< -o $@ $(LDFLAGS)
+# Compiler (g++)
+CCC = g++
 
-omegatroll: omegatroll.cc
-	$(CC) $(CCFLAGS) $< -o $@ $(LDFLAGS)
+# Compiling flags
+CCFLAGS = -std=c++17 -Wall -Wextra 
 
+LDFLAGS = -lsfml-window -lsfml-graphics -lsfml-system
+
+# file which contains the main function
+#MAINFILE := main.cpp
+
+# Object modules
+OBJECTS =  $(OBJDIR)/drawtime.o  $(OBJDIR)/move.o  $(OBJDIR)/omegatroll.o
+EXECS = $(patsubst objdir/%.o,%,$(OBJECTS))
+# Main objetics - created with 'make' or 'make main'.
+#main: $(OBJECTS) Makefile 
+#	$(CCC) -I$(IDIR) $(CCFLAGS) -o main $(OBJECTS) $(LDFLAGS)
+
+all: move drawtime omegatroll
+
+drawtime: $(OBJDIR)/drawtime.o
+	$(CCC) $(OBJDIR)/drawtime.o -o $@ $(LDFLAGS)
+
+move: $(OBJDIR)/move.o
+	$(CCC) $(OBJDIR)/move.o -o $@ $(LDFLAGS)
+
+omegatroll: $(OBJDIR)/omegatroll.o
+	$(CCC) $(OBJDIR)/omegatroll.o -o $@ $(LDFLAGS)
+
+# Part objectives
+$(OBJDIR)/drawtime.o: $(SRC)/drawtime.cc dir
+	@$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/drawtime.cc -o $(OBJDIR)/drawtime.o
+
+$(OBJDIR)/move.o: $(SRC)/move.cc dir
+	@$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/move.cc -o $(OBJDIR)/move.o
+
+$(OBJDIR)/omegatroll.o: $(SRC)/omegatroll.cc dir
+	@$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/omegatroll.cc -o $(OBJDIR)/omegatroll.o
+
+dir:
+	@mkdir -p $(OBJDIR)
+
+# 'make clean' removes object files and memory dumps.
 clean:
-	rm -f $(outs)
+	rm -rf $(OBJDIR)/*.o *.gch core
+
+# 'make zap' also removes the executable and backup files.
+zap: clean
+	rm -rf $(EXECS) *~
 

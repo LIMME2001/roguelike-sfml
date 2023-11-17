@@ -10,7 +10,8 @@ int main()
 	// Text stuff
 	sf::Font font;
 	sf::Text text;
-	font.loadFromFile("RubikPixels-Regular.ttf");
+	std::string FONT_DIR{"resources/fonts/"};
+	font.loadFromFile(FONT_DIR + "RubikPixels-Regular.ttf");
 	text.setFont(font);
 	text.setCharacterSize(69);
 	text.setFillColor(sf::Color::Blue);
