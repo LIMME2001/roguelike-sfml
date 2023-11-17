@@ -31,6 +31,9 @@ EXECS = $(patsubst objdir/%.o,%,$(OBJECTS))
 
 all: move drawtime omegatroll
 
+shootcircle: $(OBJDIR)/shootcircle.o
+	$(CCC) $(OBJDIR)/shootcircle.o -o $@ $(LDFLAGS)
+
 drawtime: $(OBJDIR)/drawtime.o
 	$(CCC) $(OBJDIR)/drawtime.o -o $@ $(LDFLAGS)
 
@@ -41,6 +44,9 @@ omegatroll: $(OBJDIR)/omegatroll.o
 	$(CCC) $(OBJDIR)/omegatroll.o -o $@ $(LDFLAGS)
 
 # Part objectives
+$(OBJDIR)/shootcircle.o: $(SRC)/shootcircle.cc dir
+	@$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/shootcircle.cc -o $(OBJDIR)/shootcircle.o
+
 $(OBJDIR)/drawtime.o: $(SRC)/drawtime.cc dir
 	@$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/drawtime.cc -o $(OBJDIR)/drawtime.o
 
