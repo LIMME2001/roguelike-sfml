@@ -9,26 +9,27 @@ private:
 	sf::CircleShape circle;
 	sf::Vector2f vel;
 	float radius;
+	float speed;
 public:
 	Circle(sf::Vector2i start_pos, sf::Vector2i end_pos)
 	{
 		// Calculate normalized velocity
 		sf::Vector2i dir = end_pos - start_pos;
 		float length = std::sqrt(std::pow(dir.x, 2) + std::pow(dir.y, 2));
-		int speed{10};
-		vel = sf::Vector2f(speed * dir.x / length, speed * dir.y / length);
+		vel = sf::Vector2f(dir.x / length, dir.y / length);
 
 		// Set circle settings
 		radius = 15.0f;
+		speed = 500;
 		circle.setRadius(radius);
 		circle.setOrigin(circle.getRadius(), circle.getRadius());
 		circle.setFillColor(sf::Color::Red);
 		circle.setPosition(400, 300);
 	}
 
-	void move()
+	void move(float delta_t)
 	{
-		circle.move(vel);
+		circle.move(vel * delta_t * speed);
 		sf::Vector2f pos{circle.getPosition()};
 		if (pos.x < radius)
 		{
@@ -106,10 +107,10 @@ int main()
 		}
 
 		// Move circles
-		float delta_t = 1 / clock.restart().asSeconds();
+		float delta_t = clock.restart().asSeconds();
 		for (Circle* circle : circles)
 		{
-			circle->move();
+			circle->move(delta_t);
 		}
 
 		// Remove circles outside
@@ -125,7 +126,7 @@ int main()
 		{
 			circle->draw(window);
 		}
-		fps.setString(std::to_string(delta_t) + "fps");
+		fps.setString(std::to_string(1 / delta_t) + "fps");
 		window.draw(fps);
 		window.display();
 	}
