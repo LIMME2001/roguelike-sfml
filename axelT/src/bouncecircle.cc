@@ -80,6 +80,7 @@ int main()
 
 	// Clock
 	sf::Clock clock;
+	sf::Clock updateFps;
 	sf::Font font;
 	font.loadFromFile("resources/fonts/Roboto-Thin.ttf");
 	sf::Text fps{"xx", font};
@@ -126,7 +127,11 @@ int main()
 		{
 			circle->draw(window);
 		}
-		fps.setString(std::to_string(1 / delta_t) + "fps");
+		if (updateFps.getElapsedTime().asSeconds() > 1)
+		{
+			fps.setString(std::to_string((int)(1 / delta_t)) + "fps");
+			updateFps.restart();
+		}
 		window.draw(fps);
 		window.display();
 	}
