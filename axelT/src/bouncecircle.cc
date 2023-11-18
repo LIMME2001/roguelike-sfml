@@ -1,0 +1,121 @@
+#include <SFML/Graphics.hpp>
+#include <cmath>
+#include <iostream>
+#include <vector>
+
+class Circle
+{
+private:
+	sf::CircleShape circle;
+	sf::Vector2f vel;
+	float radius;
+public:
+	Circle(sf::Vector2i start_pos, sf::Vector2i end_pos)
+	{
+		// Calculate normalized velocity
+		sf::Vector2i dir = end_pos - start_pos;
+		float length = std::sqrt(std::pow(dir.x, 2) + std::pow(dir.y, 2));
+		int speed{10};
+		vel = sf::Vector2f(speed * dir.x / length, speed * dir.y / length);
+
+		// Set circle settings
+		radius = 15.0f;
+		circle.setRadius(radius);
+		circle.setOrigin(circle.getRadius(), circle.getRadius());
+		circle.setFillColor(sf::Color::Red);
+		circle.setPosition(400, 300);
+	}
+
+	void move()
+	{
+		circle.move(vel);
+		sf::Vector2f pos{circle.getPosition()};
+		if (pos.x < radius)
+		{
+			circle.setPosition(radius, pos.y);
+			vel.x *= -1;
+		}
+		if (pos.y < radius)
+		{
+			circle.setPosition(pos.x, radius);
+			vel.y *= -1;
+		}
+		if (pos.x > (800 - radius))
+		{
+			circle.setPosition(800 - radius, pos.y);
+			vel.x *= -1;
+		}
+		if (pos.y > (600 - radius))
+		{
+			circle.setPosition(pos.x, 600 - radius);
+			vel.y *= -1;
+		}
+	}
+
+	void draw(sf::RenderWindow& window)
+	{
+		window.draw(circle);
+	}
+
+	bool is_outside()
+	{
+		sf::Vector2f pos{circle.getPosition()};
+		return (pos.x < -radius || pos.x > 800 + radius || pos.y < -radius || pos.y > 600 + radius);
+	}
+};
+
+int main()
+{
+	// Initialize random seed
+	srand(time(NULL));
+
+	// Window
+	sf::RenderWindow window(sf::VideoMode(800, 600), "SFML window");
+	window.setFramerateLimit(60);
+
+	// circle vector
+	std::vector<Circle*> circles{};
+	sf::Vector2i center{400, 300};
+
+	while (window.isOpen())
+	{
+		// Event processing
+		sf::Event event;
+		while (window.pollEvent(event))
+		{
+			if (event.type == sf::Event::Closed)
+			{
+				window.close();
+			}
+
+			if (event.type == sf::Event::MouseButtonPressed)
+			{
+				sf::Vector2i mouse_pos = sf::Mouse::getPosition(window);
+				circles.push_back(new Circle(center, mouse_pos));
+			}
+		}
+
+		// Move circles
+		for (Circle* circle : circles)
+		{
+			circle->move();
+		}
+
+		// Remove circles outside
+		for (auto it = circles.begin(); it < circles.end(); ++it)
+		{
+			if ((*it)->is_outside())
+				circles.erase(it);
+		}
+
+		// Draw
+		window.clear();
+		for (Circle* circle : circles)
+		{
+			circle->draw(window);
+		}
+		window.display();
+	}
+
+	return 0;
+}
