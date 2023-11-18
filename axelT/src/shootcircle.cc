@@ -1,11 +1,14 @@
 #include <SFML/Graphics.hpp>
 #include <cmath>
+#include <iostream>
+#include <vector>
 
 class Circle
 {
 private:
 	sf::CircleShape circle;
 	sf::Vector2f vel;
+	float radius;
 public:
 	Circle(sf::Vector2i start_pos, sf::Vector2i end_pos)
 	{
@@ -16,7 +19,8 @@ public:
 		vel = sf::Vector2f(speed * dir.x / length, speed * dir.y / length);
 
 		// Set circle settings
-		circle.setRadius(15.0f);
+		radius = 15.0f;
+		circle.setRadius(radius);
 		circle.setOrigin(circle.getRadius(), circle.getRadius());
 		circle.setFillColor(sf::Color::Red);
 		circle.setPosition(400, 300);
@@ -30,6 +34,12 @@ public:
 	void draw(sf::RenderWindow& window)
 	{
 		window.draw(circle);
+	}
+
+	bool is_outside()
+	{
+		sf::Vector2f pos{circle.getPosition()};
+		return (pos.x < -radius || pos.x > 800 + radius || pos.y < -radius || pos.y > 600 + radius);
 	}
 };
 
@@ -68,6 +78,13 @@ int main()
 		for (Circle* circle : circles)
 		{
 			circle->move();
+		}
+
+		// Remove circles outside
+		for (auto it = circles.begin(); it < circles.end(); ++it)
+		{
+			if ((*it)->is_outside())
+				circles.erase(it);
 		}
 
 		// Draw
