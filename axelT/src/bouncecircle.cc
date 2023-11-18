@@ -71,11 +71,21 @@ int main()
 
 	// Window
 	sf::RenderWindow window(sf::VideoMode(800, 600), "SFML window");
-	window.setFramerateLimit(60);
+	//window.setFramerateLimit(60);
 
 	// circle vector
 	std::vector<Circle*> circles{};
 	sf::Vector2i center{400, 300};
+
+	// Clock
+	sf::Clock clock;
+	sf::Font font;
+	font.loadFromFile("resources/fonts/Roboto-Thin.ttf");
+	sf::Text fps{"xx", font};
+	fps.setCharacterSize(30);
+	//fps.setFillColor(sf::Color);
+	//fps.setOrigin();
+	//fps.setPosition();
 
 	while (window.isOpen())
 	{
@@ -96,6 +106,7 @@ int main()
 		}
 
 		// Move circles
+		float delta_t = 1 / clock.restart().asSeconds();
 		for (Circle* circle : circles)
 		{
 			circle->move();
@@ -114,6 +125,8 @@ int main()
 		{
 			circle->draw(window);
 		}
+		fps.setString(std::to_string(delta_t) + "fps");
+		window.draw(fps);
 		window.display();
 	}
 
