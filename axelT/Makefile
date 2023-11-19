@@ -29,7 +29,10 @@ EXECS = $(patsubst objdir/%.o,%,$(OBJECTS))
 #main: $(OBJECTS) Makefile 
 #	$(CCC) -I$(IDIR) $(CCFLAGS) -o main $(OBJECTS) $(LDFLAGS)
 
-all: move drawtime omegatroll shootcircle bouncecircle
+all: move drawtime omegatroll shootcircle bouncecircle bouncesprite
+
+bouncesprite: $(OBJDIR)/bouncesprite.o
+	$(CCC) $(OBJDIR)/bouncesprite.o -o $@ $(LDFLAGS)
 
 bouncecircle: $(OBJDIR)/bouncecircle.o
 	$(CCC) $(OBJDIR)/bouncecircle.o -o $@ $(LDFLAGS)
@@ -47,6 +50,9 @@ omegatroll: $(OBJDIR)/omegatroll.o
 	$(CCC) $(OBJDIR)/omegatroll.o -o $@ $(LDFLAGS)
 
 # Part objectives
+$(OBJDIR)/bouncesprite.o: $(SRC)/bouncesprite.cc dir
+	@$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/bouncesprite.cc -o $(OBJDIR)/bouncesprite.o
+
 $(OBJDIR)/bouncecircle.o: $(SRC)/bouncecircle.cc dir
 	@$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/bouncecircle.cc -o $(OBJDIR)/bouncecircle.o
 
