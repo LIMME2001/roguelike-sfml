@@ -2,11 +2,22 @@
 #include "Game.h"
 #include <chrono>
 #include <vector>
+#include <iostream>
+
 
 Game::Game(): game_font{}, game_text{}
 {
 	setup_text(game_font, game_text, sf::Color::Red, "This is the game state!");
 }
+
+void Game::spawn_runner() {
+	int seconds;
+	seconds = time.getElapsedTime().asSeconds();
+	std::cout << seconds << std::endl;
+}
+
+
+
 
 void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWindow& window)
 {
@@ -35,6 +46,9 @@ void Game::update()
 		element->update();
     }
 	*/
+	Game::spawn_runner();
+	//Game::spawn_runner();
+
 }
 
 
