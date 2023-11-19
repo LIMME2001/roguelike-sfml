@@ -19,7 +19,7 @@ CCFLAGS=-std=c++17 -Wall -Wextra
 LDFLAGS=-lsfml-window -lsfml-graphics -lsfml-system
 
 # Object modules
-OBJECTS =  $(OBJDIR)/Dynamic.o  $(OBJDIR)/Game.o  $(OBJDIR)/main.o  $(OBJDIR)/Menu.o $(OBJDIR)/State.o 
+OBJECTS =  $(OBJDIR)/Dynamic.o  $(OBJDIR)/Game.o  $(OBJDIR)/main.o  $(OBJDIR)/Menu.o $(OBJDIR)/State.o $(OBJDIR)/Element.o 
 #$(OBJDIR)/Player.o
 
 # Main objetice - created with 'make' or 'make main'.
@@ -38,6 +38,9 @@ $(OBJDIR)/main.o:  $(SRC)/main.cc dir
 
 $(OBJDIR)/Menu.o:  $(SRC)/Menu.cc dir
 	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/Menu.cc -o $(OBJDIR)/Menu.o
+
+$(OBJDIR)/Element.o:  $(SRC)/Element.cc dir
+	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/Element.cc -o $(OBJDIR)/Element.o
 
 #$(OBJDIR)/Player.o:  $(SRC)/Player.cc dir
 #	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/Player.cc -o $(OBJDIR)/Player.o

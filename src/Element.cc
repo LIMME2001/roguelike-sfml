@@ -12,8 +12,8 @@ float Element::get_y_pos()
 
 bool Element::collide(Element const* other) const
 {
-    return get_bounds().intersect(other.get_bounds());
-} //TODO: just a stub
+    //return get_bounds().intersect(other.get_bounds());
+} //TODO: just a stub, need get_bounds() function.
 
 bool Element::is_removed() const
 {} //TODO: just a stub
