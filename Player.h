@@ -14,6 +14,6 @@ class Player : public Dynamic
 
     private:
     int pickup_radius;
-}   
+};
 
 #endif
