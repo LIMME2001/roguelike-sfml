@@ -14,7 +14,7 @@ public:
     bool collide(Element const* other) const; 
     virtual void collision(Element* other) = 0;
     virtual void render() = 0;
-    virtual sf:FloatRect get_bounds() const = 0;
+    virtual sf::FloatRect get_bounds() const = 0;
     
     bool is_removed() const;
 
@@ -23,5 +23,7 @@ protected:
 private:
     float x_pos;
     float y_pos;
-    Sprite sprite;
-}
+    sf::Sprite sprite;
+};
+
+#endif
