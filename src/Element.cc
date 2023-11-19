@@ -14,6 +14,11 @@ float Element::get_y_pos()
     return y_pos;
 }
 
+sf::Vector2f Element::get_pos()
+{
+    return sprite.getPosition();
+}
+
 bool Element::collide(Element const* other) const
 {
     //return get_bounds().intersect(other.get_bounds());

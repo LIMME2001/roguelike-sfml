@@ -2,14 +2,14 @@
 #define PROJECTILE_H
 
 #include <SFML/Graphics.hpp>
-//#include "Dynamic.h"
+#include "Dynamic.h"
 
-class Projectile// : public Dynamic
+class Projectile : public Dynamic
 {
-    public:
-    Projectile();
+public:
+    Projectile(sf::Vector2f start, sf::Vector2f end);
 
-    private:
+private:
     float speed;
 
 };

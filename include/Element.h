@@ -11,6 +11,7 @@ public:
     
     float get_x_pos();
     float get_y_pos();
+    sf::Vector2f get_pos();
 
     bool collide(Element const* other) const; 
     //virtual void collision(Element* other) = 0;

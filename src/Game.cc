@@ -6,6 +6,7 @@
 #include <random>
 #include "Element.h"
 #include "Player.h"
+#include "Projectile.h"
 
 Game::Game(): game_font{}, game_text{}, elements{}
 {
@@ -41,6 +42,13 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 			break;
 		}
 	}
+
+	if(event.type == sf::Event::MouseButtonPressed)
+	{
+		elements.push_back(new Projectile(elements.front()->get_pos(), static_cast<sf::Vector2f>(sf::Mouse::getPosition(window))));
+		std::cout << elements.size() << std::endl;
+	}
+
 }
 
 void Game::update()
