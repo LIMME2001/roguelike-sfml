@@ -2,14 +2,14 @@
 #define DYNAMIC_H
 
 #include <SFML/Graphics.hpp>
-//#include "Element.h"
+#include "Element.h"
 
-class Dynamic //: public Element
+class Dynamic : public Element
 {
 public:
 	Dynamic(float x_pos, float y_pos, const sf::Texture& texture,
 	        int speed, int health);
-	void update(); // Move to Elements instead
+	void update() override; 
 protected:
 	int speed;
 	int health;
