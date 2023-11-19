@@ -15,6 +15,8 @@ public:
     virtual void collision(Element* other) = 0;
     virtual void render() = 0;
     virtual sf::FloatRect get_bounds() const = 0;
+
+    virtual void update();
     
     bool is_removed() const;
 
