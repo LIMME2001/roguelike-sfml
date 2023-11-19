@@ -6,7 +6,7 @@
 
 Menu::Menu(): menu_font{}, menu_text{}
 {
-	setup_text(menu_font, menu_text, sf::Color::Yellow, "This is the menu state!");
+	setup_text(menu_font, menu_text, sf::Color::Yellow, "Press enter to play!");
 }
 
 void Menu::handle(sf::Event & event, std::stack<State * > & states, sf::RenderWindow & window)

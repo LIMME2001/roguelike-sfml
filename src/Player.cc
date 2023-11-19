@@ -4,7 +4,8 @@
 Player::Player() : Dynamic()
 {
     sprite.setTexture(TextureManager::load("resources/images/player.png"));
-
+    sprite.setScale(0.4, 0.4);
+    
     sf::FloatRect rect = sprite.getLocalBounds();
 
     sprite.setOrigin(rect.width/2, rect.height/2);

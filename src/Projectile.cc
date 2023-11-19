@@ -3,8 +3,9 @@
 
 Projectile::Projectile(sf::Vector2f start, sf::Vector2f end) : speed{5}, Dynamic()
 {
-    sprite.setTexture(TextureManager::load("resources/images/player.png"));
-    
+    sprite.setTexture(TextureManager::load("resources/images/projectile.jpg"));
+    sprite.setScale(0.2, 0.2);
+
     sf::FloatRect rect = sprite.getLocalBounds();
 
     sprite.setOrigin(rect.width/2, rect.height/2);
