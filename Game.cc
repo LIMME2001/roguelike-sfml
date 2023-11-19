@@ -17,10 +17,13 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 
 	if (event.type == sf::Event::KeyPressed)
 	{
-		if (event.key.code == sf::Keyboard::Enter)
-		{
-			player->handle();
-		}
+		switch (event.key.code) {
+        case sf::Keyboard::W:
+        case sf::Keyboard::A:
+        case sf::Keyboard::S:
+        case sf::Keyboard::D:
+            player->handle();
+            break;
 	}
 }
 
