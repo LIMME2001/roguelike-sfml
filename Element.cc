@@ -1,0 +1,19 @@
+#include "Element.h"
+
+float Element::get_x_pos()
+{
+    return x_pos;
+}
+
+float Element::get_y_pos()
+{
+    return y_pos;
+}
+
+bool Element::collide(Element const* other) const
+{
+    return get_bounds().intersect(other.get_bounds());
+} //TODO: just a stub
+
+bool Element::is_removed() const
+{} //TODO: just a stub
