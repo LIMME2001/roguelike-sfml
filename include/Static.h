@@ -5,18 +5,16 @@
 // =============
 
 class Static : public Element {
+public:
 
-    public:
+    // CONSTRCUTOR(S)
+    Static();
+    ~Static();
 
-        // CONSTRCUTOR(S)
-        Static();
-        ~Static();
+    // MEMBERFUNCTION(S)
 
-        // MEMBERFUNCTION(S)
+private:
 
-    private:
-
-}
-
+};
 // =============
 #endif
