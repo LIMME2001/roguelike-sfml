@@ -19,14 +19,22 @@ CCFLAGS=-std=c++17 -Wall -Wextra
 LDFLAGS=-lsfml-window -lsfml-graphics -lsfml-system
 
 # Object modules
-OBJECTS =  $(OBJDIR)/Dynamic.o  $(OBJDIR)/Game.o  $(OBJDIR)/main.o  $(OBJDIR)/Menu.o $(OBJDIR)/Player.o $(OBJDIR)/State.o $(OBJDIR)/Projectile.o $(OBJDIR)/Element.o 
-#$(OBJDIR)/Player.o
+OBJECTS =  $(OBJDIR)/Dynamic.o  $(OBJDIR)/Game.o  $(OBJDIR)/main.o  $(OBJDIR)/Menu.o $(OBJDIR)/Player.o $(OBJDIR)/State.o $(OBJDIR)/Projectile.o $(OBJDIR)/Element.o $(OBJDIR)/Xp.o $(OBJDIR)/Runner.o $(OBJDIR)/Shooter.o 
 
 # Main objetice - created with 'make' or 'make main'.
 game: $(OBJECTS) Makefile 
 	$(CCC) -I$(IDIR) $(CCFLAGS) -o game $(OBJECTS) $(LDFLAGS)
 
 # Part objectives
+$(OBJDIR)/Runner.o:  $(SRC)/Runner.cc dir
+	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/Runner.cc -o $(OBJDIR)/Runner.o
+
+$(OBJDIR)/Shooter.o:  $(SRC)/Shooter.cc dir
+	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/Shooter.cc -o $(OBJDIR)/Shooter.o
+
+$(OBJDIR)/Xp.o:  $(SRC)/Xp.cc dir
+	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/Xp.cc -o $(OBJDIR)/Xp.o
+
 $(OBJDIR)/Dynamic.o:  $(SRC)/Dynamic.cc dir
 	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/Dynamic.cc -o $(OBJDIR)/Dynamic.o
 
