@@ -17,3 +17,6 @@ bool Element::collide(Element const* other) const
 
 bool Element::is_removed() const
 {} //TODO: just a stub
+
+void Element::update()
+{}

@@ -21,11 +21,12 @@ public:
     bool is_removed() const;
 
 protected:
+    sf::Sprite sprite;
 
 private:
     float x_pos;
     float y_pos;
-    sf::Sprite sprite;
+
 };
 
 #endif
