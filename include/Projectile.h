@@ -8,10 +8,12 @@ class Projectile : public Dynamic
 {
 public:
     Projectile(sf::Vector2f start, sf::Vector2f end);
+    void update() override;
 
 private:
     float speed;
-
+    sf::Vector2f dir;
+    sf::Vector2f vel;
 };
 
 #endif

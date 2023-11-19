@@ -9,8 +9,10 @@ int main()
 {
 	// Create window and states
 	sf::RenderWindow window(sf::VideoMode(800, 600), "SFML window");
+	window.setFramerateLimit(60);
 	std::stack<State*> states;
 	states.push(new Menu{});
+
 
 	while (window.isOpen())
 	{

@@ -3,11 +3,17 @@
 
 Player::Player() : Dynamic()
 {
+    sprite.setTexture(TextureManager::load("resources/images/player.png"));
+
+    sf::FloatRect rect = sprite.getLocalBounds();
+
+    sprite.setOrigin(rect.width/2, rect.height/2);
+
     x_pos = 400;
     y_pos = 300;
     sprite.setPosition(x_pos, y_pos); //TODO: adjust start position so it's centered
     
-    sprite.setTexture(TextureManager::load("resources/images/player.png"));
+    
     
 }
 

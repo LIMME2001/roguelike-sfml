@@ -53,11 +53,12 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 
 void Game::update()
 {
-	/* kör varje instans update funktion
-	for (Element* element : elements) {
+	for (Element* element : elements) 
+	{
 		element->update();
 	}
-	*/
+
+
 	Game::spawn_runner();
 	//Game::spawn_runner();
 
