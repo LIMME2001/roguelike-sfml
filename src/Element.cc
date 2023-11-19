@@ -1,5 +1,9 @@
 #include "Element.h"
 
+Element::Element()
+{
+}
+
 float Element::get_x_pos()
 {
     return x_pos;
@@ -18,5 +22,10 @@ bool Element::collide(Element const* other) const
 bool Element::is_removed() const
 {} //TODO: just a stub
 
+void Element::render(sf::RenderWindow& window)
+{
+    window.draw(sprite);
+} //TODO: just a stub
+
 void Element::update()
-{}
+{} //TODO: just a stub

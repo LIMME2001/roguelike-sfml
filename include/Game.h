@@ -4,7 +4,8 @@
 #include <SFML/Graphics.hpp>
 #include "State.h"
 #include <stack>
-//#include "Element.h" lägg till efter element implementeras
+#include <vector>
+#include "Element.h"
 
 class Game : public State
 {
@@ -19,10 +20,6 @@ private:
 	sf::Text game_text;
 	sf::Clock time;
 	std::vector<Element*> elements;
-	//std::vector<Element> elements;  //lägg till efter element implementeras
-
-
-
 };
 
 #endif

@@ -7,8 +7,7 @@
 class Dynamic : public Element
 {
 public:
-	Dynamic(float x_pos, float y_pos, const sf::Texture& texture,
-	        int speed, int health);
+	Dynamic();
 	void update() override; 
 protected:
 	int speed;

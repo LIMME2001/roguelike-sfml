@@ -2,17 +2,17 @@
 #define PLAYER_H
 
 #include <SFML/Graphics.hpp>
-//#include "Dynamic.h"
+#include "Dynamic.h"
 
-class Player// : public Dynamic
+class Player : public Dynamic
 {
-    public:
+public:
     Player();
     void handle(); // oklart
     void increase_xp(int d_xp);
     int collected_xp() const;
 
-    private:
+private:
     int pickup_radius;
 };
 

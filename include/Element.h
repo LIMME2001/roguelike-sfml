@@ -6,15 +6,16 @@
 
 class Element {
 public:
+    Element();
     virtual ~Element() = default;
     
     float get_x_pos();
     float get_y_pos();
-    
+
     bool collide(Element const* other) const; 
-    virtual void collision(Element* other) = 0;
-    virtual void render() = 0;
-    virtual sf::FloatRect get_bounds() const = 0;
+    //virtual void collision(Element* other) = 0;
+    void render(sf::RenderWindow& window);
+    //virtual sf::FloatRect get_bounds() const = 0;
 
     virtual void update();
     
@@ -22,10 +23,11 @@ public:
 
 protected:
     sf::Sprite sprite;
-
-private:
     float x_pos;
     float y_pos;
+
+private:
+
 
 };
 
