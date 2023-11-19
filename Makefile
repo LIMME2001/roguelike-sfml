@@ -21,7 +21,8 @@ LDFLAGS=-lsfml-window -lsfml-graphics -lsfml-system
 # Object modules
 OBJECTS =  $(OBJDIR)/Dynamic.o  $(OBJDIR)/Game.o  $(OBJDIR)/main.o  \
 $(OBJDIR)/Menu.o $(OBJDIR)/Player.o $(OBJDIR)/State.o $(OBJDIR)/Projectile.o \
-$(OBJDIR)/Element.o $(OBJDIR)/Xp.o $(OBJDIR)/Runner.o $(OBJDIR)/Shooter.o $(OBJDIR)/TextureManager.o
+$(OBJDIR)/Element.o $(OBJDIR)/Xp.o $(OBJDIR)/Runner.o $(OBJDIR)/Shooter.o $(OBJDIR)/TextureManager.o \
+$(OBJDIR)/Static.o $(OBJDIR)/Obstacle.o
 
 # Main objetice - created with 'make' or 'make main'.
 game: $(OBJECTS) Makefile 
@@ -63,6 +64,13 @@ $(OBJDIR)/Projectile.o:  $(SRC)/Projectile.cc dir
 
 $(OBJDIR)/TextureManager.o:  $(SRC)/TextureManager.cc dir
 	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/TextureManager.cc -o $(OBJDIR)/TextureManager.o
+
+$(OBJDIR)/Static.o:  $(SRC)/Static.cc dir
+	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/Static.cc -o $(OBJDIR)/Static.o
+
+$(OBJDIR)/Obstacle.o:  $(SRC)/Obstacle.cc dir
+	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/Obstacle.cc -o $(OBJDIR)/Obstacle.o
+
 
 dir:
 	@mkdir -p $(OBJDIR)

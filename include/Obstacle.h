@@ -7,20 +7,20 @@
 
 class Obstacle : private Static {
 
-    public:
+public:
 
-        // CONSTRUCTOR(S)
-        Obstacle(float width, float height);
-        ~Obstacle() = default;
+    // CONSTRUCTOR(S)
+    Obstacle(float width, float height);
+    ~Obstacle() = default;
 
-        // MEMBERFUNCTION(S)
+    // MEMBERFUNCTION(S)
 
-    private:
+private:
 
-        float width;
-        float height;
+    float width;
+    float height;
 
-}
+};
 
 // =============
 #endif
