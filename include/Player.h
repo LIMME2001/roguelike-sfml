@@ -2,9 +2,9 @@
 #define PLAYER_H
 
 #include <SFML/Graphics.hpp>
-#include "Dynamic.h"
+//#include "Dynamic.h"
 
-class Player : public Dynamic
+class Player// : public Dynamic
 {
     public:
     Player();
