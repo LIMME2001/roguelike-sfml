@@ -1,4 +1,4 @@
-Player::Player(): Dynamic()
+Player::Player()//: Dynamic()
 {}
 
 void Player::handle()

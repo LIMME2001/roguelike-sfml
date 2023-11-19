@@ -1,13 +1,57 @@
-CC=g++
+#
+# Makefile
+#
+
+# Folders
+SRC = src
+
+# this is the directory I will compile from (i.e. the argument to -I)
+IDIR := include
+
+# all object files will be put here
+OBJDIR := objdir
+
+# Compiler (g++)
+CCC = g++
+
+# Compiling flags
 CCFLAGS=-std=c++17 -Wall -Wextra
 LDFLAGS=-lsfml-window -lsfml-graphics -lsfml-system
-OBJS=main.o State.o Menu.o Game.o
 
-game: $(OBJS)
-	$(CC) $^ -o $@ $(LDFLAGS)
+# Object modules
+OBJECTS =  $(OBJDIR)/Dynamic.o  $(OBJDIR)/Game.o  $(OBJDIR)/main.o  $(OBJDIR)/Menu.o $(OBJDIR)/State.o 
+#$(OBJDIR)/Player.o
 
-%.o: %.cc %.h
-	$(CC) $(CCFLAGS) -c $<
+# Main objetice - created with 'make' or 'make main'.
+game: $(OBJECTS) Makefile 
+	$(CCC) -I$(IDIR) $(CCFLAGS) -o game $(OBJECTS) $(LDFLAGS)
 
-clean :
-	rm *.o
+# Part objectives
+$(OBJDIR)/Dynamic.o:  $(SRC)/Dynamic.cc dir
+	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/Dynamic.cc -o $(OBJDIR)/Dynamic.o
+
+$(OBJDIR)/Game.o:  $(SRC)/Game.cc dir
+	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/Game.cc -o $(OBJDIR)/Game.o
+
+$(OBJDIR)/main.o:  $(SRC)/main.cc dir
+	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/main.cc -o $(OBJDIR)/main.o
+
+$(OBJDIR)/Menu.o:  $(SRC)/Menu.cc dir
+	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/Menu.cc -o $(OBJDIR)/Menu.o
+
+#$(OBJDIR)/Player.o:  $(SRC)/Player.cc dir
+#	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/Player.cc -o $(OBJDIR)/Player.o
+
+$(OBJDIR)/State.o:  $(SRC)/State.cc dir
+	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/State.cc -o $(OBJDIR)/State.o
+
+dir:
+	@mkdir -p $(OBJDIR)
+
+# 'make clean' removes object files and memory dumps.
+clean:
+	rm -rf $(OBJDIR)/*.o *.gch core
+
+# 'make zap' also removes the executable and backup files.
+zap: clean
+	rm -rf game *~
