@@ -8,8 +8,9 @@ Dynamic::Dynamic(): Element()
 
 
 // Maybe move to Element instead
+
 void Dynamic::update()
-{}
+{}//TODO: just a stub
 
 void Dynamic::move(const sf::Vector2f& vel)
 {
@@ -19,7 +20,7 @@ void Dynamic::move(const sf::Vector2f& vel)
 void Dynamic::shoot_projectile(const sf::Vector2f& pos, const sf::Vector2f& vel) const
 {
     
-}
+}//TODO: just a stub, projectiles are shot from Game.cc atm
 
 sf::Vector2f Dynamic::calculate_direction(sf::Vector2f start_pos, sf::Vector2f end_pos) const
 {
@@ -30,7 +31,7 @@ sf::Vector2f Dynamic::calculate_direction(sf::Vector2f start_pos, sf::Vector2f e
 }
 
 void Dynamic::update_health(int d_hp)
-{}
+{}//TODO: just a stub, make it change the health variable
 
 int Dynamic::get_health() const
-{}
+{}//TODO: just a stub, make it increase health
