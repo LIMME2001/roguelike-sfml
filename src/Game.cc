@@ -3,7 +3,7 @@
 #include <chrono>
 #include <vector>
 #include <iostream>
-
+#include <random>
 
 Game::Game(): game_font{}, game_text{}
 {
@@ -11,9 +11,14 @@ Game::Game(): game_font{}, game_text{}
 }
 
 void Game::spawn_runner() {
+	// behöver balanseras
 	int seconds;
 	seconds = time.getElapsedTime().asSeconds();
-	std::cout << seconds << std::endl;
+	int randomNum = std::rand() % 1000;
+	int chance = randomNum + seconds;
+	if (chance > 1000) {
+		// kör runner konstruktor
+	}
 }
 
 
