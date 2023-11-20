@@ -12,6 +12,7 @@ public:
 
 private:
     float speed;
+    float angle;
     sf::Vector2f dir;
     sf::Vector2f vel;
 };
