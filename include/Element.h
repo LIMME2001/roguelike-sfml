@@ -19,7 +19,8 @@ public:
     //virtual sf::FloatRect get_bounds() const = 0;
 
     virtual void update();
-    
+    virtual void handle();
+
     bool is_removed() const;
 
 protected:

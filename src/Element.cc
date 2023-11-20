@@ -34,3 +34,6 @@ void Element::render(sf::RenderWindow& window)
 
 void Element::update()
 {} //TODO: just a stub
+
+void Element::handle()
+{}

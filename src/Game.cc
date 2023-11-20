@@ -38,7 +38,8 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 		case sf::Keyboard::A:
 		case sf::Keyboard::S:
 		case sf::Keyboard::D:
-			//elements.front()->handle();
+			Element* temp_player = elements.front();
+			temp_player->handle();
 			break;
 		}
 	}
