@@ -9,6 +9,8 @@ class Player : public Dynamic
 public:
     Player();
     void handle(); // oklart
+    void update(); // oklart
+
     void increase_xp(int d_xp);
     int collected_xp() const;
 
