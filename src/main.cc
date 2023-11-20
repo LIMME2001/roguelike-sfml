@@ -8,7 +8,9 @@
 int main()
 {
 	// Create window and states
-	sf::RenderWindow window(sf::VideoMode(800, 600), "SFML window", sf::Style::Close);
+	sf::Vector2i centerWindow((sf::VideoMode::getDesktopMode().width / 2) - 960, (sf::VideoMode::getDesktopMode().height / 2) - 540);
+	sf::RenderWindow window(sf::VideoMode(1920, 1080), "SFML window", sf::Style::Close);
+	window.setPosition(centerWindow);
 	window.setFramerateLimit(60);
 	std::stack<State*> states;
 	states.push(new Menu{});

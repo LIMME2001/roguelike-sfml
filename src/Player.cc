@@ -10,8 +10,8 @@ Player::Player() : Dynamic()
 
     sprite.setOrigin(rect.width/2, rect.height/2);
 
-    x_pos = 400;
-    y_pos = 300;
+    x_pos = 960;
+    y_pos = 540;
     sprite.setPosition(x_pos, y_pos); //TODO: adjust start position so it's centered
     
     
