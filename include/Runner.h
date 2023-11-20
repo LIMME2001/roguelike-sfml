@@ -1,7 +1,11 @@
 #ifndef RUNNER_H
 #define RUNNER_H
 
-class Runner {
+#include "Dynamic.h"
+
+
+class Runner : public Dynamic
+{
 public:
 
     Runner(/*parametrar*/);

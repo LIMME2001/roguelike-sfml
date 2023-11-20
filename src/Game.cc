@@ -6,6 +6,8 @@
 #include <random>
 #include "Element.h"
 #include "Player.h"
+#include "Runner.h"
+
 #include "Projectile.h"
 
 Game::Game(): game_font{}, game_text{}, elements{}
@@ -21,7 +23,8 @@ void Game::spawn_runner() {
 	int randomNum = std::rand() % 1000;
 	int chance = randomNum + seconds;
 	if (chance > 1000) {
-		// kör runner konstruktor
+		elements.push_back(new Runner());
+
 	}
 }
 
