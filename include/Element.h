@@ -26,9 +26,8 @@ protected:
     sf::Sprite sprite;
     float x_pos;
     float y_pos;
-
 private:
-
+    bool draw_bounds;
 
 };
 

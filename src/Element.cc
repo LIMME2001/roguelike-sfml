@@ -1,6 +1,6 @@
 #include "Element.h"
 
-Element::Element()
+Element::Element(): draw_bounds{true}
 {
 }
 
@@ -38,6 +38,21 @@ bool Element::is_removed() const
 void Element::render(sf::RenderWindow& window)
 {
     window.draw(sprite);
+    if (draw_bounds)
+    {
+        sf::RectangleShape bound_rect = sf::RectangleShape();
+        sf::Vector2f rect_size{get_bounds().width, get_bounds().height};
+        sf::Vector2f rect_pos{get_bounds().left, get_bounds().top};
+
+        bound_rect.setSize(rect_size);
+        bound_rect.setFillColor(sf::Color::Transparent);
+        bound_rect.setOutlineColor(sf::Color::Red);
+        bound_rect.setOutlineThickness(2);
+        bound_rect.setPosition(rect_pos.x, rect_pos.y);
+
+
+        window.draw(bound_rect);
+    }
 }
 
 void Element::update()

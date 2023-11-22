@@ -20,8 +20,8 @@ Projectile::Projectile(sf::Vector2f start, sf::Vector2f end) : speed{5}, Dynamic
     vel = sf::Vector2f{dir.x * speed, dir.y * speed};
 
     // Projectile's rotation
-    //angle = atan2(dir.y, dir.x);
-    //sprite.setRotation(angle * 180 / (atan(1) * 4)); //atan(1)*4 = pi
+    angle = atan2(dir.y, dir.x);
+    sprite.setRotation(angle * 180 / (atan(1) * 4)); //atan(1)*4 = pi
 }
 
 void Projectile::update()
