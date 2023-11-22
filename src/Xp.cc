@@ -27,12 +27,12 @@ void XP::move_to_player(int playerX, int playerY) {
 
 };
 
-bool XP::check_collision (int playerX, int playerY, int playerWidth, int playerHeight) {
+/*bool XP::check_collision (int playerX, int playerY, int playerWidth, int playerHeight) {
     
     //hitbox av XP
     int xpLeft = XP_x;
-    int xpRight = XP_x + /* XP:n bredd */;
-    int xpTop = XP_y + /* XP:n höjd */;
+    int xpRight = XP_x + XP_width;
+    int xpTop = XP_y + XP_height;
     int xpBottom = XP_y;
 
     //hitbox av spelaren
@@ -52,7 +52,7 @@ bool XP::check_collision (int playerX, int playerY, int playerWidth, int playerH
     }
 
     return false;
-};
+};*/
 
 void XP::grow_XP (Player& player, int XP_points) {
 

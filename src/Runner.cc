@@ -5,12 +5,12 @@ using namespace std;
 
 Runner::Runner(int Xspawn, int Yspawn, int HPspawn) : runner_x(Xspawn), runner_y(Yspawn), runner_HP(HPspawn) {};
 
-bool Runner::check_collision(int playerX, int playerY, int playerWidth, int playerHeight) {
+/*bool Runner::check_collision(int playerX, int playerY, int playerWidth, int playerHeight) {
     
     //hitbox av Runner
     int RunnerLeft = runner_x;
-    int RunnerRight = runner_x + /* runner bredd */;
-    int RunnerTop = runner_y + /* runner höjd */;
+    int RunnerRight = runner_x + runner_width;
+    int RunnerTop = runner_y + runner_height;
     int RunnerBottom = runner_y;
 
     //hitbox av spelaren
@@ -29,7 +29,7 @@ bool Runner::check_collision(int playerX, int playerY, int playerWidth, int play
     }
 
     return false;
-};
+};*/
 
 void Runner::move_to_player(int playerX, int playerY) {
 
@@ -52,12 +52,12 @@ void Runner::move_to_player(int playerX, int playerY) {
     runner_y += static_cast<int>(dy * movment_speed);
 };
 
-void Runner::attack_player(int& playerHP) {
+/*void Runner::attack_player(int& playerHP) {
 
     if (check_collision == true) {
         playerHP -= 10;          //här minskas med 10 som ett ex.
     };
-};
+};*/
 
 void Runner::decreaseHP(int damage) {
     runner_HP -= damage;            //minska HP med given skada
