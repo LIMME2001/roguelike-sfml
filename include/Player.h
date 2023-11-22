@@ -12,10 +12,11 @@ public:
     void update(); // oklart
 
     void increase_xp(int d_xp);
-    int collected_xp() const;
+    int get_xp() const;
 
 private:
     int pickup_radius;
+    int collected_xp;
 };
 
 #endif

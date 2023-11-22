@@ -39,10 +39,14 @@ void Player::handle()
 }
 
 void Player::increase_xp(int d_xp)
-{}//TODO: just a stub, make it change the xp/lvl variable
+{
+    collected_xp += d_xp;
+}
 
-int Player::collected_xp() const
-{}//TODO: just a stub, make it return the sum of all xp collected
+int Player::get_xp() const
+{
+    return collected_xp;
+}
 
 void Player::update() 
 {
