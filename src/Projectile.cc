@@ -5,8 +5,7 @@
 
 Projectile::Projectile(sf::Vector2f start, sf::Vector2f end) : speed{5}, Dynamic()
 {
-    sprite.setTexture(TextureManager::load("resources/images/projectile.jpg"));
-    sprite.setScale(0.2, 0.2);
+    sprite.setTexture(TextureManager::load("resources/images/projectilesmall.jpg"));
 
     sf::FloatRect rect = sprite.getLocalBounds();
 
