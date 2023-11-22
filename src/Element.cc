@@ -30,7 +30,7 @@ bool Element::is_removed() const
 void Element::render(sf::RenderWindow& window)
 {
     window.draw(sprite);
-} 
+}
 
 void Element::update()
 {} //TODO: just a stub

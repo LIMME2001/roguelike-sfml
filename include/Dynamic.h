@@ -8,7 +8,6 @@ class Dynamic : public Element
 {
 public:
 	Dynamic();
-	void update() override; 
 protected:
 	int speed;
 	int health;

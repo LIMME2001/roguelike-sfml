@@ -4,13 +4,7 @@
 
 Dynamic::Dynamic(): Element()
 {}
-	//Element(x_pos, y_pos, texture)
-
-
-// Maybe move to Element instead
-
-void Dynamic::update()
-{}//TODO: just a stub
+//Element(x_pos, y_pos, texture)
 
 void Dynamic::move(const sf::Vector2f& vel)
 {
@@ -19,14 +13,15 @@ void Dynamic::move(const sf::Vector2f& vel)
 
 void Dynamic::shoot_projectile(const sf::Vector2f& pos, const sf::Vector2f& vel) const
 {
-    
+
 }//TODO: just a stub, projectiles are shot from Game.cc atm
 
+// Returns normalized vector from start_pos to end_pos
 sf::Vector2f Dynamic::calculate_direction(sf::Vector2f start_pos, sf::Vector2f end_pos) const
 {
-    sf::Vector2f dir{end_pos-start_pos};
-    float length = std::sqrt(std::pow(dir.x,2) + std::pow(dir.y,2));
-    sf::Vector2f norm_dir{dir.x/length, dir.y/length};
+    sf::Vector2f dir{end_pos - start_pos};
+    float length = std::sqrt(std::pow(dir.x, 2) + std::pow(dir.y, 2));
+    sf::Vector2f norm_dir{dir.x / length, dir.y / length};
     return norm_dir;
 }
 

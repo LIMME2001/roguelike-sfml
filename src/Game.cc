@@ -1,65 +1,63 @@
 #include <SFML/Graphics.hpp>
-#include "Game.h"
-#include <chrono>
 #include <vector>
-#include <iostream>
 #include <random>
+#include "Game.h"
 #include "Element.h"
 #include "Player.h"
 #include "Runner.h"
 #include "Obstacle.h"
-
-
 #include "Projectile.h"
 
 Game::Game(): game_font{}, game_text{}, elements{}
 {
+	// Spawn player
 	elements.push_back(new Player());
-	setup_text(game_font, game_text, sf::Color::Red, "This is the game state!");
 
+	// Spawn obstacles
 	elements.push_back(new Obstacle(0, 0));
 	elements.push_back(new Obstacle(1, 0));
 	elements.push_back(new Obstacle(2, 0));
 	elements.push_back(new Obstacle(3, 0));
-
 }
 
 void Game::spawn_runner() {
-	// behöver balanseras
+	// Needs balancing
 	int seconds;
 	seconds = time.getElapsedTime().asSeconds();
 	int randomNum = std::rand() % 1000;
 	int chance = randomNum + seconds;
 	if (chance > 1000) {
-//		elements.push_back(new Runner());
-
+		//elements.push_back(new Runner());
 	}
 }
 
 void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWindow& window)
 {
-	// Vid vissa knapptryck, gå till specifikt objekts handle funktion
+	// Close window
 	if (event.type == sf::Event::Closed)
 		window.close();
 
+	// TODO: Maybe run handle for each element and put this is player's handle?
+	// Spawn new projectile
 	if (event.type == sf::Event::MouseButtonPressed)
 	{
 		elements.push_back(new Projectile(elements.front()->get_pos(), static_cast<sf::Vector2f>(sf::Mouse::getPosition(window))));
 	}
-
 }
 
 void Game::update()
 {
+	// Update each element
 	for (Element* element : elements)
 	{
 		element->update();
 	}
 
-
+	// Spawn enemies
 	Game::spawn_runner();
-	//Game::spawn_runner();
 
+	// TODO
+	// Remove elements with is_removed()
 }
 
 void Game::render(sf::RenderWindow& window)
@@ -67,12 +65,11 @@ void Game::render(sf::RenderWindow& window)
 	// Clear screen
 	window.clear();
 
-	// TODO: Draw stuff
+	// Draw elements
 	for (Element* element : elements)
 	{
 		element->render(window);
 	}
-
 
 	// Update the window
 	window.display();

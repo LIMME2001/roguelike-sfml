@@ -10,18 +10,18 @@ Projectile::Projectile(sf::Vector2f start, sf::Vector2f end) : speed{5}, Dynamic
 
     sf::FloatRect rect = sprite.getLocalBounds();
 
-    sprite.setOrigin(rect.width/2, rect.height/2);
-    
+    sprite.setOrigin(rect.width / 2, rect.height / 2);
+
     x_pos = start.x;
     y_pos = start.y;
     sprite.setPosition(x_pos, y_pos); //TODO: adjust start position so it's centered
 
     dir = calculate_direction(start, end);
-    
-    vel = sf::Vector2f{dir.x*speed,dir.y*speed};
+
+    vel = sf::Vector2f{dir.x * speed, dir.y * speed};
 
     angle = atan2(dir.y, dir.x);
-    sprite.setRotation(angle*180/(atan(1)*4)); //atan(1)*4 = pi
+    sprite.setRotation(angle * 180 / (atan(1) * 4)); //atan(1)*4 = pi
 }
 
 void Projectile::update()

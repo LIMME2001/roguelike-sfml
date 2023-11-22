@@ -13,7 +13,7 @@ int main()
 	std::stack<State*> states;
 	states.push(new Menu{});
 
-
+	// main loop
 	while (window.isOpen())
 	{
 		// Get current state
