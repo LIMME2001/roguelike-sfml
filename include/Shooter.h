@@ -1,14 +1,26 @@
-#ifndef RUNNER_H
-#define RUNNER_H
+#ifndef SHOOTER_H
+#define SHOOTER_H
+
+#include "XP.h"
 
 class Shooter {
 public:
-    Shooter(/*parametrar*/);
-    void move_to_player(/*parametrar*/);
-    void decreaseHP(/*parametrar*/);
-    void shoot_player(/*parametrar*/);
-    bool check_dead(/*parametrar*/);
-    void createXP(/*parametrar*/);
+
+    Shooter(int Xspawn, int Yspawn, int HPspawn);
+
+    void move_to_player(int playerX, int playerY);
+    void decreaseHP(int damage);
+    void shoot_player(int playerX, int playerY);
+
+    bool check_dead();
+    bool check_collision(int playerX, int playerY, int playerWidth, int playerHeight);
+
+    XP createXP();
+
+private:
+    int shooter_HP;
+    int shooter_x;
+    int shooter_y;
 };
 
 #endif

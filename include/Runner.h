@@ -1,24 +1,25 @@
 #ifndef RUNNER_H
 #define RUNNER_H
 
-#include "Dynamic.h"
+#include "XP.h"
 
+class Runner {
 
-class Runner : public Dynamic
-{
 public:
+    Runner(int Xspawn, int Yspawn, int HPspawn);
 
-    Runner(/*parametrar*/);
+    void attack_player(int& playerHP);
+    void decreaseHP(int damage);
+    void move_to_player(int playerX, int playerY);
 
-    void attack_player(/*parametrar*/);
+    bool check_dead();
+    bool check_collision(int playerX, int playerY, int playerWidth, int playerHeight);
 
-    void decreaseHP(/*parametrar*/);
+    XP createXP();
 
-    void move_to_player(/*parametrar*/);
-
-    bool check_dead(/*parametrar*/);
-
-    void createXP(/*parametrar*/);
+private:
+    int runner_HP;
+    int runner_x;
+    int runner_y;
 };
-
 #endif

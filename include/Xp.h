@@ -1,12 +1,20 @@
 #ifndef XP_H
 #define XP_H
 
-class Xp {
-public:
-    Xp(/* parametrer*/);
-    void move_to_player (/*parametrar*/);
-    bool check_colloision (/*parametrar*/);
-    void grow_XP (/*parametrar*/);
-};
+class XP {
 
+public:
+    XP(int Xspawn, int Yspawn, int value);
+
+    void move_to_player (int playerX, int playerY);
+    void grow_XP (Player& player, int XP_points);
+
+    bool check_collision (int playerX, int playerY, int playerWidth, int playerHeight);
+
+
+private:
+    int XP_x;
+    int XP_y;
+    int XP_value;
+};
 #endif

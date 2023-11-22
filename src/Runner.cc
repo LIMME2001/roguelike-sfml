@@ -1,46 +1,79 @@
-#include "Runner.h"
-#include "TextureManager.h"
+#include "runner.h"
+#include <cmath>
 
+using namespace std;
 
-Runner::Runner(/*parametrar*/) {
-    //till en början random koord, ev funktion för att spawna baserat på player
-    x_pos = 50; 
-    y_pos = 50;
+Runner::Runner(int Xspawn, int Yspawn, int HPspawn) : runner_x(Xspawn), runner_y(Yspawn), runner_HP(HPspawn) {};
+
+bool Runner::check_collision(int playerX, int playerY, int playerWidth, int playerHeight) {
     
-    //new texture later...
-    sprite.setTexture(TextureManager::load("resources/images/player.png"));
-    sprite.setScale(0.1, 0.1);
-    sf::FloatRect rect = sprite.getLocalBounds();
-    sprite.setOrigin(rect.width/2, rect.height/2);
-    sprite.setPosition(x_pos, y_pos);
+    //hitbox av Runner
+    int RunnerLeft = runner_x;
+    int RunnerRight = runner_x + /* runner bredd */;
+    int RunnerTop = runner_y + /* runner höjd */;
+    int RunnerBottom = runner_y;
 
+    //hitbox av spelaren
+    int playerLeft = playerX;
+    int playerRight = playerX + playerWidth;
+    int playerTop = playerY + playerHeight;
+    int playerBottom = playerY;
 
+    if (RunnerLeft <= playerRight &&
+        RunnerRight >= playerLeft &&
+        RunnerBottom <= playerTop &&
+        RunnerTop >= playerBottom) {
+        
+        return true;
+
+    }
+
+    return false;
+};
+
+void Runner::move_to_player(int playerX, int playerY) {
+
+    //riktning mot spelaren
+    int dx = playerX - runner_x;
+    int dy = playerY - runner_y;
+
+    //avstånd mellan runner och spelaren
+    double distance = sqrt((dx^2) + (dy^2));
+    if (distance != 0) {                        //normalisering
+        dx /= distance;
+        dy /= distance;
+
+    }
+
+    double movment_speed (1.5);
+
+    //uppdatering av positionen av runner inför flyttning mot spelaren
+    runner_x += static_cast<int>(dx * movment_speed);
+    runner_y += static_cast<int>(dy * movment_speed);
+};
+
+void Runner::attack_player(int& playerHP) {
+
+    if (check_collision == true) {
+        playerHP -= 10;          //här minskas med 10 som ett ex.
+    };
+};
+
+void Runner::decreaseHP(int damage) {
+    runner_HP -= damage;            //minska HP med given skada
     
-    //implementation av konstruktorn
-}
+    if (runner_HP <= 0) {
+        createXP();                 //skapas en XP-instans då runner dör
 
-void Runner::attack_player(/*parametrar*/) {
+    };
 
-    //implementation av attack funktionen
-}
+};
 
-void Runner::decreaseHP(/*parametrar*/) {
+bool Runner::check_dead() {
+    return runner_HP <= 0;          //returnera true om HP är mindre/lika med noll
+};
 
-    //implementation för att minska spelarens HP
-}
+XP Runner::createXP() {
 
-void Runner::move_to_player(/*parametrar*/) {
-
-    //implementation av rörelsefunktionen
-}
-
-bool Runner::check_dead(/*parametrar*/) {
-
-    //implementation för att kika om fienden är död
-    //return 'true' om HP är 0
-}
-
-void Runner::createXP(/*parametrar*/) {
-
-    //implementation för att skapa XP-instan
-}
+    XP instance_xp(runner_x, runner_y, 20);     //skapas en XP-instnas med runner död-position och value 20 exempelvis.
+};
