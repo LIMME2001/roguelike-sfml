@@ -1,4 +1,4 @@
-#include "runner.h"
+#include "Runner.h"
 #include <cmath>
 
 using namespace std;

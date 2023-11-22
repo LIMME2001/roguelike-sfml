@@ -1,4 +1,4 @@
-#include "shooter.h"
+#include "Shooter.h"
 #include <cmath>
 
 using namespace std;

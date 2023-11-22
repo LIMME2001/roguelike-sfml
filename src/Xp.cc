@@ -1,4 +1,4 @@
-#include "XP.h"
+#include "Xp.h"
 #include <cmath>
 
 using namespace std;

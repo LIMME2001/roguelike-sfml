@@ -1,6 +1,8 @@
 #ifndef XP_H
 #define XP_H
 
+#include "Player.h"
+
 class XP {
 
 public:

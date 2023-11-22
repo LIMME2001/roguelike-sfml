@@ -1,7 +1,7 @@
 #ifndef SHOOTER_H
 #define SHOOTER_H
 
-#include "XP.h"
+#include "Xp.h"
 
 class Shooter {
 public:
