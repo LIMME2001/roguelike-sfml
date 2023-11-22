@@ -17,7 +17,6 @@ Obstacle::Obstacle(int x, int y) : Static() {
 
 }//TODO: Solve setOrigin problem resulting in weird placement of bookshelf.
 
-
 // MEMBERFUNCTION(S)
 
 

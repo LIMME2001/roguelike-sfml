@@ -72,5 +72,6 @@ bool Runner::check_dead() {
 }
 
 XP Runner::createXP() {
-    XP instance_xp(runner_x, runner_y, 20);     //skapas en XP-instnas med runner död-position och value 20 exempelvis.
+    XP instance_xp{runner_x, runner_y, 20};     //skapas en XP-instnas med runner död-position och value 20 exempelvis.
+    return instance_xp;
 }

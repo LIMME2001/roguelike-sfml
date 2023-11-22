@@ -6,5 +6,4 @@ Static::Static() : Element() {/*Custom constructor here*/}
 
 Static::~Static() {}
 
-
 // MEMBERFUNCTION(S)

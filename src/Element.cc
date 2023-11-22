@@ -19,10 +19,18 @@ sf::Vector2f Element::get_pos()
     return sprite.getPosition();
 }
 
-bool Element::collide(Element const* other) const
+bool Element::collides(Element const* other) const
 {
-    //return get_bounds().intersect(other.get_bounds());
-} //TODO: just a stub, need get_bounds() function.
+    return get_bounds().intersects(other->get_bounds());
+}
+
+sf::FloatRect Element::get_bounds() const
+{
+    return sprite.getGlobalBounds();
+}
+
+void Element::collision(Element* const other)
+{}
 
 bool Element::is_removed() const
 {} //TODO: just a stub

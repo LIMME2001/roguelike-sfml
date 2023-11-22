@@ -8,15 +8,14 @@ class Element {
 public:
     Element();
     virtual ~Element() = default;
-    
+
     float get_x_pos();
     float get_y_pos();
     sf::Vector2f get_pos();
-
-    bool collide(Element const* other) const; 
-    //virtual void collision(Element* other) = 0;
+    bool collides(Element const* other) const;
+    sf::FloatRect get_bounds() const;
+    virtual void collision(Element* const other);
     void render(sf::RenderWindow& window);
-    //virtual sf::FloatRect get_bounds() const = 0;
 
     virtual void update();
     virtual void handle();

@@ -1,6 +1,7 @@
 #include <SFML/Graphics.hpp>
 #include <vector>
 #include <random>
+#include <iostream>
 #include "Game.h"
 #include "Element.h"
 #include "Player.h"
@@ -53,11 +54,23 @@ void Game::update()
 		element->update();
 	}
 
-	// Spawn enemies
+	// TODO: Handle collisions
+	for (unsigned i{0}; i < elements.size(); ++i)
+	{
+		for (unsigned j{i + 1}; j < elements.size(); ++j)
+		{
+			if (elements.at(i)->collides(elements.at(j)))
+			{
+				elements.at(i)->collision(elements.at(j));
+				elements.at(j)->collision(elements.at(i));
+			}
+		}
+	}
+
+// Spawn enemies
 	Game::spawn_runner();
 
-	// TODO
-	// Remove elements with is_removed()
+	// TODO: Remove elements with is_removed()
 }
 
 void Game::render(sf::RenderWindow& window)

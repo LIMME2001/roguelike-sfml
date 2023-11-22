@@ -14,7 +14,7 @@ public:
     ~Obstacle() = default;
 
     // MEMBERFUNCTION(S)
-    
+
 
 private:
 

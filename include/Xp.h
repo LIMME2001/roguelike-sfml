@@ -3,7 +3,7 @@
 
 #include "Player.h"
 
-class XP : public Dynamic{
+class XP : public Dynamic {
 
 public:
     XP(int Xspawn, int Yspawn, int value);

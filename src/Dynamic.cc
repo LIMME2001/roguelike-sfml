@@ -25,6 +25,9 @@ sf::Vector2f Dynamic::calculate_direction(sf::Vector2f start_pos, sf::Vector2f e
     return norm_dir;
 }
 
+void Dynamic::collision(Element* const other)
+{}
+
 void Dynamic::update_health(int d_hp)
 {}//TODO: just a stub, make it change the health variable
 
