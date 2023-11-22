@@ -26,12 +26,12 @@ void Shooter::move_to_player(int playerX, int playerY) {
     shooter_y += static_cast<int>(dy * movment_speed);
 };
 
-bool Shooter::check_collision(int playerX, int playerY, int playerWidth, int playerHeight) {
+/*bool Shooter::check_collision(int playerX, int playerY, int playerWidth, int playerHeight) {
     
     //hitbox av shooter
     int shooterLeft = shooter_x;
-    int shooterRight = shooter_x + /* shooter bredd */;
-    int shooterTop = shooter_y + /* shooter höjd */;
+    int shooterRight = shooter_x +  shooter bredd ;
+    int shooterTop = shooter_y +  shooter höjd ;
     int shooterBottom = shooter_y;
 
     //hitbox av spelaren
@@ -50,7 +50,7 @@ bool Shooter::check_collision(int playerX, int playerY, int playerWidth, int pla
     }
 
     return false;
-};
+};*/
 
 bool Shooter::check_dead() {
     return shooter_HP <= 0;          //returnera true om HP är mindre/lika med noll
@@ -71,8 +71,8 @@ void Shooter::decreaseHP(int damage) {
 
 };
 
-void Shooter::shoot_player(int playerX, int playerY) {
+/*void Shooter::shoot_player(int playerX, int playerY) {
 
     Projectile projectile(shooter_x, shooter_y);  //skapa en instans av projektil med shooter position
     //inte klar än!
-};
+};*/
