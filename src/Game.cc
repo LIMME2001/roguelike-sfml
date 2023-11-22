@@ -42,20 +42,7 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 	if (event.type == sf::Event::Closed)
 		window.close();
 
-	if (event.type == sf::Event::KeyPressed)
-	{
-		switch (event.key.code) {
-		case sf::Keyboard::W:
-		case sf::Keyboard::A:
-		case sf::Keyboard::S:
-		case sf::Keyboard::D:
-			Element* temp_player = elements.front();
-			temp_player->handle();
-			break;
-		}
-	}
-
-	if(event.type == sf::Event::MouseButtonPressed)
+	if (event.type == sf::Event::MouseButtonPressed)
 	{
 		elements.push_back(new Projectile(elements.front()->get_pos(), static_cast<sf::Vector2f>(sf::Mouse::getPosition(window))));
 	}
@@ -64,7 +51,7 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 
 void Game::update()
 {
-	for (Element* element : elements) 
+	for (Element* element : elements)
 	{
 		element->update();
 	}
@@ -81,7 +68,7 @@ void Game::render(sf::RenderWindow& window)
 	window.clear();
 
 	// TODO: Draw stuff
-	for (Element* element : elements) 
+	for (Element* element : elements)
 	{
 		element->render(window);
 	}
