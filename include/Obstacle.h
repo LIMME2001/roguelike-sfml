@@ -5,20 +5,18 @@
 // =============
 #include <SFML/Graphics.hpp>
 
-class Obstacle : private Static {
+class Obstacle : public Static {
 
 public:
 
     // CONSTRUCTOR(S)
-    Obstacle(float width, float height);
+    Obstacle(int = 1, int = 1);
     ~Obstacle() = default;
 
     // MEMBERFUNCTION(S)
+    
 
 private:
-
-    float width;
-    float height;
 
 };
 
