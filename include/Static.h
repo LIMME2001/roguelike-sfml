@@ -12,6 +12,7 @@ public:
     ~Static();
 
     // MEMBERFUNCTION(S)
+    //void update() override;
 
 private:
 

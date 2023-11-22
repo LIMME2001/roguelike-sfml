@@ -7,6 +7,8 @@
 #include "Element.h"
 #include "Player.h"
 #include "Runner.h"
+#include "Obstacle.h"
+
 
 #include "Projectile.h"
 
@@ -14,6 +16,12 @@ Game::Game(): game_font{}, game_text{}, elements{}
 {
 	elements.push_back(new Player());
 	setup_text(game_font, game_text, sf::Color::Red, "This is the game state!");
+
+	elements.push_back(new Obstacle(0, 0));
+	elements.push_back(new Obstacle(1, 0));
+	elements.push_back(new Obstacle(2, 0));
+	elements.push_back(new Obstacle(3, 0));
+
 }
 
 void Game::spawn_runner() {

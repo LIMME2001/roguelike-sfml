@@ -2,9 +2,9 @@
 
 // CONSTRCUTOR(S)
 
-Static::Static() {/*Custom constructor here*/}
+Static::Static() : Element() {/*Custom constructor here*/}
 
-Static::~Static() {/*Custom Destructor here*/}
+Static::~Static() {}
 
 
 // MEMBERFUNCTION(S)
