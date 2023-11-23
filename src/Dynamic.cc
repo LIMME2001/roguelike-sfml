@@ -25,6 +25,8 @@ sf::Vector2f Dynamic::calculate_direction(sf::Vector2f start_pos, sf::Vector2f e
     return norm_dir;
 }
 
+
+
 void Dynamic::collision(Element* const other)
 {}
 

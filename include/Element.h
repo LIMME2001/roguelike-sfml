@@ -16,16 +16,23 @@ public:
     sf::FloatRect get_bounds() const;
     virtual void collision(Element* const other);
     void render(sf::RenderWindow& window);
+	//sf::Vector2f set_player_coords(sf::Vector2f player_coords);
+
 
     virtual void update();
     virtual void handle();
+    virtual sf::Vector2f calculate_direction(sf::Vector2f start_pos, sf::Vector2f end_pos) const;
 
     bool is_removed() const;
+
+    sf::Vector2f dir;
 
 protected:
     sf::Sprite sprite;
     float x_pos;
     float y_pos;
+    sf::Vector2f player_coords; 
+
 private:
     bool draw_bounds;
 

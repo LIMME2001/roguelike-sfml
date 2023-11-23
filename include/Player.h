@@ -10,7 +10,6 @@ public:
     Player();
     void handle(); // oklart
     void update(); // oklart
-
     void increase_xp(int d_xp);
     int get_xp() const;
 

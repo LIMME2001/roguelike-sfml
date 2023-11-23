@@ -28,7 +28,7 @@ void Game::spawn_runner() {
 	int randomNum = std::rand() % 1000;
 	int chance = randomNum + seconds;
 	if (chance > 1000) {
-		//elements.push_back(new Runner());
+		elements.push_back(new Runner(1,1,1));
 	}
 }
 
@@ -44,13 +44,19 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 	{
 		elements.push_back(new Projectile(elements.front()->get_pos(), static_cast<sf::Vector2f>(sf::Mouse::getPosition(window))));
 	}
+
+	
 }
 
 void Game::update()
 {
+	Game::spawn_runner();
 	// Update each element
+	sf::Vector2f player_coords = elements.front()->get_pos();
 	for (Element* element : elements)
 	{
+		//element->set_player_coords(player_coords);
+		element->dir = element->calculate_direction(element->get_pos(),player_coords);
 		element->update();
 	}
 
@@ -68,7 +74,7 @@ void Game::update()
 	}
 
 // Spawn enemies
-	Game::spawn_runner();
+	
 
 	// TODO: Remove elements with is_removed()
 }

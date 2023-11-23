@@ -14,6 +14,8 @@ float Element::get_y_pos()
     return y_pos;
 }
 
+
+
 sf::Vector2f Element::get_pos()
 {
     return sprite.getPosition();
@@ -30,6 +32,16 @@ sf::FloatRect Element::get_bounds() const
 }
 
 void Element::collision(Element* const other)
+{}
+
+/*
+void Element::set_player_coords(sf::Vector2f player_coords_temp)
+{
+    player_coords = player_coords_temp;
+}
+*/
+
+sf::Vector2f Element::calculate_direction(sf::Vector2f start_pos, sf::Vector2f end_pos) const 
 {}
 
 bool Element::is_removed() const

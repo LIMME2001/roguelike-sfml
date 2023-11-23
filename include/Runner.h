@@ -1,9 +1,10 @@
 #ifndef RUNNER_H
 #define RUNNER_H
 
+#include "Dynamic.h"
 #include "Xp.h"
 
-class Runner {
+class Runner : public Dynamic{
 
 public:
     Runner(int Xspawn, int Yspawn, int HPspawn);
@@ -14,10 +15,11 @@ public:
 
     bool check_dead();
     bool check_collision(int playerX, int playerY, int playerWidth, int playerHeight);
-
+    
     XP createXP();
+    void update();
 
-private:
+private: 
     int runner_HP;
     int runner_x;
     int runner_y;

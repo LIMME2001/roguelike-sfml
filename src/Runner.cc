@@ -1,9 +1,13 @@
 #include "Runner.h"
 #include <cmath>
+#include "TextureManager.h"
+#include <iostream>
 
 using namespace std;
 
-Runner::Runner(int Xspawn, int Yspawn, int HPspawn) : runner_x(Xspawn), runner_y(Yspawn), runner_HP(HPspawn) {}
+Runner::Runner(int Xspawn, int Yspawn, int HPspawn) : runner_x(Xspawn), runner_y(Yspawn), runner_HP(HPspawn) 
+{    sprite.setTexture(TextureManager::load("resources/images/playersmall.png"));
+}
 
 /*bool Runner::check_collision(int playerX, int playerY, int playerWidth, int playerHeight) {
 
@@ -74,4 +78,8 @@ bool Runner::check_dead() {
 XP Runner::createXP() {
     XP instance_xp{runner_x, runner_y, 20};     //skapas en XP-instnas med runner död-position och value 20 exempelvis.
     return instance_xp;
+}
+
+void Runner::update() {
+    move(dir);
 }

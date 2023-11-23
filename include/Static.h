@@ -7,6 +7,7 @@
 class Static : public Element {
 public:
 
+
     // CONSTRCUTOR(S)
     Static();
     ~Static();
