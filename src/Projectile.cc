@@ -1,7 +1,11 @@
 #include "Projectile.h"
 #include "TextureManager.h"
-
+#include "Obstacle.h"
+#include "Player.h"
+#include "Runner.h"
 #include <cmath>
+#include <iostream>
+#include "Element.h"
 
 Projectile::Projectile(sf::Vector2f start, sf::Vector2f end) : speed{5}, Dynamic()
 {
@@ -27,4 +31,25 @@ Projectile::Projectile(sf::Vector2f start, sf::Vector2f end) : speed{5}, Dynamic
 void Projectile::update()
 {
     move(vel);
+}
+
+void Projectile::collision(Element* const other)
+{
+    //Projectile collide with obstacle
+    if (dynamic_cast<Obstacle*>(other))
+    {
+        std::cout << "Projectile - obstacle" << std::endl;
+    }
+
+    //Projectile collide with Enemy
+    if (dynamic_cast<Runner*>(other))
+    {
+        std::cout << "Projectile - enemy" << std::endl;
+    }
+
+    //Projectile collide with Player
+    if (dynamic_cast<Player*>(other))
+    {
+        std::cout << "Projectile - Player" << std::endl;
+    }
 }

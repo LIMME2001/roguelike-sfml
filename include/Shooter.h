@@ -3,7 +3,7 @@
 
 #include "Xp.h"
 
-class Shooter {
+class Shooter : public Dynamic{
 public:
 
     Shooter(int Xspawn, int Yspawn, int HPspawn);
@@ -14,6 +14,7 @@ public:
 
     bool check_dead();
     bool check_collision(int playerX, int playerY, int playerWidth, int playerHeight);
+    void collision(Element* const other) override;
 
     XP createXP();
 

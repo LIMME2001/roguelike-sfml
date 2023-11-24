@@ -1,39 +1,19 @@
 #include "Runner.h"
-#include <cmath>
+#include "Projectile.h"
 #include "TextureManager.h"
+#include "Obstacle.h"
+#include "Player.h"
+#include "Element.h"
+
+#include <cmath>
 #include <iostream>
+
 
 using namespace std;
 
 Runner::Runner(int Xspawn, int Yspawn, int HPspawn) : runner_x(Xspawn), runner_y(Yspawn), runner_HP(HPspawn) 
 {    sprite.setTexture(TextureManager::load("resources/images/playersmall.png"));
 }
-
-/*bool Runner::check_collision(int playerX, int playerY, int playerWidth, int playerHeight) {
-
-    //hitbox av Runner
-    int RunnerLeft = runner_x;
-    int RunnerRight = runner_x + runner_width;
-    int RunnerTop = runner_y + runner_height;
-    int RunnerBottom = runner_y;
-
-    //hitbox av spelaren
-    int playerLeft = playerX;
-    int playerRight = playerX + playerWidth;
-    int playerTop = playerY + playerHeight;
-    int playerBottom = playerY;
-
-    if (RunnerLeft <= playerRight &&
-        RunnerRight >= playerLeft &&
-        RunnerBottom <= playerTop &&
-        RunnerTop >= playerBottom) {
-
-        return true;
-
-    }
-
-    return false;
-};*/
 
 // TODO: Look if sprite from Element.h can be used (sprite.move) instead
 // of runner_x, runner_y. For direction use Dynamic::calculate_direction instead.
@@ -56,13 +36,6 @@ void Runner::move_to_player(int playerX, int playerY) {
     runner_y += static_cast<int>(dy * movment_speed);
 }
 
-/*void Runner::attack_player(int& playerHP) {
-
-    if (check_collision == true) {
-        playerHP -= 10;          //här minskas med 10 som ett ex.
-    };
-};*/
-
 // TODO: Look to use Dynamic::update_health instead.
 void Runner::decreaseHP(int damage) {
     runner_HP -= damage;            //minska HP med given skada
@@ -82,4 +55,25 @@ XP Runner::createXP() {
 
 void Runner::update() {
     move(dir);
+}
+
+void Runner::collision(Element* const other) {
+
+    //Runner collide with obstacle, stand still
+    if (dynamic_cast<Obstacle*>(other))
+    {
+        std::cout << "Runner - obstacle" << std::endl;
+    }
+
+    //Runner collide with projectile
+    if (dynamic_cast<Projectile*>(other))
+    {
+        std::cout << "Runner - Projectile" << std::endl;
+    }
+
+    //Runner collide with Player
+    if (dynamic_cast<Player*>(other))
+    {
+        std::cout << "Runner - Player" << std::endl;
+    }
 }

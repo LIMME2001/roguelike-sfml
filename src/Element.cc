@@ -32,7 +32,8 @@ sf::FloatRect Element::get_bounds() const
 }
 
 void Element::collision(Element* const other)
-{}
+{
+}
 
 /*
 void Element::set_player_coords(sf::Vector2f player_coords_temp)

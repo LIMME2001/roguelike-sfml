@@ -1,5 +1,13 @@
 #include "Shooter.h"
+#include "Projectile.h"
+#include "TextureManager.h"
+#include "Obstacle.h"
+#include "Player.h"
+#include "Element.h"
+
 #include <cmath>
+#include <iostream>
+
 
 using namespace std;
 
@@ -26,32 +34,6 @@ void Shooter::move_to_player(int playerX, int playerY) {
     shooter_y += static_cast<int>(dy * movment_speed);
 }
 
-/*bool Shooter::check_collision(int playerX, int playerY, int playerWidth, int playerHeight) {
-
-    //hitbox av shooter
-    int shooterLeft = shooter_x;
-    int shooterRight = shooter_x +  shooter bredd ;
-    int shooterTop = shooter_y +  shooter höjd ;
-    int shooterBottom = shooter_y;
-
-    //hitbox av spelaren
-    int playerLeft = playerX;
-    int playerRight = playerX + playerWidth;
-    int playerTop = playerY + playerHeight;
-    int playerBottom = playerY;
-
-    if (shooterLeft <= playerRight &&
-        shooterRight >= playerLeft &&
-        shooterBottom <= playerTop &&
-        shooterTop >= playerBottom) {
-
-        return true;
-
-    }
-
-    return false;
-};*/
-
 bool Shooter::check_dead() {
     return shooter_HP <= 0;          //returnera true om HP är mindre/lika med noll
 }
@@ -70,8 +52,23 @@ void Shooter::decreaseHP(int damage) {
     }
 }
 
-/*void Shooter::shoot_player(int playerX, int playerY) {
+void Shooter::collision(Element* const other) {
 
-    Projectile projectile(shooter_x, shooter_y);  //skapa en instans av projektil med shooter position
-    //inte klar än!
-};*/
+    //Shooter collide with obstacle, stand still
+    if (dynamic_cast<Obstacle*>(other))
+    {
+        std::cout << "Shooter - obstacle" << std::endl;
+    }
+
+    //Shooter collide with projectile
+    if (dynamic_cast<Projectile*>(other))
+    {
+        std::cout << "Shooter - Projectile" << std::endl;
+    }
+
+    //Shooter collide with Player
+    if (dynamic_cast<Player*>(other))
+    {
+        std::cout << "Shooter - Player" << std::endl;
+    }
+}

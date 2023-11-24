@@ -12,6 +12,7 @@ public:
     void update(); // oklart
     void increase_xp(int d_xp);
     int get_xp() const;
+    void collision(Element* const other) override;
 
 private:
     int pickup_radius;

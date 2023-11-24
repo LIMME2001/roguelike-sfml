@@ -1,5 +1,8 @@
 #include "Player.h"
 #include "TextureManager.h"
+#include <iostream>
+#include "Obstacle.h"
+#include "Projectile.h"
 
 Player::Player() : Dynamic()
 {
@@ -19,7 +22,20 @@ void Player::handle()
 {
 }
 
+void Player::collision(Element* const other)
+{
+    //Player collide with obstacle, stand still
+    if (dynamic_cast<Obstacle*>(other))
+    {
+        std::cout << "Player hit obstacle" << std::endl;
+    }
 
+    //Player collide with projectile, player get xp
+    if (dynamic_cast<Projectile*>(other))
+    {
+        std::cout << "Player hit Projectile" << std::endl;
+    }
+}
 
 void Player::increase_xp(int d_xp)
 {

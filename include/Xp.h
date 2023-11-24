@@ -12,7 +12,7 @@ public:
     void grow_XP (Player& player, int XP_points);
 
     bool check_collision (int playerX, int playerY, int playerWidth, int playerHeight);
-
+    void collision(Element* const other) override;
 
 private:
     int XP_x;
