@@ -18,10 +18,12 @@ public:
 	{
 		sprite.setFillColor(sf::Color::Blue);
 		sprite.setSize(size);
+		sprite.setOrigin(size / 2.0f);
 		sprite.setPosition(pos);
 	}
 
-	void update(float delta_t) {
+	void update(float highscore) {
+		sprite.setPosition(pos + sf::Vector2f(0, highscore));
 	}
 
 	void render(sf::RenderWindow& window) {window.draw(sprite);}
@@ -36,9 +38,10 @@ private:
 	sf::Vector2f vel;
 	sf::Vector2f acc;
 	float speed;
+	float highscore;
 	sf::RectangleShape sprite;
 public:
-	Player(sf::Vector2f start_pos, sf::Vector2f size, float speed): pos{start_pos}, vel{}, acc{sf::Vector2f(0, 1.0f)}, speed{speed}
+	Player(sf::Vector2f start_pos, sf::Vector2f size, float speed): pos{start_pos}, vel{}, acc{sf::Vector2f(0, 1.0f)}, speed{speed}, highscore{0}
 	{
 		sprite.setFillColor(sf::Color::White);
 		sprite.setSize(size);
@@ -54,6 +57,10 @@ public:
 					vel.y = -0.3;
 				}
 			}
+			if (event.key.code == 0)
+			{
+				std::cout << highscore << std::endl;
+			}
 		}
 	}
 	void update(float delta_t) {
@@ -62,18 +69,20 @@ public:
 		pos += vel;
 
 		// Input
-		sf::Vector2f vel[2] = {sf::Vector2f(speed, 0), sf::Vector2f(-speed, 0)};
+		sf::Vector2f dir[2] = {sf::Vector2f(speed, 0), sf::Vector2f(-speed, 0)};
 		sf::Keyboard::Key keys[2] = {sf::Keyboard::Right, sf::Keyboard::Left};
 		for (unsigned int i = 0; i < 2; ++i)
 		{
 			if (sf::Keyboard::isKeyPressed(keys[i]))
 			{
-				pos += vel[i] * delta_t;
+				pos += dir[i] * delta_t;
 			}
 		}
 
+		highscore = std::max(highscore, 450 - pos.y);
 		// Update pos
 		sprite.setPosition(pos);
+
 	}
 	void render(sf::RenderWindow& window) {window.draw(sprite);}
 
@@ -90,6 +99,8 @@ public:
 		}
 	}
 
+	float get_highscore() {return highscore;}
+
 	sf::FloatRect bounds() {return sprite.getGlobalBounds();}
 };
 
@@ -103,16 +114,20 @@ int main()
 	//window.setFramerateLimit(60);
 
 	sf::Clock clock;
-	sf::Vector2f player_pos(100, 100);
+	sf::Vector2f player_pos(win_width / 2, 470);
 	sf::Vector2f player_size(10, 20);
 	float player_speed{300};
 	Player* player = new Player{player_pos, player_size, player_speed};
 
 	// Platforms
-	sf::Vector2f plat_pos(50, 500);
+	sf::Vector2f plat_pos(win_width / 2, 500);
 	sf::Vector2f plat_size(150, 5);
 	std::vector<Platform*> platforms;
 	platforms.push_back(new Platform{plat_pos, plat_size});
+	for (int i = 1; i < 10; ++i)
+	{
+		platforms.push_back(new Platform{plat_pos + sf::Vector2f(rand() % 200 - 100, -75 * i), plat_size});
+	}
 
 	// main loop
 	while (window.isOpen())
@@ -132,6 +147,10 @@ int main()
 		// Update logic
 		sf::Time delta = clock.restart();
 		player->update(delta.asSeconds());
+		for (Platform* p : platforms)
+		{
+			p->update(player->get_highscore());
+		}
 
 		// Collisions
 		for (Platform* p : platforms)
