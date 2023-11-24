@@ -15,6 +15,7 @@ public:
 	void update() override;
 	void render(sf::RenderWindow& window) override;
 	void spawn_runner();
+	void spawn_shooter();
 private:
 	sf::Font game_font;
 	sf::Text game_text;

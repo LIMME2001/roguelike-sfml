@@ -6,6 +6,7 @@
 #include "Element.h"
 #include "Player.h"
 #include "Runner.h"
+#include "Shooter.h"
 #include "Obstacle.h"
 #include "Projectile.h"
 
@@ -32,6 +33,17 @@ void Game::spawn_runner() {
 	}
 }
 
+void Game::spawn_shooter() {
+	// Needs balancing
+	int seconds;
+	seconds = time.getElapsedTime().asSeconds();
+	int randomNum = std::rand() % 1000;
+	int chance = randomNum + seconds;
+	if (chance > 1000) {
+		elements.push_back(new Shooter(300,1,1));
+	}
+}
+
 void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWindow& window)
 {
 	// Close window
@@ -42,7 +54,7 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 	// Spawn new projectile
 	if (event.type == sf::Event::MouseButtonPressed)
 	{
-		elements.push_back(new Projectile(elements.front()->get_pos(), static_cast<sf::Vector2f>(sf::Mouse::getPosition(window))));
+		elements.push_back(new Projectile(elements.front()->get_pos(), static_cast<sf::Vector2f>(sf::Mouse::getPosition(window)), true));
 	}
 
 	
@@ -50,7 +62,9 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 
 void Game::update()
 {
-	Game::spawn_runner();
+	//spawn_runner();
+	spawn_shooter();
+
 	// Update each element
 	sf::Vector2f player_coords = elements.front()->get_pos();
 	for (Element* element : elements)
@@ -73,10 +87,18 @@ void Game::update()
 		}
 	}
 
-// Spawn enemies
-	
+	for (unsigned i {0}; i < elements.size();) {
 
-	// TODO: Remove elements with is_removed()
+		if (elements.at(i) -> is_removed()) {
+
+			std::swap(elements.at(i), elements.back());
+			delete elements.back();
+			elements.pop_back();
+		}
+		else {
+			++i;
+		}
+	}
 }
 
 void Game::render(sf::RenderWindow& window)

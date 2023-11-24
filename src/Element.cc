@@ -1,6 +1,6 @@
 #include "Element.h"
 
-Element::Element(): draw_bounds{true}
+Element::Element(): draw_bounds{true}, removed{false}
 {
 }
 
@@ -46,7 +46,9 @@ sf::Vector2f Element::calculate_direction(sf::Vector2f start_pos, sf::Vector2f e
 {}
 
 bool Element::is_removed() const
-{} //TODO: just a stub
+{
+    return removed;
+}
 
 void Element::render(sf::RenderWindow& window)
 {

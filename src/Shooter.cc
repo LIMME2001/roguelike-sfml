@@ -11,7 +11,10 @@
 
 using namespace std;
 
-Shooter::Shooter(int Xspawn, int Yspawn, int HPspawn) : shooter_x(Xspawn), shooter_y(Yspawn), shooter_HP(HPspawn) {};
+Shooter::Shooter(int Xspawn, int Yspawn, int HPspawn) : shooter_x(Xspawn), shooter_y(Yspawn), shooter_HP(HPspawn) 
+{
+    sprite.setTexture(TextureManager::load("resources/images/playersmall.png"));
+};
 
 // TODO: Look if sprite from Element.h can be used (sprite.move) instead
 // of runner_x, runner_y. For direction use Dynamic::calculate_direction instead.
@@ -57,7 +60,7 @@ void Shooter::collision(Element* const other) {
     //Shooter collide with obstacle, stand still
     if (dynamic_cast<Obstacle*>(other))
     {
-        std::cout << "Shooter - obstacle" << std::endl;
+        //std::cout << "Shooter - obstacle" << std::endl;
     }
 
     //Shooter collide with projectile

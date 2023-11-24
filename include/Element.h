@@ -31,7 +31,8 @@ protected:
     sf::Sprite sprite;
     float x_pos;
     float y_pos;
-    sf::Vector2f player_coords; 
+    sf::Vector2f player_coords;
+    bool removed;
 
 private:
     bool draw_bounds;

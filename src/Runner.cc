@@ -12,7 +12,8 @@
 using namespace std;
 
 Runner::Runner(int Xspawn, int Yspawn, int HPspawn) : runner_x(Xspawn), runner_y(Yspawn), runner_HP(HPspawn) 
-{    sprite.setTexture(TextureManager::load("resources/images/playersmall.png"));
+{    
+    sprite.setTexture(TextureManager::load("resources/images/playersmall.png"));
 }
 
 // TODO: Look if sprite from Element.h can be used (sprite.move) instead

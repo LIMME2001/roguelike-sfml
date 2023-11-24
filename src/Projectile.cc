@@ -3,11 +3,13 @@
 #include "Obstacle.h"
 #include "Player.h"
 #include "Runner.h"
+#include "Element.h"
+#include "Shooter.h"
+
 #include <cmath>
 #include <iostream>
-#include "Element.h"
 
-Projectile::Projectile(sf::Vector2f start, sf::Vector2f end) : speed{5}, Dynamic()
+Projectile::Projectile(sf::Vector2f start, sf::Vector2f end, bool player_shot) : speed{5}, player_shot{player_shot}, Dynamic()
 {
     // Initialize basic sprite stuff
     sprite.setTexture(TextureManager::load("resources/images/projectilesmall.jpg"));
@@ -38,18 +40,37 @@ void Projectile::collision(Element* const other)
     //Projectile collide with obstacle
     if (dynamic_cast<Obstacle*>(other))
     {
+        removed = true;
         std::cout << "Projectile - obstacle" << std::endl;
     }
 
     //Projectile collide with Enemy
     if (dynamic_cast<Runner*>(other))
-    {
-        std::cout << "Projectile - enemy" << std::endl;
+    {   
+        if (player_shot) {
+            removed = true;
+            std::cout << "Projectile - Runner" << std::endl;
+        }
+     
+    }
+
+    //Projectile collide with Enemy
+    if (dynamic_cast<Shooter*>(other))
+    {   
+        if (player_shot) {
+            removed = true;
+            std::cout << "Projectile - Shooter" << std::endl;
+        }
+     
     }
 
     //Projectile collide with Player
     if (dynamic_cast<Player*>(other))
     {
-        std::cout << "Projectile - Player" << std::endl;
+        if (!player_shot)
+        {
+            removed = true;
+            std::cout << "Projectile - Player" << std::endl;
+        }
     }
 }

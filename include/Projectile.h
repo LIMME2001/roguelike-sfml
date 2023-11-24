@@ -7,14 +7,15 @@
 class Projectile : public Dynamic
 {
 public:
-    Projectile(sf::Vector2f start, sf::Vector2f end);
+    Projectile(sf::Vector2f start, sf::Vector2f end, bool player_shot);
     void update() override;
     void collision(Element* const other) override;
 
 private:
     float speed;
     float angle;
-    
+    bool player_shot;
+
     sf::Vector2f vel;
 };
 
