@@ -23,13 +23,17 @@ LDFLAGS = -lsfml-window -lsfml-graphics -lsfml-system
 #MAINFILE := main.cpp
 
 # Object modules
-OBJECTS =  $(OBJDIR)/drawtime.o  $(OBJDIR)/move.o  $(OBJDIR)/omegatroll.o
+OBJECTS =  $(OBJDIR)/drawtime.o  $(OBJDIR)/move.o  $(OBJDIR)/omegatroll.o \
+$(OBJDIR)/platformer.o
 EXECS = $(patsubst objdir/%.o,%,$(OBJECTS))
 # Main objetics - created with 'make' or 'make main'.
 #main: $(OBJECTS) Makefile 
 #	$(CCC) -I$(IDIR) $(CCFLAGS) -o main $(OBJECTS) $(LDFLAGS)
 
-all: move drawtime omegatroll shootcircle bouncecircle bouncesprite
+all: move drawtime omegatroll shootcircle bouncecircle bouncesprite platformer
+
+platformer: $(OBJDIR)/platformer.o
+	$(CCC) $(OBJDIR)/platformer.o -o $@ $(LDFLAGS)
 
 bouncesprite: $(OBJDIR)/bouncesprite.o
 	$(CCC) $(OBJDIR)/bouncesprite.o -o $@ $(LDFLAGS)
@@ -50,6 +54,9 @@ omegatroll: $(OBJDIR)/omegatroll.o
 	$(CCC) $(OBJDIR)/omegatroll.o -o $@ $(LDFLAGS)
 
 # Part objectives
+$(OBJDIR)/platformer.o: $(SRC)/platformer.cc dir
+	@$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/platformer.cc -o $(OBJDIR)/platformer.o
+
 $(OBJDIR)/bouncesprite.o: $(SRC)/bouncesprite.cc dir
 	@$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/bouncesprite.cc -o $(OBJDIR)/bouncesprite.o
 
