@@ -17,6 +17,7 @@ public:
 	void spawn_runner();
 	void spawn_shooter();
 private:
+	bool running;
 	sf::Font game_font;
 	sf::Text game_text;
 	sf::Clock time;

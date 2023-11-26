@@ -10,7 +10,7 @@
 #include "Obstacle.h"
 #include "Projectile.h"
 
-Game::Game(): game_font{}, game_text{}, elements{}
+Game::Game(): running{true}, game_font{}, game_text{}, elements{}
 {
 	// Spawn player
 	elements.push_back(new Player());
@@ -20,6 +20,10 @@ Game::Game(): game_font{}, game_text{}, elements{}
 	elements.push_back(new Obstacle(1, 0));
 	elements.push_back(new Obstacle(2, 0));
 	elements.push_back(new Obstacle(3, 0));
+
+	setup_text(game_font, game_text, sf::Color::Yellow, "Paused, escape to continue!");
+	game_text.setOrigin(game_text.getGlobalBounds().width / 2, game_text.getGlobalBounds().height / 2);
+	game_text.setPosition(400, 300);
 }
 
 void Game::spawn_runner() {
@@ -29,7 +33,7 @@ void Game::spawn_runner() {
 	int randomNum = std::rand() % 1000;
 	int chance = randomNum + seconds;
 	if (chance > 1000) {
-		elements.push_back(new Runner(1,1,1));
+		elements.push_back(new Runner(1, 1, 1));
 	}
 }
 
@@ -40,7 +44,7 @@ void Game::spawn_shooter() {
 	int randomNum = std::rand() % 1000;
 	int chance = randomNum + seconds;
 	if (chance > 1000) {
-		elements.push_back(new Shooter(300,1,1));
+		elements.push_back(new Shooter(300, 1, 1));
 	}
 }
 
@@ -52,51 +56,62 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 
 	// TODO: Maybe run handle for each element and put this is player's handle?
 	// Spawn new projectile
-	if (event.type == sf::Event::MouseButtonPressed)
+	if (running)
 	{
-		elements.push_back(new Projectile(elements.front()->get_pos(), static_cast<sf::Vector2f>(sf::Mouse::getPosition(window)), true));
+		if (event.type == sf::Event::MouseButtonPressed)
+		{
+			elements.push_back(new Projectile(elements.front()->get_pos(), static_cast<sf::Vector2f>(sf::Mouse::getPosition(window)), true));
+		}
 	}
 
-	
+	if (event.type == sf::Event::KeyPressed)
+	{
+		// Enter pressed
+		if (event.key.code == sf::Keyboard::Escape)
+			running = !running;
+	}
+
 }
 
 void Game::update()
 {
-	//spawn_runner();
-	spawn_shooter();
+	if (running) {
+		// Spawn enemies
+		spawn_runner();
+		//spawn_shooter();
 
-	// Update each element
-	sf::Vector2f player_coords = elements.front()->get_pos();
-	for (Element* element : elements)
-	{
-		//element->set_player_coords(player_coords);
-		element->dir = element->calculate_direction(element->get_pos(),player_coords);
-		element->update();
-	}
-
-	// TODO: Handle collisions
-	for (unsigned i{0}; i < elements.size(); ++i)
-	{
-		for (unsigned j{i + 1}; j < elements.size(); ++j)
+		// Update each element
+		sf::Vector2f player_coords = elements.front()->get_pos();
+		for (Element* element : elements)
 		{
-			if (elements.at(i)->collides(elements.at(j)))
+			//element->set_player_coords(player_coords);
+			element->dir = element->calculate_direction(element->get_pos(), player_coords);
+			element->update();
+		}
+
+		// Handle collisions
+		for (unsigned i{0}; i < elements.size(); ++i)
+		{
+			for (unsigned j{i + 1}; j < elements.size(); ++j)
 			{
-				elements.at(i)->collision(elements.at(j));
-				elements.at(j)->collision(elements.at(i));
+				if (elements.at(i)->collides(elements.at(j)))
+				{
+					elements.at(i)->collision(elements.at(j));
+					elements.at(j)->collision(elements.at(i));
+				}
 			}
 		}
-	}
 
-	for (unsigned i {0}; i < elements.size();) {
-
-		if (elements.at(i) -> is_removed()) {
-
-			std::swap(elements.at(i), elements.back());
-			delete elements.back();
-			elements.pop_back();
-		}
-		else {
-			++i;
+		// Remove objects
+		for (unsigned i {0}; i < elements.size();) {
+			if (elements.at(i) -> is_removed()) {
+				std::swap(elements.at(i), elements.back());
+				delete elements.back();
+				elements.pop_back();
+			}
+			else {
+				++i;
+			}
 		}
 	}
 }
@@ -106,10 +121,20 @@ void Game::render(sf::RenderWindow& window)
 	// Clear screen
 	window.clear();
 
+	// TODO: Draw background
+
 	// Draw elements
 	for (Element* element : elements)
 	{
 		element->render(window);
+	}
+
+	if (!running)
+	{
+		sf::RectangleShape bg(sf::Vector2f(800, 600));
+		bg.setFillColor(sf::Color(0, 0, 0, 100));
+		window.draw(bg);
+		window.draw(game_text);
 	}
 
 	// Update the window
