@@ -9,40 +9,18 @@
 
 using namespace std;
 
-XP::XP(int Xspawn, int Yspawn, int value, sf::Vector2f spawn_pos) : XP_x(Xspawn), XP_y(Yspawn), XP_value (value), Dynamic(spawn_pos) {
+XP::XP(sf::Vector2f spawn_pos, int value) : XP_value (value), Dynamic(spawn_pos) {
     sprite.setTexture(TextureManager::load("resources/images/playersmall.png"));
 };
 
-// TODO: Look if sprite from Element.h can be used (sprite.move) instead
-// For direction use Dynamic::calculate_direction instead.
-void XP::move_to_player(int playerX, int playerY) {
-
-    //riktning mot spelaren
-    int dx = playerX - XP_x;
-    int dy = playerY - XP_y;
-
-    //avstånd mellan XP och spelaren
-    double distance = sqrt((dx ^ 2) + (dy ^ 2));
-    if (distance != 0) {                        //normalisering
-        dx /= distance;
-        dy /= distance;
-
-    }
-
-    double movment_speed (1.5);
-    //uppdatering av positionen av XP inför flyttning mot spelaren
-    XP_x += static_cast<int>(dx * movment_speed);
-    XP_y += static_cast<int>(dy * movment_speed);
-};
+int XP::get_xp_value() const
+{
+    return XP_value;
+}
 
 void XP::update() {
     move(dir);
 }
-
-void XP::grow_XP (Player& player, int XP_points) {
-    XP_points = (XP_value);
-    player.increase_xp(XP_points); //ökar spelarens XP med en funktion från player klassen.
-};
 
 void XP::collision(Element* const other) {
 
