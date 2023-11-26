@@ -13,7 +13,7 @@
 Game::Game(): running{true}, game_over{false}, game_font{}, game_text{}, elements{}, State()
 {
 	// Spawn player
-	elements.push_back(new Player());
+	elements.push_back(new Player(sf::Vector2f(540,360)));
 
 	// Spawn obstacles
 	elements.push_back(new Obstacle(0, 0));
@@ -21,7 +21,7 @@ Game::Game(): running{true}, game_over{false}, game_font{}, game_text{}, element
 	elements.push_back(new Obstacle(2, 0));
 	elements.push_back(new Obstacle(3, 0));
 
-	setup_text(game_font, game_text, sf::Color::Yellow, "Paused, escape to continue!");
+	setup_text(game_font, game_text, sf::Color::Yellow, "Paused, escape to continue!", 50);
 	game_text.setOrigin(game_text.getGlobalBounds().width / 2, game_text.getGlobalBounds().height / 2);
 	game_text.setPosition(400, 300);
 }

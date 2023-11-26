@@ -14,9 +14,6 @@ Player::Player(sf::Vector2f spawn_pos) : Dynamic(spawn_pos)
 
     sprite.setOrigin(rect.width / 2, rect.height / 2);
 
-    x_pos = 960;
-    y_pos = 540;
-    sprite.setPosition(x_pos, y_pos); //TODO: adjust start position so it's centered
 }
 
 // TODO: Maybe put spawning of new projectiles from Game::handle here instead
