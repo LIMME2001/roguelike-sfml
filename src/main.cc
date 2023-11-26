@@ -31,7 +31,11 @@ int main()
 
 		// Draw on screen
 		current_state->render(window);
-	}
 
+		if (current_state->is_removed()) {
+			delete current_state;
+			states.pop();
+		}
+	}
 	return 0;
 }

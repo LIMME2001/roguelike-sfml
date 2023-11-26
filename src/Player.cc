@@ -2,6 +2,8 @@
 #include "TextureManager.h"
 #include <iostream>
 #include "Obstacle.h"
+#include "Runner.h"
+#include "Shooter.h"
 #include "Projectile.h"
 
 Player::Player() : Dynamic()
@@ -39,6 +41,20 @@ void Player::collision(Element* const other)
         //     std::cout << "Projectile - Shooter" << std::endl;
         // }
         std::cout << "Player hit Projectile" << std::endl;
+    }
+
+    //Projectile collide with Enemy
+    if (dynamic_cast<Runner*>(other))
+    {
+        update_health(-1);
+        std::cout << "Player - Runner" << std::endl;
+    }
+
+    //Projectile collide with Enemy
+    if (dynamic_cast<Shooter*>(other))
+    {
+        update_health(-1);
+        std::cout << "Player - Shooter" << std::endl;
     }
 
     if (get_health() <= 0)

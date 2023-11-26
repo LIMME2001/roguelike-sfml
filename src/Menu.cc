@@ -4,7 +4,7 @@
 #include "Game.h"
 #include <iostream>
 
-Menu::Menu(): menu_font{}, menu_text{}
+Menu::Menu(): menu_font{}, menu_text{}, State()
 {
 	setup_text(menu_font, menu_text, sf::Color::Yellow, "Press enter to play!");
 }

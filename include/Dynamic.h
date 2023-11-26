@@ -7,7 +7,7 @@
 class Dynamic : public Element
 {
 public:
-	Dynamic(int hp = 1);
+	Dynamic(int hp = 3);
 protected:
 	int speed;
 	int health;

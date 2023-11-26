@@ -10,7 +10,7 @@
 #include "Obstacle.h"
 #include "Projectile.h"
 
-Game::Game(): running{true}, game_font{}, game_text{}, elements{}
+Game::Game(): running{true}, game_over{false}, game_font{}, game_text{}, elements{}, State()
 {
 	// Spawn player
 	elements.push_back(new Player());
@@ -68,14 +68,17 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 	{
 		// Enter pressed
 		if (event.key.code == sf::Keyboard::Escape)
+		{
 			running = !running;
+			if (game_over)
+				removed = true;
+		}
 	}
-
 }
 
 void Game::update()
 {
-	if (running) {
+	if (running && !game_over) {
 		// Spawn enemies
 		spawn_runner();
 		//spawn_shooter();
@@ -102,6 +105,11 @@ void Game::update()
 			}
 		}
 
+		game_over = elements.front()->is_removed();
+		if (game_over) {
+			std::cout << "GAME OVER" << std::endl;
+		}
+
 		// Remove objects
 		for (unsigned i {0}; i < elements.size();) {
 			if (elements.at(i) -> is_removed()) {
@@ -116,12 +124,10 @@ void Game::update()
 	}
 }
 
-void Game::render(sf::RenderWindow& window)
+void Game::render(sf::RenderWindow & window)
 {
 	// Clear screen
-	window.clear();
-
-	// TODO: Draw background
+	window.clear(sf::Color(0, 99, 0));
 
 	// Draw elements
 	for (Element* element : elements)
@@ -129,11 +135,20 @@ void Game::render(sf::RenderWindow& window)
 		element->render(window);
 	}
 
-	if (!running)
+	if (!running && !game_over)
 	{
 		sf::RectangleShape bg(sf::Vector2f(800, 600));
 		bg.setFillColor(sf::Color(0, 0, 0, 100));
 		window.draw(bg);
+		window.draw(game_text);
+	} else if (game_over)
+	{
+		sf::RectangleShape bg(sf::Vector2f(800, 600));
+		bg.setFillColor(sf::Color(255, 0, 0, 150));
+		window.draw(bg);
+		game_text.setString("Game over! Escape to return to menu!");
+		game_text.setOrigin(game_text.getGlobalBounds().width / 2, game_text.getGlobalBounds().height / 2);
+		game_text.setPosition(400, 300);
 		window.draw(game_text);
 	}
 

@@ -1,7 +1,14 @@
 #include "State.h"
 #include <string>
 
+State::State(): removed{false} {}
+
 void State::update() {}
+
+bool State::is_removed() const
+{
+	return removed;
+}
 
 void State::setup_text(sf::Font& font, sf::Text& text, const sf::Color color, const std::string& text_string)
 {
