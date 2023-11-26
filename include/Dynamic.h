@@ -7,7 +7,7 @@
 class Dynamic : public Element
 {
 public:
-	Dynamic(int hp = 3);
+	Dynamic(sf::Vector2f spawn_pos, int hp = 3);
 protected:
 	int speed;
 	int health;

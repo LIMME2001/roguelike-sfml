@@ -4,7 +4,7 @@
 
 // CONSTRCUTOR(S)
 
-Obstacle::Obstacle(int x, int y) : Static() {
+Obstacle::Obstacle(int x, int y, sf::Vector2f spawn_pos) : Static(spawn_pos) {
 
     sprite.setTexture(TextureManager::load("resources/images/bookshelfsmall.png"));
 

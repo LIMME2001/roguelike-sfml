@@ -2,7 +2,7 @@
 #include <cmath>
 #include <SFML/Graphics.hpp>
 #include <iostream>
-Dynamic::Dynamic(int hp): health {hp}, Element()
+Dynamic::Dynamic(sf::Vector2f spawn_pos, int hp): health {hp}, Element(spawn_pos)
 {}
 //Element(x_pos, y_pos, texture)
 

@@ -61,6 +61,7 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 		if (event.type == sf::Event::MouseButtonPressed)
 		{
 			elements.push_back(new Projectile(elements.front()->get_pos(), static_cast<sf::Vector2f>(sf::Mouse::getPosition(window)), true));
+			elements.push_back(new XP(1, 1, 1, static_cast<sf::Vector2f>(sf::Mouse::getPosition(window))));
 		}
 	}
 

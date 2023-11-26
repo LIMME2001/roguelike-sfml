@@ -9,7 +9,9 @@
 
 using namespace std;
 
-XP::XP(int Xspawn, int Yspawn, int value) : XP_x(Xspawn), XP_y(Yspawn), XP_value (value) {};
+XP::XP(int Xspawn, int Yspawn, int value, sf::Vector2f spawn_pos) : XP_x(Xspawn), XP_y(Yspawn), XP_value (value), Dynamic(spawn_pos) {
+    sprite.setTexture(TextureManager::load("resources/images/playersmall.png"));
+};
 
 // TODO: Look if sprite from Element.h can be used (sprite.move) instead
 // For direction use Dynamic::calculate_direction instead.
@@ -32,6 +34,10 @@ void XP::move_to_player(int playerX, int playerY) {
     XP_x += static_cast<int>(dx * movment_speed);
     XP_y += static_cast<int>(dy * movment_speed);
 };
+
+void XP::update() {
+    move(dir);
+}
 
 void XP::grow_XP (Player& player, int XP_points) {
     XP_points = (XP_value);

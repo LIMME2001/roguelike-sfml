@@ -6,7 +6,7 @@
 #include "Shooter.h"
 #include "Projectile.h"
 
-Player::Player() : Dynamic()
+Player::Player(sf::Vector2f spawn_pos) : Dynamic(spawn_pos)
 {
     sprite.setTexture(TextureManager::load("resources/images/playersmall.png"));
 

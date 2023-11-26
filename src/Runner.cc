@@ -11,7 +11,7 @@
 
 using namespace std;
 
-Runner::Runner(int Xspawn, int Yspawn, int HPspawn) : runner_x(Xspawn), runner_y(Yspawn), runner_HP(HPspawn)
+Runner::Runner(int Xspawn, int Yspawn, int HPspawn, sf::Vector2f spawn_pos) : runner_x(Xspawn), runner_y(Yspawn), runner_HP(HPspawn), Dynamic(spawn_pos)
 {
     sprite.setTexture(TextureManager::load("resources/images/playersmall.png"));
 }

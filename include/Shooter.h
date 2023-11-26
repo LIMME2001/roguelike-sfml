@@ -3,10 +3,10 @@
 
 #include "Xp.h"
 
-class Shooter : public Dynamic{
+class Shooter : public Dynamic {
 public:
 
-    Shooter(int Xspawn, int Yspawn, int HPspawn);
+    Shooter(int Xspawn, int Yspawn, int HPspawn, sf::Vector2f spawn_pos = sf::Vector2f(0, 0));
 
     void move_to_player(int playerX, int playerY);
     void decreaseHP(int damage);

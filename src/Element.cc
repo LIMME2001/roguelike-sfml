@@ -1,7 +1,8 @@
 #include "Element.h"
 
-Element::Element(): draw_bounds{true}, removed{false}
+Element::Element(sf::Vector2f spawn_pos): draw_bounds{true}, removed{false}
 {
+    sprite.setPosition(spawn_pos);
 }
 
 float Element::get_x_pos()

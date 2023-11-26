@@ -9,7 +9,7 @@
 #include <cmath>
 #include <iostream>
 
-Projectile::Projectile(sf::Vector2f start, sf::Vector2f end, bool player_shot) : speed{5}, player_shot{player_shot}, Dynamic(1)
+Projectile::Projectile(sf::Vector2f start, sf::Vector2f end, bool player_shot) : speed{5}, player_shot{player_shot}, Dynamic(start, 1)
 {
     // Initialize basic sprite stuff
     sprite.setTexture(TextureManager::load("resources/images/projectilesmall.jpg"));

@@ -11,7 +11,7 @@
 
 using namespace std;
 
-Shooter::Shooter(int Xspawn, int Yspawn, int HPspawn) : shooter_x(Xspawn), shooter_y(Yspawn), shooter_HP(HPspawn)
+Shooter::Shooter(int Xspawn, int Yspawn, int HPspawn, sf::Vector2f spawn_pos) : shooter_x(Xspawn), shooter_y(Yspawn), shooter_HP(HPspawn), Dynamic(spawn_pos)
 {
     sprite.setTexture(TextureManager::load("resources/images/playersmall.png"));
 };

@@ -6,7 +6,7 @@
 
 class Element {
 public:
-    Element();
+    Element(sf::Vector2f spawn_pos);
     virtual ~Element() = default;
 
     float get_x_pos();
@@ -16,7 +16,7 @@ public:
     sf::FloatRect get_bounds() const;
     virtual void collision(Element* const other);
     void render(sf::RenderWindow& window);
-	//sf::Vector2f set_player_coords(sf::Vector2f player_coords);
+    //sf::Vector2f set_player_coords(sf::Vector2f player_coords);
 
 
     virtual void update();
