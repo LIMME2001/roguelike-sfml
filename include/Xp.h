@@ -6,17 +6,13 @@
 class XP : public Dynamic {
 
 public:
-    XP(int Xspawn, int Yspawn, int value, sf::Vector2f spawn_pos = sf::Vector2f(0, 0));
+    XP(sf::Vector2f spawn_pos = sf::Vector2f(0, 0), int value = 1);
 
-    void move_to_player (int playerX, int playerY);
-    void grow_XP (Player& player, int XP_points);
+    int get_xp_value() const;
 
-    bool check_collision (int playerX, int playerY, int playerWidth, int playerHeight);
-    void collision(Element* const other) override;
     void update();
+    void collision(Element* const other) override;
 private:
-    int XP_x;
-    int XP_y;
     int XP_value;
 };
 #endif
