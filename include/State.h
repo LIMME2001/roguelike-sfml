@@ -12,7 +12,7 @@ public:
 	virtual void update();
 	virtual void render(sf::RenderWindow& window) = 0;
 protected:
-	void setup_text(sf::Font& font, sf::Text& text, const sf::Color color, const std::string& text_string);
+	void setup_text(sf::Font& font, sf::Text& text, const sf::Color color, const std::string& text_string, int char_size);
 };
 
 #endif

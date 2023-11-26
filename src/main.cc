@@ -7,13 +7,19 @@
 
 int main()
 {
+	//Adjust Window
+	int width = 1080;
+	int height = 720;
+	//int width = sf::VideoMode::getDesktopMode().width*0.8;
+	//int height = sf::VideoMode::getDesktopMode().height*0.8;
+	
 	// Create window and states
-	sf::Vector2i centerWindow((sf::VideoMode::getDesktopMode().width / 2) - 960, (sf::VideoMode::getDesktopMode().height / 2) - 540);
-	sf::RenderWindow window(sf::VideoMode(1920, 1080), "SFML window", sf::Style::Close);
-	window.setPosition(centerWindow);
+	sf::RenderWindow window(sf::VideoMode(width, height), "SFML window", sf::Style::Close);
 	window.setFramerateLimit(60);
+
+	
 	std::stack<State*> states;
-	states.push(new Menu{});
+	states.push(new Menu{window});
 
 
 	while (window.isOpen())

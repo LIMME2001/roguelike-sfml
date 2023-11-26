@@ -11,7 +11,6 @@
 Game::Game(): game_font{}, game_text{}, elements{}
 {
 	elements.push_back(new Player());
-	setup_text(game_font, game_text, sf::Color::Red, "This is the game state!");
 }
 
 void Game::spawn_runner() {
