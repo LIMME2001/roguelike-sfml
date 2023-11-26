@@ -40,28 +40,28 @@ void Projectile::collision(Element* const other)
     //Projectile collide with obstacle
     if (dynamic_cast<Obstacle*>(other))
     {
-        removed = true;
+        update_health(-1);
         std::cout << "Projectile - obstacle" << std::endl;
     }
 
     //Projectile collide with Enemy
     if (dynamic_cast<Runner*>(other))
-    {   
+    {
         if (player_shot) {
-            removed = true;
+            update_health(-1);
             std::cout << "Projectile - Runner" << std::endl;
         }
-     
+
     }
 
     //Projectile collide with Enemy
     if (dynamic_cast<Shooter*>(other))
-    {   
+    {
         if (player_shot) {
-            removed = true;
+            update_health(-1);
             std::cout << "Projectile - Shooter" << std::endl;
         }
-     
+
     }
 
     //Projectile collide with Player
@@ -69,8 +69,13 @@ void Projectile::collision(Element* const other)
     {
         if (!player_shot)
         {
-            removed = true;
+            update_health(-1);
             std::cout << "Projectile - Player" << std::endl;
         }
+    }
+
+    if (get_health() <= 0)
+    {
+        removed = true;
     }
 }

@@ -1,8 +1,8 @@
 #include "Dynamic.h"
 #include <cmath>
 #include <SFML/Graphics.hpp>
-
-Dynamic::Dynamic(): Element()
+#include <iostream>
+Dynamic::Dynamic(int hp): health {hp}, Element()
 {}
 //Element(x_pos, y_pos, texture)
 
@@ -31,7 +31,12 @@ void Dynamic::collision(Element* const other)
 {}
 
 void Dynamic::update_health(int d_hp)
-{}//TODO: just a stub, make it change the health variable
+{
+    std::cout << health << std::endl;
+    health += d_hp;
+}//TODO: just a stub, make it change the health variable
 
 int Dynamic::get_health() const
-{}//TODO: just a stub, make it increase health
+{
+    return health;
+}//TODO: just a stub, make it increase health
