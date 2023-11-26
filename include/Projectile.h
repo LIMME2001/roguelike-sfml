@@ -10,6 +10,7 @@ public:
     Projectile(sf::Vector2f start, sf::Vector2f end, bool player_shot);
     void update() override;
     void collision(Element* const other) override;
+    bool get_player_shot() const;
 
 private:
     float speed;

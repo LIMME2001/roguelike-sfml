@@ -33,7 +33,17 @@ void Player::collision(Element* const other)
     //Player collide with projectile, player get xp
     if (dynamic_cast<Projectile*>(other))
     {
+        // if (!dynamic_cast<Projectile*>(other)->get_player_shot())
+        // {
+        //     update_health(-1);
+        //     std::cout << "Projectile - Shooter" << std::endl;
+        // }
         std::cout << "Player hit Projectile" << std::endl;
+    }
+
+    if (get_health() <= 0)
+    {
+        removed = true;
     }
 }
 

@@ -11,8 +11,8 @@
 
 using namespace std;
 
-Runner::Runner(int Xspawn, int Yspawn, int HPspawn) : runner_x(Xspawn), runner_y(Yspawn), runner_HP(HPspawn) 
-{    
+Runner::Runner(int Xspawn, int Yspawn, int HPspawn) : runner_x(Xspawn), runner_y(Yspawn), runner_HP(HPspawn)
+{
     sprite.setTexture(TextureManager::load("resources/images/playersmall.png"));
 }
 
@@ -69,6 +69,11 @@ void Runner::collision(Element* const other) {
     //Runner collide with projectile
     if (dynamic_cast<Projectile*>(other))
     {
+        if (dynamic_cast<Projectile*>(other)->get_player_shot())
+        {
+            update_health(-1);
+            std::cout << "Projectile - Shooter" << std::endl;
+        }
         std::cout << "Runner - Projectile" << std::endl;
     }
 
@@ -76,5 +81,10 @@ void Runner::collision(Element* const other) {
     if (dynamic_cast<Player*>(other))
     {
         std::cout << "Runner - Player" << std::endl;
+    }
+
+    if (get_health() <= 0)
+    {
+        removed = true;
     }
 }

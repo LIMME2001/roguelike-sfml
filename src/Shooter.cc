@@ -11,7 +11,7 @@
 
 using namespace std;
 
-Shooter::Shooter(int Xspawn, int Yspawn, int HPspawn) : shooter_x(Xspawn), shooter_y(Yspawn), shooter_HP(HPspawn) 
+Shooter::Shooter(int Xspawn, int Yspawn, int HPspawn) : shooter_x(Xspawn), shooter_y(Yspawn), shooter_HP(HPspawn)
 {
     sprite.setTexture(TextureManager::load("resources/images/playersmall.png"));
 };
@@ -60,12 +60,17 @@ void Shooter::collision(Element* const other) {
     //Shooter collide with obstacle, stand still
     if (dynamic_cast<Obstacle*>(other))
     {
-        //std::cout << "Shooter - obstacle" << std::endl;
+        std::cout << "Shooter - obstacle" << std::endl;
     }
 
     //Shooter collide with projectile
     if (dynamic_cast<Projectile*>(other))
     {
+        if (dynamic_cast<Projectile*>(other)->get_player_shot())
+        {
+            update_health(-1);
+            std::cout << "Projectile - Shooter" << std::endl;
+        }
         std::cout << "Shooter - Projectile" << std::endl;
     }
 
@@ -73,5 +78,10 @@ void Shooter::collision(Element* const other) {
     if (dynamic_cast<Player*>(other))
     {
         std::cout << "Shooter - Player" << std::endl;
+    }
+
+    if (get_health() <= 0)
+    {
+        removed = true;
     }
 }

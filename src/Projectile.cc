@@ -35,6 +35,11 @@ void Projectile::update()
     move(vel);
 }
 
+bool Projectile::get_player_shot() const
+{
+    return player_shot;
+}
+
 void Projectile::collision(Element* const other)
 {
     //Projectile collide with obstacle
@@ -61,7 +66,6 @@ void Projectile::collision(Element* const other)
             update_health(-1);
             std::cout << "Projectile - Shooter" << std::endl;
         }
-
     }
 
     //Projectile collide with Player
