@@ -16,6 +16,7 @@ public:
     bool check_collision(int playerX, int playerY, int playerWidth, int playerHeight);
     void collision(Element* const other) override;
 
+    void update();
     XP createXP();
 
 private:

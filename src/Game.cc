@@ -13,7 +13,7 @@
 Game::Game(): running{true}, game_over{false}, game_font{}, game_text{}, elements{}, State()
 {
 	// Spawn player
-	elements.push_back(new Player(sf::Vector2f(540,360)));
+	elements.push_back(new Player(sf::Vector2f(540, 360)));
 
 	// Spawn obstacles
 	elements.push_back(new Obstacle(0, 0));
@@ -81,8 +81,8 @@ void Game::update()
 {
 	if (running && !game_over) {
 		// Spawn enemies
-		spawn_runner();
-		//spawn_shooter();
+		//spawn_runner();
+		spawn_shooter();
 
 		// Update each element
 		sf::Vector2f player_coords = elements.front()->get_pos();

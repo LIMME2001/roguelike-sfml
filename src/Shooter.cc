@@ -55,12 +55,16 @@ void Shooter::decreaseHP(int damage) {
     }
 }
 
+void Shooter::update()
+{
+    move(dir);
+}
+
 void Shooter::collision(Element* const other) {
 
     //Shooter collide with obstacle, stand still
     if (dynamic_cast<Obstacle*>(other))
     {
-        std::cout << "Shooter - obstacle" << std::endl;
     }
 
     //Shooter collide with projectile
@@ -69,15 +73,12 @@ void Shooter::collision(Element* const other) {
         if (dynamic_cast<Projectile*>(other)->get_player_shot())
         {
             update_health(-1);
-            std::cout << "Projectile - Shooter" << std::endl;
         }
-        std::cout << "Shooter - Projectile" << std::endl;
     }
 
     //Shooter collide with Player
     if (dynamic_cast<Player*>(other))
     {
-        std::cout << "Shooter - Player" << std::endl;
     }
 
     if (get_health() <= 0)

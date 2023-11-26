@@ -58,12 +58,12 @@ void Runner::update() {
     move(dir);
 }
 
-void Runner::collision(Element* const other) {
+void Runner::collision(Element* const other)
+{
 
     //Runner collide with obstacle, stand still
     if (dynamic_cast<Obstacle*>(other))
     {
-        std::cout << "Runner - obstacle" << std::endl;
     }
 
     //Runner collide with projectile
@@ -72,15 +72,12 @@ void Runner::collision(Element* const other) {
         if (dynamic_cast<Projectile*>(other)->get_player_shot())
         {
             update_health(-1);
-            std::cout << "Projectile - Shooter" << std::endl;
         }
-        std::cout << "Runner - Projectile" << std::endl;
     }
 
     //Runner collide with Player
     if (dynamic_cast<Player*>(other))
     {
-        std::cout << "Runner - Player" << std::endl;
     }
 
     if (get_health() <= 0)

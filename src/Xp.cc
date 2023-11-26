@@ -50,7 +50,6 @@ void XP::collision(Element* const other) {
     if (dynamic_cast<Player*>(other))
     {
         update_health(-1);
-        std::cout << "XP - Player" << std::endl;
     }
 
     if (get_health() <= 0)
