@@ -23,7 +23,7 @@ Game::Game(): running{true}, game_over{false}, game_font{}, game_text{}, element
 
 	setup_text(game_font, game_text, sf::Color::Yellow, "Paused, escape to continue!", 50);
 	game_text.setOrigin(game_text.getGlobalBounds().width / 2, game_text.getGlobalBounds().height / 2);
-	game_text.setPosition(400, 300);
+	game_text.setPosition(540, 360);
 }
 
 void Game::spawn_runner() {
@@ -138,18 +138,18 @@ void Game::render(sf::RenderWindow & window)
 
 	if (!running && !game_over)
 	{
-		sf::RectangleShape bg(sf::Vector2f(800, 600));
+		sf::RectangleShape bg(sf::Vector2f(1080, 720));
 		bg.setFillColor(sf::Color(0, 0, 0, 100));
 		window.draw(bg);
 		window.draw(game_text);
 	} else if (game_over)
 	{
-		sf::RectangleShape bg(sf::Vector2f(800, 600));
+		sf::RectangleShape bg(sf::Vector2f(1080, 720));
 		bg.setFillColor(sf::Color(255, 0, 0, 150));
 		window.draw(bg);
 		game_text.setString("Game over! Escape to return to menu!");
 		game_text.setOrigin(game_text.getGlobalBounds().width / 2, game_text.getGlobalBounds().height / 2);
-		game_text.setPosition(400, 300);
+		game_text.setPosition(540, 360);
 		window.draw(game_text);
 	}
 
