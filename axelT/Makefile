@@ -30,7 +30,10 @@ EXECS = $(patsubst objdir/%.o,%,$(OBJECTS))
 #main: $(OBJECTS) Makefile 
 #	$(CCC) -I$(IDIR) $(CCFLAGS) -o main $(OBJECTS) $(LDFLAGS)
 
-all: move drawtime omegatroll shootcircle bouncecircle bouncesprite platformer jumper
+all: move drawtime omegatroll shootcircle bouncecircle bouncesprite platformer jumper twopuzzle
+
+twopuzzle: $(OBJDIR)/twopuzzle.o
+	$(CCC) $(OBJDIR)/twopuzzle.o -o $@ $(LDFLAGS)
 
 jumper: $(OBJDIR)/jumper.o
 	$(CCC) $(OBJDIR)/jumper.o -o $@ $(LDFLAGS)
@@ -57,6 +60,9 @@ omegatroll: $(OBJDIR)/omegatroll.o
 	$(CCC) $(OBJDIR)/omegatroll.o -o $@ $(LDFLAGS)
 
 # Part objectives
+$(OBJDIR)/twopuzzle.o: $(SRC)/twopuzzle.cc dir
+	@$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/twopuzzle.cc -o $(OBJDIR)/twopuzzle.o
+
 $(OBJDIR)/jumper.o: $(SRC)/jumper.cc dir
 	@$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/jumper.cc -o $(OBJDIR)/jumper.o
 
