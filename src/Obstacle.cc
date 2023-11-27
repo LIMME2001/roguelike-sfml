@@ -19,5 +19,3 @@ Obstacle::Obstacle(sf::Vector2f spawn_pos) : Static(spawn_pos) {
 }//TODO:
 
 // MEMBERFUNCTION(S)
-
-

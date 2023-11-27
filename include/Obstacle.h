@@ -15,7 +15,6 @@ public:
 
     // MEMBERFUNCTION(S)
 
-
 private:
 
 };

@@ -14,6 +14,8 @@ public:
 
 private: 
     Element* player_pointer;
+    int xp_value;
+
 };
 
 
