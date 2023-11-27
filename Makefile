@@ -16,7 +16,7 @@ CCC = g++
 
 # Compiling flags
 CCFLAGS=-std=c++17 -Wall -Wextra
-LDFLAGS=-lsfml-window -lsfml-graphics -lsfml-system
+LDFLAGS=-lsfml-window -lsfml-graphics -lsfml-system -lsfml-audio
 
 # Object modules
 OBJECTS =  $(OBJDIR)/Dynamic.o  $(OBJDIR)/Game.o  $(OBJDIR)/main.o  \

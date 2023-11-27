@@ -6,6 +6,7 @@
 #include <stack>
 #include <vector>
 #include "Element.h"
+#include <SFML/Audio.hpp>
 
 class Game : public State
 {
@@ -23,6 +24,7 @@ private:
 	sf::Text game_text;
 	sf::Clock time;
 	std::vector<Element*> elements;
+	sf::Music game_music;
 };
 
 #endif
