@@ -33,10 +33,10 @@ protected:
     float y_pos;
     sf::Vector2f player_coords;
     bool removed;
+    int index = 0;
 
 private:
     bool draw_bounds;
-    int index = 0;
 
 };
 

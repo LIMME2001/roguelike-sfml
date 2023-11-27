@@ -10,7 +10,7 @@ class Obstacle : public Static {
 public:
 
     // CONSTRUCTOR(S)
-    Obstacle(int = 1, int = 1, sf::Vector2f spawn_pos = sf::Vector2f(0, 0));
+    Obstacle(sf::Vector2f spawn_pos = sf::Vector2f(0, 0));
     ~Obstacle() = default;
 
     // MEMBERFUNCTION(S)

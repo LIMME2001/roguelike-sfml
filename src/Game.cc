@@ -10,23 +10,38 @@
 #include "Obstacle.h"
 #include "Projectile.h"
 #include "Xp.h"
+#include <SFML/Audio.hpp>
 
 Game::Game(): running{true}, game_over{false}, game_font{}, game_text{}, elements{}, State()
 {
 	// Spawn player
-	elements.push_back(new Player(sf::Vector2f(540,360)));
+	elements.push_back(new Player(sf::Vector2f(540, 360)));
 
 	// Spawn obstacles
-	elements.push_back(new Obstacle(0, 0));
-	elements.push_back(new Obstacle(1, 0));
-	elements.push_back(new Obstacle(2, 0));
-	elements.push_back(new Obstacle(3, 0));
+	elements.push_back(new Obstacle(sf::Vector2f(0, 0)));
+
+	elements.push_back(new Obstacle(sf::Vector2f(15, 13)));
+	elements.push_back(new Obstacle(sf::Vector2f(16, 13)));
+	elements.push_back(new Obstacle(sf::Vector2f(17, 13)));
+	elements.push_back(new Obstacle(sf::Vector2f(18, 13)));
+
+	elements.push_back(new Obstacle(sf::Vector2f(20, 12)));
+	elements.push_back(new Obstacle(sf::Vector2f(20, 11)));
+	elements.push_back(new Obstacle(sf::Vector2f(20, 10)));
+	elements.push_back(new Obstacle(sf::Vector2f(20, 9)));
 
 	setup_text(game_font, game_text, sf::Color::Yellow, "Paused, escape to continue!", 50);
 	game_text.setOrigin(game_text.getGlobalBounds().width / 2, game_text.getGlobalBounds().height / 2);
-	game_text.setPosition(400, 300);
+	game_text.setPosition(540, 360);
+	game_music.openFromFile("resources/music/GameMusic.ogg");
+	game_music.setLoop(true);
+	game_music.play();
 }
 
+Game::~Game()
+{
+	game_music.stop();
+}
 void Game::spawn_runner() {
 	// Needs balancing
 	int seconds;
@@ -34,7 +49,7 @@ void Game::spawn_runner() {
 	int randomNum = std::rand() % 1000;
 	int chance = randomNum + seconds;
 	if (chance > 1000) {
-		elements.push_back(new Runner(1, 1, 1));
+		elements.push_back(new Runner());
 	}
 }
 
@@ -45,7 +60,7 @@ void Game::spawn_shooter() {
 	int randomNum = std::rand() % 1000;
 	int chance = randomNum + seconds;
 	if (chance > 1000) {
-		elements.push_back(new Shooter(300, 1, 1));
+		elements.push_back(new Shooter(sf::Vector2f(1000, 0)));
 	}
 }
 
@@ -62,7 +77,7 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 		if (event.type == sf::Event::MouseButtonPressed)
 		{
 			elements.push_back(new Projectile(elements.front()->get_pos(), static_cast<sf::Vector2f>(sf::Mouse::getPosition(window)), true));
-			elements.push_back(new XP(1, 1, 1, static_cast<sf::Vector2f>(sf::Mouse::getPosition(window))));
+			//elements.push_back(new XP(static_cast<sf::Vector2f>(sf::Mouse::getPosition(window)), 1));
 		}
 	}
 
@@ -72,6 +87,9 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 		if (event.key.code == sf::Keyboard::Escape)
 		{
 			running = !running;
+			if (running) {game_music.play();}
+			else {game_music.pause();}
+
 			if (game_over)
 				removed = true;
 		}
@@ -83,7 +101,7 @@ void Game::update()
 	if (running && !game_over) {
 		// Spawn enemies
 		spawn_runner();
-		//spawn_shooter();
+		spawn_shooter();
 
 		// Update each element
 		sf::Vector2f player_coords = elements.front()->get_pos();
@@ -117,7 +135,7 @@ void Game::update()
 			if (elements.at(i) -> is_removed()) {
 				if(elements.at(i) -> get_index() == 1)
 				{
-					elements.push_back(new Xp(elements.at(i) -> get_pos()));
+					elements.push_back(new XP(elements.at(i) -> get_pos(), 1));
 				}
 				std::swap(elements.at(i), elements.back());
 				delete elements.back();
@@ -127,11 +145,6 @@ void Game::update()
 				++i;
 			}
 		}
-		
-		sf::Music music;
-		if (!music.openFromFile("resources/music/GameMusic.ogg"))
-    		return -1; // error
-		music.play();
 	}
 }
 
@@ -148,18 +161,18 @@ void Game::render(sf::RenderWindow & window)
 
 	if (!running && !game_over)
 	{
-		sf::RectangleShape bg(sf::Vector2f(800, 600));
+		sf::RectangleShape bg(sf::Vector2f(1080, 720));
 		bg.setFillColor(sf::Color(0, 0, 0, 100));
 		window.draw(bg);
 		window.draw(game_text);
 	} else if (game_over)
 	{
-		sf::RectangleShape bg(sf::Vector2f(800, 600));
+		sf::RectangleShape bg(sf::Vector2f(1080, 720));
 		bg.setFillColor(sf::Color(255, 0, 0, 150));
 		window.draw(bg);
 		game_text.setString("Game over! Escape to return to menu!");
 		game_text.setOrigin(game_text.getGlobalBounds().width / 2, game_text.getGlobalBounds().height / 2);
-		game_text.setPosition(400, 300);
+		game_text.setPosition(540, 360);
 		window.draw(game_text);
 	}
 
