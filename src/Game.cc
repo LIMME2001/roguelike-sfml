@@ -30,7 +30,7 @@ Game::Game(): running{true}, game_over{false}, game_font{}, game_text{}, element
 	game_music.play();
 }
 
-void Game::spawn_runner() {
+void Game::spawn_runner(Element* player_pointer) {
 	// Needs balancing
 	int seconds;
 	seconds = time.getElapsedTime().asSeconds();
@@ -41,7 +41,7 @@ void Game::spawn_runner() {
 	}
 }
 
-void Game::spawn_shooter() {
+void Game::spawn_shooter(Element* player_pointer) {
 	// Needs balancing
 	int seconds;
 	seconds = time.getElapsedTime().asSeconds();
@@ -85,8 +85,8 @@ void Game::update()
 {
 	if (running && !game_over) {
 		// Spawn enemies
-		spawn_runner();
-		spawn_shooter();
+		spawn_runner(elements.front());
+		spawn_shooter(elements.front());
 
 		// Update each element
 		sf::Vector2f player_coords = elements.front()->get_pos();

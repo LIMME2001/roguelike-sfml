@@ -11,8 +11,9 @@
 
 using namespace std;
 
-Runner::Runner(sf::Vector2f spawn_pos, int HPspawn) : Dynamic(spawn_pos, HPspawn)
+Runner::Runner(sf::Vector2f spawn_pos, int HPspawn, Element* temp_player_pointer) : Dynamic(spawn_pos, HPspawn)
 {
+    player_pointer = temp_player_pointer;
     sprite.setTexture(TextureManager::load("resources/images/playersmall.png"));
 }
 
