@@ -16,10 +16,17 @@ Game::Game(): running{true}, game_over{false}, game_font{}, game_text{}, element
 	elements.push_back(new Player(sf::Vector2f(540,360)));
 
 	// Spawn obstacles
-	elements.push_back(new Obstacle(0, 0));
-	elements.push_back(new Obstacle(1, 0));
-	elements.push_back(new Obstacle(2, 0));
-	elements.push_back(new Obstacle(3, 0));
+	elements.push_back(new Obstacle(sf::Vector2f(0, 0)));
+
+	elements.push_back(new Obstacle(sf::Vector2f(15, 13)));
+	elements.push_back(new Obstacle(sf::Vector2f(16, 13)));
+	elements.push_back(new Obstacle(sf::Vector2f(17, 13)));
+	elements.push_back(new Obstacle(sf::Vector2f(18, 13)));
+
+	elements.push_back(new Obstacle(sf::Vector2f(20, 12)));
+	elements.push_back(new Obstacle(sf::Vector2f(20, 11)));
+	elements.push_back(new Obstacle(sf::Vector2f(20, 10)));
+	elements.push_back(new Obstacle(sf::Vector2f(20, 9)));
 
 	setup_text(game_font, game_text, sf::Color::Yellow, "Paused, escape to continue!", 50);
 	game_text.setOrigin(game_text.getGlobalBounds().width / 2, game_text.getGlobalBounds().height / 2);
