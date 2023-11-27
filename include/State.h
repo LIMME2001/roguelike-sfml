@@ -9,6 +9,7 @@ class State
 {
 public:
 	State();
+	virtual ~State() = default;
 	virtual void handle(sf::Event& event, std::stack<State*>& states, sf::RenderWindow& window) = 0;
 	virtual void update();
 	virtual void render(sf::RenderWindow& window) = 0;

@@ -30,6 +30,10 @@ Game::Game(): running{true}, game_over{false}, game_font{}, game_text{}, element
 	game_music.play();
 }
 
+Game::~Game()
+{
+	game_music.stop();
+}
 void Game::spawn_runner() {
 	// Needs balancing
 	int seconds;
@@ -75,6 +79,9 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 		if (event.key.code == sf::Keyboard::Escape)
 		{
 			running = !running;
+			if (running) {game_music.play();}
+			else {game_music.pause();}
+
 			if (game_over)
 				removed = true;
 		}
