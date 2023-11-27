@@ -4,18 +4,19 @@
 
 // CONSTRCUTOR(S)
 
-Obstacle::Obstacle(int x, int y, sf::Vector2f spawn_pos) : Static(spawn_pos) {
+Obstacle::Obstacle(sf::Vector2f spawn_pos) : Static(spawn_pos) {
 
     sprite.setTexture(TextureManager::load("resources/images/bookshelfsmall.png"));
 
     sf::FloatRect rect = sprite.getGlobalBounds();
-    //sprite.setOrigin(rect.width/2, rect.height/2);
+    sprite.setOrigin(rect.width/2, rect.height/2);
 
-    x_pos = /*rect.width/2 +*/ x * rect.width;
-    y_pos = /*rect.height/2 +*/ y * rect.height;
+    x_pos = rect.width*spawn_pos.x + rect.width/2;
+    y_pos = rect.width*spawn_pos.y + rect.width/2;
+
     sprite.setPosition(x_pos, y_pos);
 
-}//TODO: Solve setOrigin problem resulting in weird placement of bookshelf.
+}//TODO:
 
 // MEMBERFUNCTION(S)
 
