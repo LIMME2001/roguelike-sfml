@@ -44,6 +44,9 @@ void Element::set_player_coords(sf::Vector2f player_coords_temp)
 sf::Vector2f Element::calculate_direction(sf::Vector2f start_pos, sf::Vector2f end_pos) const
 {}
 
+int Element::get_pickup_radius() const
+{}
+
 bool Element::is_removed() const
 {
     return removed;

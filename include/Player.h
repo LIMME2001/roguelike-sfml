@@ -13,6 +13,9 @@ public:
     void increase_xp(int d_xp);
     int get_xp() const;
     void collision(Element* const other) override;
+    int get_pickup_radius() const override;
+
+
 
 private:
     int pickup_radius;

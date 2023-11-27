@@ -70,6 +70,12 @@ int Player::get_xp() const
     return collected_xp;
 }
 
+int Player::get_pickup_radius() const
+{
+    return pickup_radius;
+}
+
+
 // TODO: Put speed/vel/keys from somewhere else. No need to
 // create new variables each update.
 void Player::update()
