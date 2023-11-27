@@ -44,7 +44,7 @@ void Game::spawn_shooter() {
 	int randomNum = std::rand() % 1000;
 	int chance = randomNum + seconds;
 	if (chance > 1000) {
-		elements.push_back(new Shooter());
+		elements.push_back(new Shooter(sf::Vector2f(1000, 0)));
 	}
 }
 
@@ -61,7 +61,7 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 		if (event.type == sf::Event::MouseButtonPressed)
 		{
 			elements.push_back(new Projectile(elements.front()->get_pos(), static_cast<sf::Vector2f>(sf::Mouse::getPosition(window)), true));
-			elements.push_back(new XP(static_cast<sf::Vector2f>(sf::Mouse::getPosition(window)), 1));
+			//elements.push_back(new XP(static_cast<sf::Vector2f>(sf::Mouse::getPosition(window)), 1));
 		}
 	}
 
@@ -81,7 +81,7 @@ void Game::update()
 {
 	if (running && !game_over) {
 		// Spawn enemies
-		//spawn_runner();
+		spawn_runner();
 		spawn_shooter();
 
 		// Update each element
