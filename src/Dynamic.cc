@@ -30,7 +30,6 @@ void Dynamic::collision(Element* const other)
 
 void Dynamic::update_health(int d_hp)
 {
-    std::cout << health << std::endl;
     health += d_hp;
 }//TODO: just a stub, make it change the health variable
 

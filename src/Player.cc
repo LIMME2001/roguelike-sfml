@@ -26,32 +26,28 @@ void Player::collision(Element* const other)
     //Player collide with obstacle, stand still
     if (dynamic_cast<Obstacle*>(other))
     {
-        std::cout << "Player hit obstacle" << std::endl;
+        //std::cout << "Player hit obstacle" << std::endl;
     }
 
     //Player collide with projectile, player get xp
     if (dynamic_cast<Projectile*>(other))
     {
-        // if (!dynamic_cast<Projectile*>(other)->get_player_shot())
-        // {
-        //     update_health(-1);
-        //     std::cout << "Projectile - Shooter" << std::endl;
-        // }
-        std::cout << "Player hit Projectile" << std::endl;
+        if (!dynamic_cast<Projectile*>(other)->get_player_shot())
+        {
+            update_health(-1);
+        }
     }
 
     //Projectile collide with Enemy
     if (dynamic_cast<Runner*>(other))
     {
         update_health(-1);
-        std::cout << "Player - Runner" << std::endl;
     }
 
     //Projectile collide with Enemy
     if (dynamic_cast<Shooter*>(other))
     {
         update_health(-1);
-        std::cout << "Player - Shooter" << std::endl;
     }
 
     if (get_health() <= 0)
