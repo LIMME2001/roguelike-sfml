@@ -9,6 +9,7 @@
 #include "Shooter.h"
 #include "Obstacle.h"
 #include "Projectile.h"
+#include "Xp.h"
 
 Game::Game(): running{true}, game_over{false}, game_font{}, game_text{}, elements{}, State()
 {
@@ -114,6 +115,10 @@ void Game::update()
 		// Remove objects
 		for (unsigned i {0}; i < elements.size();) {
 			if (elements.at(i) -> is_removed()) {
+				if(elements.at(i) -> get_index() == 1)
+				{
+					elements.push_back(new Xp(elements.at(i) -> get_pos()));
+				}
 				std::swap(elements.at(i), elements.back());
 				delete elements.back();
 				elements.pop_back();
