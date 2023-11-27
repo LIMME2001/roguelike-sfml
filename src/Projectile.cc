@@ -32,7 +32,15 @@ Projectile::Projectile(sf::Vector2f start, sf::Vector2f end, bool player_shot) :
 
 void Projectile::update()
 {
+    //Check if inside window (getDesktopMode current desktop in fullscreen)
+    pos = get_pos();
+    if (pos.x < 0 || pos.x > sf::VideoMode::getDesktopMode().width || pos.y < 0 || pos.y > sf::VideoMode::getDesktopMode().height)
+    {
+        removed = true;
+    }
+
     move(vel);
+    
 }
 
 bool Projectile::get_player_shot() const
