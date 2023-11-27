@@ -9,11 +9,12 @@
 #include "Shooter.h"
 #include "Obstacle.h"
 #include "Projectile.h"
+#include <SFML/Audio.hpp>
 
 Game::Game(): running{true}, game_over{false}, game_font{}, game_text{}, elements{}, State()
 {
 	// Spawn player
-	elements.push_back(new Player(sf::Vector2f(540,360)));
+	elements.push_back(new Player(sf::Vector2f(540, 360)));
 
 	// Spawn obstacles
 	elements.push_back(new Obstacle(0, 0));
@@ -24,6 +25,10 @@ Game::Game(): running{true}, game_over{false}, game_font{}, game_text{}, element
 	setup_text(game_font, game_text, sf::Color::Yellow, "Paused, escape to continue!", 50);
 	game_text.setOrigin(game_text.getGlobalBounds().width / 2, game_text.getGlobalBounds().height / 2);
 	game_text.setPosition(400, 300);
+
+	game_music.openFromFile("resources/music/GameMusic.ogg");
+	game_music.setLoop(true);
+	game_music.play();
 }
 
 void Game::spawn_runner() {
@@ -122,11 +127,6 @@ void Game::update()
 				++i;
 			}
 		}
-		
-		sf::Music music;
-		if (!music.openFromFile("resources/music/GameMusic.ogg"))
-    		return -1; // error
-		music.play();
 	}
 }
 
