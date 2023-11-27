@@ -11,5 +11,9 @@ public:
 
     void update();
     void collision(Element* const other) override;
+
+private:
+    int xp_value;
+
 };
 #endif
