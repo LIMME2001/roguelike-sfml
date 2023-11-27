@@ -122,6 +122,11 @@ void Game::update()
 				++i;
 			}
 		}
+		
+		sf::Music music;
+		if (!music.openFromFile("resources/music/GameMusic.ogg"))
+    		return -1; // error
+		music.play();
 	}
 }
 
