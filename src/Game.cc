@@ -33,7 +33,7 @@ void Game::spawn_runner() {
 	int randomNum = std::rand() % 1000;
 	int chance = randomNum + seconds;
 	if (chance > 1000) {
-		elements.push_back(new Runner(1, 1, 1));
+		elements.push_back(new Runner(sf::Vector2f(0, 0)));
 	}
 }
 

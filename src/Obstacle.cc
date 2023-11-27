@@ -18,5 +18,3 @@ Obstacle::Obstacle(int x, int y, sf::Vector2f spawn_pos) : Static(spawn_pos) {
 }//TODO: Solve setOrigin problem resulting in weird placement of bookshelf.
 
 // MEMBERFUNCTION(S)
-
-

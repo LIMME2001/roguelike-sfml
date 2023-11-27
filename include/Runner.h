@@ -7,14 +7,14 @@
 class Runner : public Dynamic {
 
 public:
-    Runner(int Xspawn, int Yspawn, int HPspawn, sf::Vector2f spawn_pos = sf::Vector2f(0, 0));
+    Runner(sf::Vector2f spawn_pos = sf::Vector2f(0, 0));
 
-    void attack_player(int& playerHP);
-    void decreaseHP(int damage);
-    void move_to_player(int playerX, int playerY);
+    void attack_player();
+    void decreaseHP();
+    void move_to_player();
 
     bool check_dead();
-    bool check_collision(int playerX, int playerY, int playerWidth, int playerHeight);
+    bool check_collision();
     void collision(Element* const other) override;
 
 
@@ -22,8 +22,7 @@ public:
     void update();
 
 private:
-    int runner_HP;
-    int runner_x;
-    int runner_y;
+    int xp_value;
+
 };
 #endif
