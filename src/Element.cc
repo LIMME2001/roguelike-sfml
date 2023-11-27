@@ -15,6 +15,11 @@ float Element::get_y_pos()
     return y_pos;
 }
 
+int Element::get_index()
+{
+    return index;
+}
+
 sf::Vector2f Element::get_pos()
 {
     return sprite.getPosition();

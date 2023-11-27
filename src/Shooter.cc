@@ -15,6 +15,7 @@ Shooter::Shooter(sf::Vector2f spawn_pos, int HPspawn, Element* temp_player_point
 {
     player_pointer = temp_player_pointer;
     sprite.setTexture(TextureManager::load("resources/images/playersmall.png"));
+    index = 1;
 };
 
 void Shooter::update()

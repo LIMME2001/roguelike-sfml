@@ -9,6 +9,7 @@
 #include "Shooter.h"
 #include "Obstacle.h"
 #include "Projectile.h"
+#include "Xp.h"
 #include <SFML/Audio.hpp>
 
 Game::Game(): running{true}, game_over{false}, game_font{}, game_text{}, elements{}, State()
@@ -17,10 +18,17 @@ Game::Game(): running{true}, game_over{false}, game_font{}, game_text{}, element
 	elements.push_back(new Player(sf::Vector2f(540, 360)));
 
 	// Spawn obstacles
-	elements.push_back(new Obstacle(0, 0));
-	elements.push_back(new Obstacle(1, 0));
-	elements.push_back(new Obstacle(2, 0));
-	elements.push_back(new Obstacle(3, 0));
+	elements.push_back(new Obstacle(sf::Vector2f(0, 0)));
+
+	elements.push_back(new Obstacle(sf::Vector2f(15, 13)));
+	elements.push_back(new Obstacle(sf::Vector2f(16, 13)));
+	elements.push_back(new Obstacle(sf::Vector2f(17, 13)));
+	elements.push_back(new Obstacle(sf::Vector2f(18, 13)));
+
+	elements.push_back(new Obstacle(sf::Vector2f(20, 12)));
+	elements.push_back(new Obstacle(sf::Vector2f(20, 11)));
+	elements.push_back(new Obstacle(sf::Vector2f(20, 10)));
+	elements.push_back(new Obstacle(sf::Vector2f(20, 9)));
 
 	setup_text(game_font, game_text, sf::Color::Yellow, "Paused, escape to continue!", 50);
 	game_text.setOrigin(game_text.getGlobalBounds().width / 2, game_text.getGlobalBounds().height / 2);
@@ -30,6 +38,10 @@ Game::Game(): running{true}, game_over{false}, game_font{}, game_text{}, element
 	game_music.play();
 }
 
+Game::~Game()
+{
+	game_music.stop();
+}
 void Game::spawn_runner(Element* player_pointer) {
 	// Needs balancing
 	int seconds;
@@ -75,6 +87,9 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 		if (event.key.code == sf::Keyboard::Escape)
 		{
 			running = !running;
+			if (running) {game_music.play();}
+			else {game_music.pause();}
+
 			if (game_over)
 				removed = true;
 		}
@@ -119,6 +134,10 @@ void Game::update()
 		// Remove objects
 		for (unsigned i {0}; i < elements.size();) {
 			if (elements.at(i) -> is_removed()) {
+				if(elements.at(i) -> get_index() == 1)
+				{
+					elements.push_back(new XP(elements.at(i) -> get_pos(), 1));
+				}
 				std::swap(elements.at(i), elements.back());
 				delete elements.back();
 				elements.pop_back();

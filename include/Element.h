@@ -17,7 +17,7 @@ public:
     virtual void collision(Element* const other);
     void render(sf::RenderWindow& window);
     //sf::Vector2f set_player_coords(sf::Vector2f player_coords);
-
+    int get_index();
 
     virtual void update();
     virtual void handle();
@@ -35,6 +35,7 @@ protected:
     float x_pos;
     float y_pos;
     bool removed;
+    int index = 0;
 
 private:
     bool draw_bounds;
