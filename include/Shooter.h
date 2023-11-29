@@ -3,7 +3,10 @@
 
 #include "Dynamic.h"
 #include "Xp.h"
-
+#include "Projectile.h"
+// =============================
+#include <SFML/System/Clock.hpp>
+// =============================
 class Shooter : public Dynamic {
 public:
 
@@ -11,6 +14,14 @@ public:
 
     void update();
     void collision(Element* const other) override;
+
+    void shoot_projectile(const sf::Vector2f& pos);
+
+private:
+
+    sf::Clock time_alive;
+    float projectile_speed;
+
 };
 
 #endif
