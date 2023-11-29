@@ -1,4 +1,5 @@
 #include "Shooter.h"
+
 #include "Projectile.h"
 #include "TextureManager.h"
 #include "Obstacle.h"
@@ -8,19 +9,23 @@
 #include <cmath>
 #include <iostream>
 
+#include <SFML/System/Time.hpp>
+
 
 using namespace std;
 
-Shooter::Shooter(sf::Vector2f spawn_pos, int HPspawn, Element* temp_player_pointer) : Dynamic(spawn_pos, HPspawn)
+Shooter::Shooter(sf::Vector2f spawn_pos, int HPspawn, Element* temp_player_pointer)
+    : Dynamic(spawn_pos, HPspawn), projectile_speed {2.5}
 {
     player_pointer = temp_player_pointer;
     sprite.setTexture(TextureManager::load("resources/images/playersmall.png"));
     index = 1;
-};
+}
 
 void Shooter::update()
 {
     move(dir);
+    shoot_projectile(dir); // dir knows player position
 }
 
 void Shooter::collision(Element* const other) {
@@ -50,4 +55,17 @@ void Shooter::collision(Element* const other) {
     {
         removed = true;
     }
+}
+
+void Shooter::shoot_projectile(const sf::Vector2f& player_pos) {
+
+    sf::Time seconds = time_alive.getElapsedTime();
+
+    if ( seconds.asSeconds() >= 2 ) {
+
+        sf::Time elapsed { time_alive.reset() };
+        new Projectile(sprite.getPosition(), player_pos, false);
+
+    }
+    
 }
