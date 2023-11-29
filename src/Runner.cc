@@ -28,6 +28,7 @@ void Runner::collision(Element* const other)
     //Runner collide with obstacle, stand still
     if (dynamic_cast<Obstacle*>(other))
     {
+        move(sf::Vector2f(-1*dir.x, -1*dir.y));
     }
 
     //Runner collide with projectile

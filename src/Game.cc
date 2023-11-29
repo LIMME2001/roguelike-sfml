@@ -3,6 +3,7 @@
 #include <random>
 #include <iostream>
 #include "Game.h"
+#include "Menu.h"
 #include "Element.h"
 #include "Player.h"
 #include "Runner.h"
@@ -12,14 +13,16 @@
 #include "Xp.h"
 #include <SFML/Audio.hpp>
 #include <fstream>
+#include <sstream>
+#include <iomanip>
 
-Game::Game(): running{true}, game_over{false}, game_font{}, game_text{}, elements{}, State()
+Game::Game(sf::RenderWindow& window) : running{true}, game_over{false}, game_font{}, game_text{}, elements{}, State()
 {
 	// Spawn player
-	elements.push_back(new Player(sf::Vector2f(540, 360)));
+	elements.push_back(new Player(window, sf::Vector2f(540, 360)));
 
 	// Spawn obstacles
-	elements.push_back(new Obstacle(sf::Vector2f(0, 0)));
+	//elements.push_back(new Obstacle(sf::Vector2f(0, 0)));
 
 	elements.push_back(new Obstacle(sf::Vector2f(15, 13)));
 	elements.push_back(new Obstacle(sf::Vector2f(16, 13)));
@@ -37,6 +40,10 @@ Game::Game(): running{true}, game_over{false}, game_font{}, game_text{}, element
 	game_music.openFromFile("resources/music/GameMusic.ogg");
 	game_music.setLoop(true);
 	game_music.play();
+
+	setup_text(game_font, time_text, sf::Color(0,255,50), "0.01s", 50);
+	time_text.setOrigin(time_text.getGlobalBounds().width/2,0);
+	time_text.setPosition(540,10);
 }
 
 Game::~Game()
@@ -50,7 +57,10 @@ void Game::spawn_runner(Element* player_pointer) {
 	int randomNum = std::rand() % 1000;
 	int chance = randomNum + seconds;
 	if (chance > 1000) {
-		elements.push_back(new Runner());
+		Element* temp_runner = new Runner();
+		elements.push_back(temp_runner);
+		temp_runner->player_pointer = player_pointer;
+
 	}
 }
 
@@ -61,7 +71,9 @@ void Game::spawn_shooter(Element* player_pointer) {
 	int randomNum = std::rand() % 1000;
 	int chance = randomNum + seconds;
 	if (chance > 1000) {
-		elements.push_back(new Shooter(sf::Vector2f(1000, 0)));
+		Element* temp_shooter = new Shooter(sf::Vector2f(1000, 0));
+		elements.push_back(temp_shooter);
+		temp_shooter->player_pointer = player_pointer;
 	}
 }
 
@@ -130,6 +142,11 @@ void Game::update()
 		game_over = elements.front()->is_removed();
 		if (game_over) {
 			std::cout << "GAME OVER" << std::endl;
+			// Save to file
+			std::ofstream savefile;
+			savefile.open ("savefile/score/score.txt");
+  			savefile << "Congratulations! Nice Cock!\n" << "You survived for " << "seconds!";
+  			savefile.close();
 		}
 
 		// Remove objects
@@ -137,7 +154,9 @@ void Game::update()
 			if (elements.at(i) -> is_removed()) {
 				if(elements.at(i) -> get_index() == 1)
 				{
-					elements.push_back(new XP(elements.at(i) -> get_pos(), 1));
+					Element* temp_xp = new XP(elements.at(i) -> get_pos(), 1);
+					elements.push_back(temp_xp);
+					temp_xp->player_pointer = elements.front();
 				}
 				std::swap(elements.at(i), elements.back());
 				delete elements.back();
@@ -148,11 +167,12 @@ void Game::update()
 			}
 		}
 
-		// Save to file
-		std::ofstream savefile;
-		savefile.open ("savefile/score/score.txt");
-  		savefile << "Congratulations! Nice Cock!\n" << "You survived for " << "seconds!";
-  		savefile.close();
+		float t = std::ceil(time.getElapsedTime().asSeconds()*100)/100;
+		std::stringstream stream;
+		stream << std::fixed << std::setprecision(2) << t;	
+		time_text.setString(stream.str() + "s");
+		time_text.setOrigin(time_text.getGlobalBounds().width/2,0);
+		time_text.setPosition(540,10);
 	}
 }
 
@@ -166,6 +186,8 @@ void Game::render(sf::RenderWindow & window)
 	{
 		element->render(window);
 	}
+
+	window.draw(time_text);
 
 	if (!running && !game_over)
 	{
