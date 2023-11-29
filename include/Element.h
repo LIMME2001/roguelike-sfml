@@ -28,6 +28,7 @@ public:
     bool is_removed() const;
 
     sf::Vector2f dir;
+    Element* player_pointer;
 
 
 protected:
@@ -39,6 +40,7 @@ protected:
 
 private:
     bool draw_bounds;
+
 
 };
 

@@ -19,7 +19,7 @@ public:
 
 private:
     sf::FloatRect w_rect;
-    int pickup_radius;
+    int pickup_radius = 100;
     int collected_xp;
 };
 

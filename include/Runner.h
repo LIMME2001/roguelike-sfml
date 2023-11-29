@@ -13,7 +13,6 @@ public:
     void collision(Element* const other) override;
 
 private: 
-    Element* player_pointer;
     int xp_value;
 
 };
