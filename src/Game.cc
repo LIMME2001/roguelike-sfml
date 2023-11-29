@@ -18,7 +18,7 @@ Game::Game(): running{true}, game_over{false}, game_font{}, game_text{}, element
 	elements.push_back(new Player(sf::Vector2f(540, 360)));
 
 	// Spawn obstacles
-	elements.push_back(new Obstacle(sf::Vector2f(0, 0)));
+	//elements.push_back(new Obstacle(sf::Vector2f(0, 0)));
 
 	elements.push_back(new Obstacle(sf::Vector2f(15, 13)));
 	elements.push_back(new Obstacle(sf::Vector2f(16, 13)));
