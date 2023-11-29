@@ -20,7 +20,9 @@ int XP::get_xp_value() const
 }
 
 void XP::update() {
-    move(dir*3.0f);
+    if (check_distance()) {
+        move(dir*3.0f);
+    }
 }
 
 void XP::collision(Element* const other) {
