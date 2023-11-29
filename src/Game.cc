@@ -11,6 +11,8 @@
 #include "Projectile.h"
 #include "Xp.h"
 #include <SFML/Audio.hpp>
+#include <sstream>
+#include <iomanip>
 
 Game::Game(): running{true}, game_over{false}, game_font{}, game_text{}, elements{}, State()
 {
@@ -36,6 +38,10 @@ Game::Game(): running{true}, game_over{false}, game_font{}, game_text{}, element
 	game_music.openFromFile("resources/music/GameMusic.ogg");
 	game_music.setLoop(true);
 	game_music.play();
+
+	setup_text(game_font, time_text, sf::Color(0,255,50), "0.01s", 50);
+	time_text.setOrigin(time_text.getGlobalBounds().width/2,0);
+	time_text.setPosition(540,10);
 }
 
 Game::~Game()
@@ -146,6 +152,13 @@ void Game::update()
 				++i;
 			}
 		}
+
+		float t = std::ceil(time.getElapsedTime().asSeconds()*100)/100;
+		std::stringstream stream;
+		stream << std::fixed << std::setprecision(2) << t;	
+		time_text.setString(stream.str() + "s");
+		time_text.setOrigin(time_text.getGlobalBounds().width/2,0);
+		time_text.setPosition(540,10);
 	}
 }
 
@@ -159,6 +172,8 @@ void Game::render(sf::RenderWindow & window)
 	{
 		element->render(window);
 	}
+
+	window.draw(time_text);
 
 	if (!running && !game_over)
 	{
