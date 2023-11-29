@@ -37,3 +37,19 @@ int Dynamic::get_health() const
 {
     return health;
 }//TODO: just a stub, make it increase health
+
+bool Dynamic::check_distance() //pythagoras sats
+{
+    sf::Vector2f xp_coords = get_pos();
+    sf::Vector2f player_coords = player_pointer->get_pos();
+    int pickup_radius = player_pointer->get_pickup_radius();
+    float dx = xp_coords.x - player_coords.x;
+    float dy = xp_coords.y - player_coords.y;
+    float distance = std::sqrt(dx * dx + dy * dy);
+    if (distance < pickup_radius) {
+        return true;
+    }
+    else {
+        return false;
+    }
+}
