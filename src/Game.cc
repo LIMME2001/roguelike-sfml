@@ -3,6 +3,7 @@
 #include <random>
 #include <iostream>
 #include "Game.h"
+#include "Menu.h"
 #include "Element.h"
 #include "Player.h"
 #include "Runner.h"
@@ -11,13 +12,14 @@
 #include "Projectile.h"
 #include "Xp.h"
 #include <SFML/Audio.hpp>
+#include <fstream>
 #include <sstream>
 #include <iomanip>
 
-Game::Game(): running{true}, game_over{false}, game_font{}, game_text{}, elements{}, State()
+Game::Game(sf::RenderWindow& window) : running{true}, game_over{false}, game_font{}, game_text{}, elements{}, State()
 {
 	// Spawn player
-	elements.push_back(new Player(sf::Vector2f(540, 360)));
+	elements.push_back(new Player(window, sf::Vector2f(540, 360)));
 
 	// Spawn obstacles
 	//elements.push_back(new Obstacle(sf::Vector2f(0, 0)));
@@ -145,6 +147,11 @@ void Game::update()
 		game_over = elements.front()->is_removed();
 		if (game_over) {
 			std::cout << "GAME OVER" << std::endl;
+			// Save to file
+			std::ofstream savefile;
+			savefile.open ("savefile/score/score.txt");
+  			savefile << "Congratulations! Nice Cock!\n" << "You survived for " << "seconds!";
+  			savefile.close();
 		}
 
 		// Remove objects

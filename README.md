@@ -31,3 +31,10 @@ Running make creates object files. Run the following command to delete them.
 ```
 make clean
 ```
+
+
+## suggestions for sprites
+
+https://opengameart.org/content/robot-sprite-brawlbot (Runner)
+
+https://opengameart.org/content/xeon-ultimate-smash-friends (main character)
