@@ -49,7 +49,10 @@ void Game::spawn_runner(Element* player_pointer) {
 	int randomNum = std::rand() % 1000;
 	int chance = randomNum + seconds;
 	if (chance > 1000) {
-		elements.push_back(new Runner());
+		Element* temp_runner = new Runner();
+		elements.push_back(temp_runner);
+		temp_runner->player_pointer = player_pointer;
+
 	}
 }
 
@@ -60,7 +63,9 @@ void Game::spawn_shooter(Element* player_pointer) {
 	int randomNum = std::rand() % 1000;
 	int chance = randomNum + seconds;
 	if (chance > 1000) {
-		elements.push_back(new Shooter(sf::Vector2f(1000, 0)));
+		Element* temp_shooter = new Shooter(sf::Vector2f(1000, 0));
+		elements.push_back(temp_shooter);
+		temp_shooter->player_pointer = player_pointer;
 	}
 }
 
@@ -136,7 +141,9 @@ void Game::update()
 			if (elements.at(i) -> is_removed()) {
 				if(elements.at(i) -> get_index() == 1)
 				{
-					elements.push_back(new XP(elements.at(i) -> get_pos(), 1));
+					Element* temp_xp = new XP(elements.at(i) -> get_pos(), 1);
+					elements.push_back(temp_xp);
+					temp_xp->player_pointer = elements.front();
 				}
 				std::swap(elements.at(i), elements.back());
 				delete elements.back();

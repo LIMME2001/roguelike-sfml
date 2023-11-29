@@ -18,7 +18,7 @@ public:
 
 
 private:
-    int pickup_radius;
+    int pickup_radius = 100;
     int collected_xp;
 };
 
