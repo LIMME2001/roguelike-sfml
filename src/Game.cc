@@ -11,6 +11,7 @@
 #include "Projectile.h"
 #include "Xp.h"
 #include <SFML/Audio.hpp>
+#include <fstream>
 
 Game::Game(): running{true}, game_over{false}, game_font{}, game_text{}, elements{}, State()
 {
@@ -146,6 +147,12 @@ void Game::update()
 				++i;
 			}
 		}
+
+		// Save to file
+		std::ofstream savefile;
+		savefile.open ("savefile/score/score.txt");
+  		savefile << "Congratulations! Nice Cock!\n" << "You survived for " << "seconds!";
+  		savefile.close();
 	}
 }
 
