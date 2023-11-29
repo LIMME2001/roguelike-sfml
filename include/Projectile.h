@@ -17,6 +17,8 @@ private:
     float speed;
     float angle;
     bool player_shot;
+    float width;
+    float height;
 
     sf::Vector2f vel;
 };
