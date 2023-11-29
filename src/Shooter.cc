@@ -20,8 +20,32 @@ Shooter::Shooter(sf::Vector2f spawn_pos, int HPspawn, Element* temp_player_point
 
 void Shooter::update()
 {
-    move(dir);
+if (check_distance()) {
+        move(dir*3.0f);
+   }
 }
+
+int Shooter::get_move_radius()
+{
+    return move_radius;
+}
+
+
+bool Shooter::check_distance() //pythagoras sats
+{
+    sf::Vector2f shooter_coords = get_pos();
+    sf::Vector2f player_coords = player_pointer->get_pos();
+    float dx = shooter_coords.x - player_coords.x;
+    float dy = shooter_coords.y - player_coords.y;
+    float distance = std::sqrt(dx * dx + dy * dy);
+    if (distance > get_move_radius()) {
+        return true;
+    }
+    else {
+        return false;
+    }
+}
+
 
 void Shooter::collision(Element* const other) {
 
