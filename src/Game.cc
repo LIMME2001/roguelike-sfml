@@ -47,6 +47,11 @@ Game::Game(): running{true}, game_over{false}, game_font{}, game_text{}, element
 Game::~Game()
 {
 	game_music.stop();
+	for (Element* elem : elements)
+   	{
+    	delete elem;
+   	} 
+   	elements.clear();
 }
 void Game::spawn_runner(Element* player_pointer) {
 	// Needs balancing

@@ -45,5 +45,14 @@ int main()
 			states.pop();
 		}
 	}
+
+	// Delete states from memory
+	State* current_state;
+	while (current_state = states.top())
+	{
+		delete current_state;
+		states.pop();
+	}	
+
 	return 0;
 }
