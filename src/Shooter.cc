@@ -63,7 +63,7 @@ void Shooter::shoot_projectile(const sf::Vector2f& player_pos) {
 
     if ( seconds.asSeconds() >= 2 ) {
 
-        sf::Time elapsed { time_alive.reset() };
+        sf::Time elapsed { time_alive.restart() };
         new Projectile(sprite.getPosition(), player_pos, false);
 
     }
