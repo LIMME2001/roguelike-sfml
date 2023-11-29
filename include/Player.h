@@ -7,7 +7,7 @@
 class Player : public Dynamic
 {
 public:
-    Player(sf::Vector2f spawn_pos = sf::Vector2f(0, 0));
+    Player(sf::RenderWindow& window, sf::Vector2f spawn_pos = sf::Vector2f(0, 0));
     void handle(); // oklart
     void update(); // oklart
     void increase_xp(int d_xp);
@@ -18,6 +18,7 @@ public:
 
 
 private:
+    sf::FloatRect w_rect;
     int pickup_radius;
     int collected_xp;
 };

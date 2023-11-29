@@ -3,6 +3,7 @@
 #include <random>
 #include <iostream>
 #include "Game.h"
+#include "Menu.h"
 #include "Element.h"
 #include "Player.h"
 #include "Runner.h"
@@ -12,10 +13,10 @@
 #include "Xp.h"
 #include <SFML/Audio.hpp>
 
-Game::Game(): running{true}, game_over{false}, game_font{}, game_text{}, elements{}, State()
+Game::Game(sf::RenderWindow& window) : running{true}, game_over{false}, game_font{}, game_text{}, elements{}, State()
 {
 	// Spawn player
-	elements.push_back(new Player(sf::Vector2f(540, 360)));
+	elements.push_back(new Player(window, sf::Vector2f(540, 360)));
 
 	// Spawn obstacles
 	elements.push_back(new Obstacle(sf::Vector2f(0, 0)));
