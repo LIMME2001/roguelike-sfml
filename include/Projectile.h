@@ -13,9 +13,12 @@ public:
     bool get_player_shot() const;
 
 private:
+    sf::Vector2f pos;
     float speed;
     float angle;
     bool player_shot;
+    float width;
+    float height;
 
     sf::Vector2f vel;
 };
