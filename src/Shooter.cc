@@ -28,6 +28,8 @@ void Shooter::collision(Element* const other) {
     //Shooter collide with obstacle, stand still
     if (dynamic_cast<Obstacle*>(other))
     {
+        move(sf::Vector2f(-1*dir.x, -1*dir.y));
+
     }
 
     //Shooter collide with projectile
