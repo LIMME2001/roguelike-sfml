@@ -41,19 +41,20 @@ Game::Game(sf::RenderWindow& window) : running{true}, game_over{false}, game_fon
 	game_music.setLoop(true);
 	game_music.play();
 
-	setup_text(game_font, time_text, sf::Color(0,255,50), "0.01s", 50);
-	time_text.setOrigin(time_text.getGlobalBounds().width/2,0);
-	time_text.setPosition(540,10);
+	setup_text(game_font, time_text, sf::Color(0, 255, 50), "0.01s", 50);
+	time_text.setOrigin(time_text.getGlobalBounds().width / 2, 0);
+	time_text.setPosition(540, 10);
+
 }
 
 Game::~Game()
 {
 	game_music.stop();
 	for (Element* elem : elements)
-   	{
-    	delete elem;
-   	} 
-   	elements.clear();
+	{
+		delete elem;
+	}
+	elements.clear();
 }
 void Game::spawn_runner(Element* player_pointer) {
 	// Needs balancing
@@ -150,14 +151,14 @@ void Game::update()
 			// Save to file
 			std::ofstream savefile;
 			savefile.open ("savefile/score/score.txt");
-  			savefile << "Congratulations! Nice Cock!\n" << "You survived for " << "seconds!";
-  			savefile.close();
+			savefile << "Congratulations! Nice Cock!\n" << "You survived for " << "seconds!";
+			savefile.close();
 		}
 
 		// Remove objects
 		for (unsigned i {0}; i < elements.size();) {
 			if (elements.at(i) -> is_removed()) {
-				if(elements.at(i) -> get_index() == 1)
+				if (elements.at(i) -> get_index() == 1)
 				{
 					Element* temp_xp = new XP(elements.at(i) -> get_pos(), 1);
 					elements.push_back(temp_xp);
@@ -172,12 +173,12 @@ void Game::update()
 			}
 		}
 
-		float t = std::ceil(time.getElapsedTime().asSeconds()*100)/100;
+		float t = std::ceil(time.getElapsedTime().asSeconds() * 100) / 100;
 		std::stringstream stream;
-		stream << std::fixed << std::setprecision(2) << t;	
+		stream << std::fixed << std::setprecision(2) << t;
 		time_text.setString(stream.str() + "s");
-		time_text.setOrigin(time_text.getGlobalBounds().width/2,0);
-		time_text.setPosition(540,10);
+		time_text.setOrigin(time_text.getGlobalBounds().width / 2, 0);
+		time_text.setPosition(540, 10);
 	}
 }
 

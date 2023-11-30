@@ -52,7 +52,7 @@ int main()
 	{
 		delete current_state;
 		states.pop();
-	}	
+	}
 
 	return 0;
 }
