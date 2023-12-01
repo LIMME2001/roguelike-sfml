@@ -12,7 +12,7 @@ public:
     void update();
     void collision(Element* const other) override;
 
-private: 
+private:
     int xp_value;
 
 };

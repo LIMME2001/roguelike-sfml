@@ -1,5 +1,6 @@
 #include "Player.h"
 #include "TextureManager.h"
+#include "SoundManager.h"
 #include <iostream>
 #include "Obstacle.h"
 #include "Runner.h"
@@ -62,6 +63,7 @@ void Player::collision(Element* const other)
 
     if (get_health() <= 0)
     {
+        SoundManager::play("resources/music/gameover2.ogg");
         removed = true;
     }
 }

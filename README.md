@@ -1,6 +1,6 @@
 # Banger spel
 
-A small indie rogue like RTS game for project in TDDC76. Made in c++ using SFML.
+A small indie roguelike game for project in TDDC76. Made in c++ using SFML.
 
 ## Description
 
@@ -10,14 +10,14 @@ Avoid getting hit by enemies by using WASD. Shoot projectiles to kill enemies us
 
 ### Dependencies
 
-SFML is needed for compilation and running to the game. Run the following in the terminal to download SFML.
+SFML is needed for compilation and running of the game. Run the following in the terminal to download SFML.
 ```
 sudo apt-get install libsfml-dev
 ```
 
 ### Installing and executing program
 
-Clone the project, cd to directory, run make, run program.
+Clone the project, cd to directory, run make, run game.
 ```
 git@gitlab.liu.se:TDDC76-2023-PRA1/Isak-3.git
 cd Isak-3
@@ -31,10 +31,24 @@ Running make creates object files. Run the following command to delete them.
 ```
 make clean
 ```
+To also delete the executable run
+```
+make zap
+```
 
+## Credits
 
-## suggestions for sprites
+### Code snippets, inspiration and documentation
+https://www.sfml-dev.org/documentation/2.6.1/	(SFML documentation)
+https://www.ida.liu.se/~TDDC76/					(TDDC76 kurshemsida)
 
+### Sprites
 https://opengameart.org/content/robot-sprite-brawlbot (Runner)
-
 https://opengameart.org/content/xeon-ultimate-smash-friends (main character)
+
+### Sounds
+https://www.youtube.com/watch?v=Xa90OVJkBos (Game music)
+https://www.youtube.com/watch?v=SVMHv7HfG1Q (Game over)
+https://www.youtube.com/watch?v=lGNwnstqAO4 (Gunshot)
+https://www.youtube.com/watch?v=wAxM_vvR2Jo (XP)
+https://www.youtube.com/watch?v=xYJ63OTMDL4 (oof)

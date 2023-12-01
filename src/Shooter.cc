@@ -4,6 +4,7 @@
 #include "Obstacle.h"
 #include "Player.h"
 #include "Element.h"
+#include "SoundManager.h"
 #include <cmath>
 #include <iostream>
 
@@ -88,6 +89,7 @@ void Shooter::collision(Element* const other) {
 
     if (get_health() <= 0)
     {
+        SoundManager::play("resources/music/oof2.ogg");
         removed = true;
     }
 }

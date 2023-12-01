@@ -1,5 +1,6 @@
 #include "Runner.h"
 #include "Projectile.h"
+#include "SoundManager.h"
 #include "TextureManager.h"
 #include "Obstacle.h"
 #include "Player.h"
@@ -65,6 +66,7 @@ void Runner::collision(Element* const other)
 
     if (get_health() <= 0)
     {
+        SoundManager::play("resources/music/oof2.ogg");
         removed = true;
     }
 }

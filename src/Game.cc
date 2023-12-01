@@ -11,6 +11,7 @@
 #include "Obstacle.h"
 #include "Projectile.h"
 #include "Xp.h"
+#include "SoundManager.h"
 #include <SFML/Audio.hpp>
 #include <fstream>
 #include <sstream>
@@ -22,29 +23,24 @@ Game::Game(sf::RenderWindow& window) : running{true}, game_over{false}, game_fon
 	elements.push_back(new Player(window, sf::Vector2f(540, 360)));
 
 	// Spawn obstacles
-	//elements.push_back(new Obstacle(sf::Vector2f(0, 0)));
 
-	elements.push_back(new Obstacle(sf::Vector2f(15, 13)));
-	elements.push_back(new Obstacle(sf::Vector2f(16, 13)));
-	elements.push_back(new Obstacle(sf::Vector2f(17, 13)));
-	elements.push_back(new Obstacle(sf::Vector2f(18, 13)));
-
-	elements.push_back(new Obstacle(sf::Vector2f(20, 12)));
-	elements.push_back(new Obstacle(sf::Vector2f(20, 11)));
-	elements.push_back(new Obstacle(sf::Vector2f(20, 10)));
-	elements.push_back(new Obstacle(sf::Vector2f(20, 9)));
-
-	setup_text(game_font, game_text, sf::Color::Yellow, "Paused, escape to continue!", 50);
-	game_text.setOrigin(game_text.getGlobalBounds().width / 2, game_text.getGlobalBounds().height / 2);
-	game_text.setPosition(540, 360);
+	// Load sounds
+	SoundManager::load("resources/music/oof2.ogg");
+	SoundManager::load("resources/music/xp2.ogg");
+	SoundManager::load("resources/music/gunshot2.ogg");
+	SoundManager::load("resources/music/gameover2.ogg");
 	game_music.openFromFile("resources/music/GameMusic.ogg");
 	game_music.setLoop(true);
 	game_music.play();
 
+	// Setup texts
+	setup_text(game_font, game_text, sf::Color::Yellow, "Paused, escape to continue!", 50);
+	game_text.setOrigin(game_text.getGlobalBounds().width / 2, game_text.getGlobalBounds().height / 2);
+	game_text.setPosition(540, 360);
+
 	setup_text(game_font, time_text, sf::Color(0, 255, 50), "0.01s", 50);
 	time_text.setOrigin(time_text.getGlobalBounds().width / 2, 0);
 	time_text.setPosition(540, 10);
-
 }
 
 Game::~Game()
@@ -87,7 +83,11 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 {
 	// Close window
 	if (event.type == sf::Event::Closed)
+	{
+		removed = true;
+		game_music.stop();
 		window.close();
+	}
 
 	// TODO: Maybe run handle for each element and put this is player's handle?
 	// Spawn new projectile
@@ -95,6 +95,7 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 	{
 		if (event.type == sf::Event::MouseButtonPressed)
 		{
+			SoundManager::play("resources/music/gunshot2.ogg");
 			elements.push_back(new Projectile(elements.front()->get_pos(), static_cast<sf::Vector2f>(sf::Mouse::getPosition(window)), true));
 			//elements.push_back(new XP(static_cast<sf::Vector2f>(sf::Mouse::getPosition(window)), 1));
 		}
@@ -110,7 +111,10 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 			else {game_music.pause();}
 
 			if (game_over)
+			{
+				game_music.stop();
 				removed = true;
+			}
 		}
 	}
 }
@@ -147,6 +151,7 @@ void Game::update()
 
 		game_over = elements.front()->is_removed();
 		if (game_over) {
+			game_music.pause();
 			std::cout << "GAME OVER" << std::endl;
 			// Save to file
 			std::ofstream savefile;
