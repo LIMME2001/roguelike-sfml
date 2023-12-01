@@ -158,6 +158,7 @@ void Game::update()
 			savefile.open ("savefile/score/score.txt");
 			savefile << "Congratulations! Nice Cock!\n" << "You survived for " << "seconds!";
 			savefile.close();
+			return;
 		}
 
 		// Remove objects

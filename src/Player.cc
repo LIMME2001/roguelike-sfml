@@ -11,6 +11,12 @@ Player::Player(sf::RenderWindow& window, sf::Vector2f spawn_pos) : textures{}, t
 {
     //sprite.setTexture(TextureManager::load("resources/images/playersmall.png"));
     sprite.setTexture(TextureManager::load("resources/images/playertextures.png"));
+    for (int i = 0; i < 3; ++i)
+    {
+        hearts[i].setTexture(TextureManager::load("resources/images/hearts/heartmedium.png"));
+        sf::FloatRect rect = hearts[i].getGlobalBounds();
+        hearts[i].setPosition(sf::Vector2f(rect.width * i + 5 * (i + 1), 10));
+    }
 
     textures[0] = sf::IntRect(1, 1, texture_size, texture_size);
     textures[1] = sf::IntRect(72, 1, texture_size, texture_size);
@@ -66,6 +72,13 @@ void Player::collision(Element* const other)
         SoundManager::play("resources/music/gameover2.ogg");
         removed = true;
     }
+}
+
+void Player::render(sf::RenderWindow& window)
+{
+    Element::render(window);
+    for (int i = 0; i < health; ++i)
+        window.draw(hearts[i]);
 }
 
 void Player::increase_xp(int d_xp)

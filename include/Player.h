@@ -14,6 +14,7 @@ public:
     int get_xp() const;
     void collision(Element* const other) override;
     int get_pickup_radius() const override;
+    void render(sf::RenderWindow& window) override;
 
 
 
@@ -27,6 +28,7 @@ private:
     bool moving_left;
     sf::Clock clock;
     sf::IntRect textures[7];
+    sf::Sprite hearts[3];
 };
 
 #endif
