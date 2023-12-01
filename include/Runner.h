@@ -12,6 +12,9 @@ public:
     void update();
     void collision(Element* const other) override;
 
+    // Bör tas bort
+    bool shoot_projectile() override;
+
 private: 
     int xp_value;
 

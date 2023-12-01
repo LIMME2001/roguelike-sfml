@@ -15,6 +15,8 @@ public:
     void collision(Element* const other) override;
     int get_pickup_radius() const override;
 
+    bool shoot_projectile() override;
+
 
 
 private:

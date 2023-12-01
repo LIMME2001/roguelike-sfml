@@ -50,3 +50,6 @@ void Runner::collision(Element* const other)
         removed = true;
     }
 }
+
+// Bör tas bort
+bool Runner::shoot_projectile() {}

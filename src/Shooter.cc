@@ -19,13 +19,12 @@ Shooter::Shooter(sf::Vector2f spawn_pos, int HPspawn, Element* temp_player_point
 {
     player_pointer = temp_player_pointer;
     sprite.setTexture(TextureManager::load("resources/images/playersmall.png"));
-    index = 1;
+    index = 2;
 }
 
 void Shooter::update()
 {
     move(dir);
-    shoot_projectile(dir); // dir knows player position
 }
 
 void Shooter::collision(Element* const other) {
@@ -57,15 +56,17 @@ void Shooter::collision(Element* const other) {
     }
 }
 
-void Shooter::shoot_projectile(const sf::Vector2f& player_pos) {
+// shoot_projectile checks if Shooter should shoot, projectile is spawnd in game.cc
+
+bool Shooter::shoot_projectile() {
 
     sf::Time seconds = time_alive.getElapsedTime();
 
     if ( seconds.asSeconds() >= 2 ) {
-
         sf::Time elapsed { time_alive.restart() };
-        new Projectile(sprite.getPosition(), player_pos, false);
-
+        return true;
     }
+
+    return false;
     
 }

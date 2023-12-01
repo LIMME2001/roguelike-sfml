@@ -24,8 +24,14 @@ public:
     virtual sf::Vector2f calculate_direction(sf::Vector2f start_pos, sf::Vector2f end_pos) const;
     virtual int get_pickup_radius() const;
 
-
     bool is_removed() const;
+
+
+    /*Gillar inte att denna ligger i Element. Borde ligga i Dynamic enbart.
+      Alternativet som jag ser det är att göra functionen mer generell (ex check_validity eller liknane)
+      så att det passar in till Static också  
+    */
+    virtual bool shoot_projectile();
 
     sf::Vector2f dir;
     Element* player_pointer;

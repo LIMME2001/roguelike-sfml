@@ -12,6 +12,8 @@ public:
     void collision(Element* const other) override;
     bool get_player_shot() const;
 
+    bool shoot_projectile() override;
+
 private:
     sf::Vector2f pos;
     float speed;

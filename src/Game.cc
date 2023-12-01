@@ -121,6 +121,19 @@ void Game::update()
 		{
 			//element->set_player_coords(player_coords);
 			element->dir = element->calculate_direction(element->get_pos(), player_coords);
+			
+			// Shooter shoot projectile? ===== WIP
+			for (unsigned i{0}; i < elements.size(); ++i)
+			{
+				if(elements.at(i) -> get_index() == 2)
+				{
+					if ( elements.at(i) -> shoot_projectile() )
+					{
+						elements.push_back(new Projectile(elements.at(i)->get_pos(), player_coords));
+					}
+				}
+			}
+
 			element->update();
 		}
 

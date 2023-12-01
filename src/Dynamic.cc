@@ -11,7 +11,7 @@ void Dynamic::move(const sf::Vector2f& vel)
     sprite.move(vel);
 }
 
-void Dynamic::shoot_projectile(const sf::Vector2f& pos, const sf::Vector2f& vel) const
+bool Dynamic::shoot_projectile()
 {
 
 }//TODO: just a stub, projectiles are shot from Game.cc atm

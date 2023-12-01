@@ -15,7 +15,7 @@ public:
     void update();
     void collision(Element* const other) override;
 
-    void shoot_projectile(const sf::Vector2f& pos);
+    bool shoot_projectile() override;
 
 private:
 

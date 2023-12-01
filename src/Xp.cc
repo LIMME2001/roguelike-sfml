@@ -38,3 +38,6 @@ void XP::collision(Element* const other) {
         removed = true;
     }
 }
+
+// Bör tas bort
+bool XP::shoot_projectile() {}

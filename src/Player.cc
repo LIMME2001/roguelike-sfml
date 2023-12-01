@@ -87,3 +87,6 @@ void Player::update()
         }
     }
 }
+
+// Bör tas bort
+bool Player::shoot_projectile() {}

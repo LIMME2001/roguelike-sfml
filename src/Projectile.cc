@@ -91,3 +91,6 @@ void Projectile::collision(Element* const other)
         removed = true;
     }
 }
+
+// Nedan kan kanske tas bort
+bool Projectile::shoot_projectile() {}
