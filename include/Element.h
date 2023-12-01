@@ -28,8 +28,8 @@ public:
 
 
     /*Gillar inte att denna ligger i Element. Borde ligga i Dynamic enbart.
-      Alternativet som jag ser det är att göra functionen mer generell (ex check_validity eller liknane)
-      så att det passar in till Static också  
+      Har ju att göra med att "pekartypen" för shooter är Element,
+      men vet inte om man kan kring gå det på något sätt. 
     */
     virtual bool shoot_projectile();
 
