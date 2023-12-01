@@ -22,7 +22,6 @@ private:
     sf::FloatRect w_rect;
     int pickup_radius = 100;
     int collected_xp;
-    int texture_size = 68;
     int texture_id;
     bool is_moving;
     bool moving_left;

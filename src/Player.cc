@@ -18,13 +18,16 @@ Player::Player(sf::RenderWindow& window, sf::Vector2f spawn_pos) : textures{}, t
         hearts[i].setPosition(sf::Vector2f(rect.width * i + 5 * (i + 1), 10));
     }
 
-    textures[0] = sf::IntRect(1, 1, texture_size, texture_size);
-    textures[1] = sf::IntRect(72, 1, texture_size, texture_size);
-    textures[2] = sf::IntRect(144, 1, texture_size, texture_size);
-    textures[3] = sf::IntRect(2, 79, texture_size, texture_size);
-    textures[4] = sf::IntRect(85, 80, texture_size, texture_size);
-    textures[5] = sf::IntRect(161, 80, texture_size, texture_size);
-    textures[6] = sf::IntRect(236, 80, texture_size, texture_size);
+    // What area of playertextures.png to use for each animation frame
+    int texture_width = 44;
+    int texture_height = 64;
+    textures[0] = sf::IntRect(13, 4, texture_width, texture_height);
+    textures[1] = sf::IntRect(84, 4, texture_width, texture_height);
+    textures[2] = sf::IntRect(156, 4, texture_width, texture_height);
+    textures[3] = sf::IntRect(14, 82, texture_width, texture_height);
+    textures[4] = sf::IntRect(97, 83, texture_width, texture_height);
+    textures[5] = sf::IntRect(173, 83, texture_width, texture_height);
+    textures[6] = sf::IntRect(248, 83, texture_width, texture_height);
 
 
     sprite.setTextureRect(textures[0]);
