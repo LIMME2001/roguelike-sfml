@@ -1,5 +1,6 @@
 #include "Xp.h"
 #include "TextureManager.h"
+#include "SoundManager.h"
 #include "Player.h"
 #include "Element.h"
 
@@ -11,7 +12,7 @@ using namespace std;
 
 XP::XP(sf::Vector2f spawn_pos, int value) : XP_value (value), Dynamic(spawn_pos) {
     sprite.setTexture(TextureManager::load("resources/images/XP.png"));
-    sprite.setScale(1.5,1.5);
+    sprite.setScale(1.5, 1.5);
 };
 
 int XP::get_xp_value() const
@@ -21,7 +22,7 @@ int XP::get_xp_value() const
 
 void XP::update() {
     if (check_distance()) {
-        move(dir*3.0f);
+        move(dir * 3.0f);
     }
 }
 
@@ -35,6 +36,7 @@ void XP::collision(Element* const other) {
 
     if (get_health() <= 0)
     {
+        SoundManager::play("resources/music/xp2.ogg");
         removed = true;
     }
 }

@@ -1,5 +1,6 @@
 #include "Runner.h"
 #include "Projectile.h"
+#include "SoundManager.h"
 #include "TextureManager.h"
 #include "Obstacle.h"
 #include "Player.h"
@@ -15,6 +16,8 @@ Runner::Runner(sf::Vector2f spawn_pos, int HPspawn, Element* temp_player_pointer
 {
     player_pointer = temp_player_pointer;
     sprite.setTexture(TextureManager::load("resources/images/playersmall.png"));
+    sf::FloatRect rect = sprite.getGlobalBounds();
+    sprite.setOrigin(rect.width / 2, rect.height / 2);
     index = 1;
 }
 
@@ -28,7 +31,23 @@ void Runner::collision(Element* const other)
     //Runner collide with obstacle, stand still
     if (dynamic_cast<Obstacle*>(other))
     {
-        move(sf::Vector2f(-1*dir.x, -1*dir.y));
+        sf::FloatRect obst_rect = other->get_bounds();
+        sf::FloatRect this_rect = get_bounds();
+
+        sf::Vector2f diff_pos = get_pos() - other->get_pos();
+
+        // Angle between runner and obstacle
+        float angle{std::atan2(-1 * diff_pos.y, diff_pos.x) * 45 / atan(1)}; // 45/atan(1)==180/pi;
+
+        // Move to closest side of obstacle
+        if (angle > -45 && angle < 45) // right of obst
+            move(sf::Vector2f(obst_rect.left + obst_rect.width - this_rect.left, 0));
+        else if (angle < -45 && angle > -135) // bottom of obst
+            move(sf::Vector2f(0, obst_rect.top + obst_rect.height - this_rect.top));
+        else if (angle > 45 && angle < 135) // top of obst
+            move(sf::Vector2f(0, obst_rect.top - this_rect.top - this_rect.height));
+        else // Left of obst
+            move(sf::Vector2f(obst_rect.left - this_rect.left - this_rect.width, 0));
     }
 
     //Runner collide with projectile
@@ -47,6 +66,7 @@ void Runner::collision(Element* const other)
 
     if (get_health() <= 0)
     {
+        SoundManager::play("resources/music/oof2.ogg");
         removed = true;
     }
 }

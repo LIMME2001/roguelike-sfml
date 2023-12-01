@@ -7,21 +7,29 @@
 class Player : public Dynamic
 {
 public:
-    Player(sf::Vector2f spawn_pos = sf::Vector2f(0, 0));
+    Player(sf::RenderWindow& window, sf::Vector2f spawn_pos = sf::Vector2f(0, 0));
     void handle(); // oklart
     void update(); // oklart
     void increase_xp(int d_xp);
     int get_xp() const;
     void collision(Element* const other) override;
     int get_pickup_radius() const override;
+    void render(sf::RenderWindow& window) override;
 
     bool shoot_projectile() override;
 
 
 
 private:
+    sf::FloatRect w_rect;
     int pickup_radius = 100;
     int collected_xp;
+    int texture_id;
+    bool is_moving;
+    bool moving_left;
+    sf::Clock clock;
+    sf::IntRect textures[7];
+    sf::Sprite hearts[3];
 };
 
 #endif

@@ -17,7 +17,6 @@ int main()
 	sf::RenderWindow window(sf::VideoMode(width, height), "SFML window", sf::Style::Close);
 	window.setFramerateLimit(60);
 
-
 	std::stack<State*> states;
 	states.push(new Menu{window});
 
@@ -45,5 +44,15 @@ int main()
 			states.pop();
 		}
 	}
+
+	// Delete remaining states from memory
+	while (!states.empty())
+	{
+		State* current_state{states.top()};
+		delete current_state;
+		states.pop();
+	}
+
+
 	return 0;
 }

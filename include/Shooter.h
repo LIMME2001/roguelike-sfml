@@ -14,6 +14,9 @@ public:
 
     void update();
     void collision(Element* const other) override;
+	bool check_distance() override;
+    int get_move_radius();
+
 
     bool shoot_projectile() override;
 
@@ -21,7 +24,7 @@ private:
 
     sf::Clock time_alive;
     float projectile_speed;
-
+    int move_radius = 300;
 };
 
 #endif

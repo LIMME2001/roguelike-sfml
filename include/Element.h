@@ -15,7 +15,7 @@ public:
     bool collides(Element const* other) const;
     sf::FloatRect get_bounds() const;
     virtual void collision(Element* const other);
-    void render(sf::RenderWindow& window);
+    virtual void render(sf::RenderWindow& window);
     //sf::Vector2f set_player_coords(sf::Vector2f player_coords);
     int get_index();
 
