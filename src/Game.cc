@@ -159,6 +159,13 @@ void Game::update()
 			}
 		}
 
+		float t = std::ceil(time.getElapsedTime().asSeconds() * 100) / 100;
+		std::stringstream stream;
+		stream << std::fixed << std::setprecision(2) << t;
+		time_text.setString(stream.str() + "s");
+		time_text.setOrigin(time_text.getGlobalBounds().width / 2, 0);
+		time_text.setPosition(540, 10);
+
 		game_over = elements.front()->is_removed();
 		if (game_over) {
 			game_music.pause();
@@ -166,7 +173,7 @@ void Game::update()
 			// Save to file
 			std::ofstream savefile;
 			savefile.open ("savefile/score/score.txt");
-			savefile << "Congratulations! Nice Cock!\n" << "You survived for " << "seconds!";
+			savefile << "Congratulations! Nice Cock!\n" << "You survived for " << t << " seconds!";
 			savefile.close();
 			return;
 		}
@@ -188,13 +195,6 @@ void Game::update()
 				++i;
 			}
 		}
-
-		float t = std::ceil(time.getElapsedTime().asSeconds() * 100) / 100;
-		std::stringstream stream;
-		stream << std::fixed << std::setprecision(2) << t;
-		time_text.setString(stream.str() + "s");
-		time_text.setOrigin(time_text.getGlobalBounds().width / 2, 0);
-		time_text.setPosition(540, 10);
 	}
 }
 
