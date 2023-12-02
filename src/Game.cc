@@ -22,7 +22,24 @@ Game::Game(sf::RenderWindow& window) : running{true}, game_over{false}, game_fon
 	// Spawn player
 	elements.push_back(new Player(window, sf::Vector2f(540, 360)));
 
-	// Spawn obstacles
+	// Spawn obstacles from file
+	std::vector<std::string> row;
+    std::string line, word;
+	
+    std::fstream file ("savefile/input/inputfile.csv"); // Read as "object","x-pos","y-pos"
+    while(getline(file, line))
+	{
+		row.clear();
+
+		std::stringstream str(line);
+
+		while(getline(str, word, ','))
+			row.push_back(word);
+		if (row[0] == "obstacle")
+		{
+			elements.push_back(new Obstacle(sf::Vector2f(stoi(row[1]), stoi(row[2]))));
+		}
+	}
 
 	// Load sounds
 	SoundManager::load("resources/music/oof2.ogg");
