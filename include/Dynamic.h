@@ -17,7 +17,7 @@ protected:
 	sf::Vector2f calculate_direction(sf::Vector2f start_pos, sf::Vector2f end_pos) const override;
 	virtual bool check_distance();
 	// TODO: Move to each child class
-	virtual void collision(Element* const other) override;
+	virtual void collision(Element* const other);
 	void update_health(int d_hp);
 	int get_health() const;
 

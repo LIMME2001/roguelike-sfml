@@ -14,10 +14,9 @@
 
 using namespace std;
 
-Shooter::Shooter(sf::Vector2f spawn_pos, int HPspawn, Element* temp_player_pointer)
-    : Dynamic(spawn_pos, HPspawn), projectile_speed {2.5}
+Shooter::Shooter(sf::Vector2f spawn_pos, int HPspawn, Element* temp_player_pointer) : Enemy(spawn_pos, HPspawn, temp_player_pointer), projectile_speed(2.5)
 {
-    player_pointer = temp_player_pointer;
+    //player_pointer = temp_player_pointer;
     sprite.setTexture(TextureManager::load("resources/images/shootersmall.png"));
     sf::FloatRect rect = sprite.getGlobalBounds();
     sprite.setOrigin(rect.width / 2, rect.height / 2);
@@ -53,7 +52,7 @@ bool Shooter::check_distance() //pythagoras sats
 }
 
 
-void Shooter::collision(Element* const other) {
+/*void Shooter::collision(Element* const other) {
 
     //Shooter collide with obstacle, stand still
     if (dynamic_cast<Obstacle*>(other))
@@ -96,7 +95,7 @@ void Shooter::collision(Element* const other) {
         SoundManager::play("resources/music/oof2.ogg");
         removed = true;
     }
-}
+}*/
 
 // shoot_projectile checks if Shooter should shoot, projectile is spawnd in game.cc
 
