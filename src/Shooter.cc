@@ -63,7 +63,7 @@ void Shooter::collision(Element* const other) {
 
         sf::Vector2f diff_pos = get_pos() - other->get_pos();
 
-        // Angle between runner and obstacle
+        // Angle between shooter and obstacle
         float angle{std::atan2(-1 * diff_pos.y, diff_pos.x) * 45 / atan(1)}; // 45/atan(1)==180/pi;
 
         // Move to closest side of obstacle

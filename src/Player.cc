@@ -6,6 +6,7 @@
 #include "Runner.h"
 #include "Shooter.h"
 #include "Projectile.h"
+#include <cmath>
 
 Player::Player(sf::RenderWindow& window, sf::Vector2f spawn_pos) : textures{}, texture_id{0}, is_moving{false}, Dynamic(spawn_pos)
 {
@@ -46,7 +47,23 @@ void Player::collision(Element* const other)
     //Player collide with obstacle, stand still
     if (dynamic_cast<Obstacle*>(other))
     {
-        //std::cout << "Player hit obstacle" << std::endl;
+        sf::FloatRect obst_rect = other->get_bounds();
+        sf::FloatRect this_rect = get_bounds();
+
+        sf::Vector2f diff_pos = get_pos() - other->get_pos();
+
+        // Angle between player and obstacle
+        float angle{std::atan2(-1 * diff_pos.y, diff_pos.x) * 45 / atan(1)}; // 45/atan(1)==180/pi;
+
+        // Move to closest side of obstacle
+        if (angle > -45 && angle < 45) // right of obst
+            move(sf::Vector2f(obst_rect.left + obst_rect.width - this_rect.left, 0));
+        else if (angle < -45 && angle > -135) // bottom of obst
+            move(sf::Vector2f(0, obst_rect.top + obst_rect.height - this_rect.top));
+        else if (angle > 45 && angle < 135) // top of obst
+            move(sf::Vector2f(0, obst_rect.top - this_rect.top - this_rect.height));
+        else // Left of obst
+            move(sf::Vector2f(obst_rect.left - this_rect.left - this_rect.width, 0));
     }
 
     //Player collide with projectile, player get xp
