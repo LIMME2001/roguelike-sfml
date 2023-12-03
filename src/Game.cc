@@ -120,7 +120,7 @@ void Game::spawn_shooter(Element* player_pointer) {
 		}
 		else if (side == 1)
 		{
-			Element* temp_shooter = new Shooter(sf::Vector2f(std::rand() / (( RAND_MAX + 1u ) / 720), 0));
+			Element* temp_shooter = new Shooter(sf::Vector2f(720, std::rand() / (( RAND_MAX + 1u ) / 720)));
 			elements.push_back(temp_shooter);
 			temp_shooter->player_pointer = player_pointer;
 		}
@@ -132,7 +132,7 @@ void Game::spawn_shooter(Element* player_pointer) {
 		}
 		else
 		{
-			Element* temp_shooter = new Shooter(sf::Vector2f(std::rand() / (( RAND_MAX + 1u ) / 1080), 0));
+			Element* temp_shooter = new Shooter(sf::Vector2f(1080, std::rand() / (( RAND_MAX + 1u ) / 1080)));
 			elements.push_back(temp_shooter);
 			temp_shooter->player_pointer = player_pointer;
 		}
