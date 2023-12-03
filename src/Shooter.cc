@@ -18,7 +18,7 @@ Shooter::Shooter(sf::Vector2f spawn_pos, int HPspawn, Element* temp_player_point
     : Dynamic(spawn_pos, HPspawn), projectile_speed {2.5}
 {
     player_pointer = temp_player_pointer;
-    sprite.setTexture(TextureManager::load("resources/images/playersmall.png"));
+    sprite.setTexture(TextureManager::load("resources/images/shootersmall.png"));
     sf::FloatRect rect = sprite.getGlobalBounds();
     sprite.setOrigin(rect.width / 2, rect.height / 2);
     index = 2;
