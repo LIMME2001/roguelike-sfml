@@ -8,7 +8,7 @@
 #include "Projectile.h"
 #include <cmath>
 
-Player::Player(sf::RenderWindow& window, sf::Vector2f spawn_pos) : textures{}, texture_id{0}, is_moving{false}, Dynamic(spawn_pos)
+Player::Player(sf::RenderWindow& window, sf::Vector2f spawn_pos, int health) : textures{}, texture_id{0}, is_moving{false}, Dynamic(spawn_pos, health)
 {
     //sprite.setTexture(TextureManager::load("resources/images/playersmall.png"));
     sprite.setTexture(TextureManager::load("resources/images/playertextures.png"));
@@ -73,6 +73,12 @@ void Player::collision(Element* const other)
         {
             update_health(-1);
         }
+    }
+
+    //Player collide with xp, player get xp
+    if (dynamic_cast<XP*>(other))
+    {
+        increase_xp(static_cast<XP*>(other)->get_xp_value());
     }
 
     //Projectile collide with Enemy

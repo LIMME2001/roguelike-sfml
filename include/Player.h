@@ -7,7 +7,7 @@
 class Player : public Dynamic
 {
 public:
-    Player(sf::RenderWindow& window, sf::Vector2f spawn_pos = sf::Vector2f(0, 0));
+    Player(sf::RenderWindow& window, sf::Vector2f spawn_pos = sf::Vector2f(0, 0), int health = 3);
     void handle(); // oklart
     void update(); // oklart
     void increase_xp(int d_xp);
@@ -23,7 +23,7 @@ public:
 private:
     sf::FloatRect w_rect;
     int pickup_radius = 100;
-    int collected_xp;
+    int collected_xp = 0;
     int texture_id;
     bool is_moving;
     bool moving_left;

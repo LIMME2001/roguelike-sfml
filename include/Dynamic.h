@@ -7,13 +7,13 @@
 class Dynamic : public Element
 {
 public:
-	Dynamic(sf::Vector2f spawn_pos, int hp = 3);
+	Dynamic(sf::Vector2f spawn_pos, int hp = 1);
 protected:
 	int speed;
 	int health;
 
 	void move(const sf::Vector2f& vel);
-	
+
 	sf::Vector2f calculate_direction(sf::Vector2f start_pos, sf::Vector2f end_pos) const override;
 	virtual bool check_distance();
 	// TODO: Move to each child class
