@@ -14,7 +14,7 @@
 
 using namespace std;
 
-Shooter::Shooter(sf::Vector2f spawn_pos, int HPspawn, Element* temp_player_pointer) : Enemy(spawn_pos, HPspawn, temp_player_pointer), projectile_speed(2.5)
+Shooter::Shooter(sf::Vector2f spawn_pos, int HPspawn, Element* temp_player_pointer) : Enemy(spawn_pos, HPspawn, temp_player_pointer)
 {
     sprite.setTexture(TextureManager::load("resources/images/shootersmall.png"));
     sf::FloatRect rect = sprite.getGlobalBounds();

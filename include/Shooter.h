@@ -14,14 +14,12 @@ class Shooter : public Enemy
         void update() override;
 	    bool check_distance();
         int get_move_radius();
-
-
+        
         bool shoot_projectile();
 
     private:
 
         sf::Clock time_alive;
-        float projectile_speed;
         int move_radius = 300;
 };
 

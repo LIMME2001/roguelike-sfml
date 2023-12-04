@@ -156,9 +156,8 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 	
 	if (running)
 	{
-		//if (event.type == sf::Event::MouseButtonPressed) {
 
-		// Checkos if player should be able to shoot. May need balancing.
+		// Checks if player should be able to shoot. May need balancing.
 		if ( sf::Mouse::isButtonPressed( sf::Mouse::Left )) {
 			if ( static_cast<Player*>(elements.front()) -> shoot_projectile() ) {
 
@@ -168,8 +167,6 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 
 			}
 		}
-			//elements.push_back(new XP(static_cast<sf::Vector2f>(sf::Mouse::getPosition(window)), 1));
-		//}
 	}
 
 	if (event.type == sf::Event::KeyPressed)
@@ -295,7 +292,9 @@ void Game::render(sf::RenderWindow & window)
 		bg.setFillColor(sf::Color(0, 0, 0, 100));
 		window.draw(bg);
 		window.draw(game_text);
-	} else if (game_over)
+	}
+	
+	else if (game_over)
 	{
 		sf::RectangleShape bg(sf::Vector2f(1080, 720));
 		bg.setFillColor(sf::Color(255, 0, 0, 150));
