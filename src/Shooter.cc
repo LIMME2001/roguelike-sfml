@@ -16,14 +16,15 @@ using namespace std;
 
 Shooter::Shooter(sf::Vector2f spawn_pos, int HPspawn, Element* temp_player_pointer) : Enemy(spawn_pos, HPspawn, temp_player_pointer)
 {
-    sprite.setTexture(TextureManager::load("resources/images/shootersmall.png"));
+    sprite.setTexture(TextureManager::load("resources/images/blueshuttlenoweps.png"));
     sf::FloatRect rect = sprite.getGlobalBounds();
     sprite.setOrigin(rect.width / 2, rect.height / 2);
     index = 2;
 }
 
 void Shooter::update()
-{
+{   
+    rotate_towards_player();
     if (check_distance()) {
         move(dir * 3.0f);
     }

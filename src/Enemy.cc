@@ -95,7 +95,13 @@ void Enemy::collision(Element* const other) {
 
 }
 
-/*void Enemy::set_player_pointer(Element* player_pointer) {
+void Enemy::rotate_towards_player() {
 
-    player_pointer = player_pointer;
-};*/
+    sf::Vector2f enemy_coords = get_pos();
+    sf::Vector2f player_coords = player_pointer->get_pos();
+    float dx = player_coords.x - enemy_coords.x;
+    float dy = player_coords.y - enemy_coords.y;
+    float angle = std::atan2(dy,dx) * 180 / M_PI;
+
+    sprite.setRotation(angle);
+};
