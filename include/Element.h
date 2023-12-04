@@ -26,13 +26,6 @@ public:
 
     bool is_removed() const;
 
-
-    /*Gillar inte att denna ligger i Element. Borde ligga i Dynamic enbart.
-      Har ju att göra med att "pekartypen" för shooter är Element,
-      men vet inte om man kan kring gå det på något sätt. 
-    */
-    virtual bool shoot_projectile();
-
     sf::Vector2f dir;
     Element* player_pointer;
 

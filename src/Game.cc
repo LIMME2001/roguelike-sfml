@@ -157,7 +157,7 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 
 		// Checkos if player should be able to shoot. May need balancing.
 		if ( sf::Mouse::isButtonPressed( sf::Mouse::Left )) {
-			if ( elements.front() -> shoot_projectile() ) {
+			if ( static_cast<Player*>(elements.front()) -> shoot_projectile() ) {
 
 				// Spawn new projectile if conditions met
 				SoundManager::play("resources/music/gunshot2.ogg");
@@ -205,7 +205,7 @@ void Game::update()
 			// Shooter shoot projectile
 			if(element -> get_index() == 2)
 			{
-				if ( element -> shoot_projectile() )
+				if ( static_cast<Shooter*>(element) -> shoot_projectile() )
 				{
 					elements.push_back(new Projectile(element -> get_pos(), player_coords));
 				}

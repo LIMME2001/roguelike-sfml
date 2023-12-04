@@ -11,10 +11,6 @@ void Dynamic::move(const sf::Vector2f& vel)
     sprite.move(vel);
 }
 
-bool Dynamic::shoot_projectile()
-{
-
-}//TODO: just a stub, projectiles are shot from Game.cc atm
 
 // Returns normalized vector from start_pos to end_pos
 sf::Vector2f Dynamic::calculate_direction(sf::Vector2f start_pos, sf::Vector2f end_pos) const

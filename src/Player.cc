@@ -176,7 +176,7 @@ bool Player::shoot_projectile() {
 
     sf::Time seconds = shoot_counter.getElapsedTime();
 
-    if ( seconds.asSeconds() >= 0.3 ) {
+    if ( seconds.asSeconds() >= 0.7 ) {
         sf::Time elapsed { shoot_counter.restart() };
         return true;
     }

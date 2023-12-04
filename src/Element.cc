@@ -82,6 +82,3 @@ void Element::update()
 
 void Element::handle()
 {}
-
-// Bör tas bort
-bool Element::shoot_projectile() {}

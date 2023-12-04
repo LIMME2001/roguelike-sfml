@@ -19,7 +19,7 @@ public:
     int get_pickup_radius() const override;
     void render(sf::RenderWindow& window) override;
 
-    bool shoot_projectile() override;
+    bool shoot_projectile();
 
 
 

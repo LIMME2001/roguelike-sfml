@@ -21,10 +21,6 @@ protected:
 	void update_health(int d_hp);
 	int get_health() const;
 
-	// Kan bearbetas mer
-	bool shoot_projectile() override;
-
-
 };
 
 #endif
