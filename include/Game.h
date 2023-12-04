@@ -24,6 +24,7 @@ private:
 	sf::Font game_font;
 	sf::Text game_text;
 	sf::Text time_text;
+	sf::Text xp_text;
 	sf::Clock time;
 	std::vector<Element*> elements;
 	sf::Music game_music;
