@@ -22,4 +22,5 @@ Runner::Runner(sf::Vector2f spawn_pos, int HPspawn, Element* temp_player_pointer
 
 void Runner::update() {
     move(dir);
+    rotate_towards_player();
 }
