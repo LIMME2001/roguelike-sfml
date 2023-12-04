@@ -1,30 +1,28 @@
 #ifndef SHOOTER_H
 #define SHOOTER_H
 
-#include "Dynamic.h"
+#include "Enemy.h"
 #include "Xp.h"
 #include "Projectile.h"
 // =============================
 #include <SFML/System/Clock.hpp>
 // =============================
-class Shooter : public Dynamic {
-public:
-
-    Shooter(sf::Vector2f spawn_pos = sf::Vector2f(0, 0), int HPspawn = 1, Element* temp_player_pointer = nullptr);
-
-    void update();
-    void collision(Element* const other) override;
-	bool check_distance() override;
-    int get_move_radius();
+class Shooter : public Enemy 
+{
+    public:
+        Shooter(sf::Vector2f spawn_pos = sf::Vector2f(0,0), int HPspawn = 1, Element* temp_player_pointer = nullptr);
+        void update() override;
+	    bool check_distance();
+        int get_move_radius();
 
 
-    bool shoot_projectile() override;
+        bool shoot_projectile();
 
-private:
+    private:
 
-    sf::Clock time_alive;
-    float projectile_speed;
-    int move_radius = 300;
+        sf::Clock time_alive;
+        float projectile_speed;
+        int move_radius = 300;
 };
 
 #endif

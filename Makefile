@@ -19,7 +19,7 @@ CCFLAGS=-std=c++17 -Wall -Wextra
 LDFLAGS=-lsfml-window -lsfml-graphics -lsfml-system -lsfml-audio
 
 # Object modules
-OBJECTS =  $(OBJDIR)/Dynamic.o  $(OBJDIR)/Game.o  $(OBJDIR)/main.o  \
+OBJECTS =  $(OBJDIR)/Enemy.o  $(OBJDIR)/Dynamic.o  $(OBJDIR)/Game.o  $(OBJDIR)/main.o  \
 $(OBJDIR)/Menu.o $(OBJDIR)/Player.o $(OBJDIR)/State.o $(OBJDIR)/Projectile.o \
 $(OBJDIR)/Element.o $(OBJDIR)/Xp.o $(OBJDIR)/Runner.o $(OBJDIR)/Shooter.o $(OBJDIR)/TextureManager.o \
 $(OBJDIR)/Static.o $(OBJDIR)/Obstacle.o $(OBJDIR)/SoundManager.o
@@ -74,6 +74,8 @@ $(OBJDIR)/Static.o:  $(SRC)/Static.cc dir
 $(OBJDIR)/Obstacle.o:  $(SRC)/Obstacle.cc dir
 	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/Obstacle.cc -o $(OBJDIR)/Obstacle.o
 
+$(OBJDIR)/Enemy.o:  $(SRC)/Enemy.cc dir
+	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/Enemy.cc -o $(OBJDIR)/Enemy.o
 
 dir:
 	@mkdir -p $(OBJDIR)
