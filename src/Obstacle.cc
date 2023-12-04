@@ -6,7 +6,7 @@
 
 Obstacle::Obstacle(sf::Vector2f spawn_pos) : Static(spawn_pos) {
 
-    sprite.setTexture(TextureManager::load("resources/images/bookshelfsmall.png"));
+    sprite.setTexture(TextureManager::load("resources/images/Asteroid2.png"));
 
     sf::FloatRect rect = sprite.getGlobalBounds();
     sprite.setOrigin(rect.width/2, rect.height/2);
