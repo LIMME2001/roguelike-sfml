@@ -241,7 +241,7 @@ void Game::update()
 		// Remove objects
 		for (unsigned i {0}; i < elements.size();) {
 			if (elements.at(i) -> is_removed()) {
-				if (elements.at(i) -> get_index() == 1)
+				if (elements.at(i) -> get_index() == 1 || elements.at(i) -> get_index() == 2)
 				{
 					Element* temp_xp = new XP(elements.at(i) -> get_pos(), 1);
 					elements.push_back(temp_xp);
