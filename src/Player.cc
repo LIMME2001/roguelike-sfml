@@ -8,6 +8,8 @@
 #include "Projectile.h"
 #include <cmath>
 
+#include <SFML/System/Time.hpp>
+
 Player::Player(sf::RenderWindow& window, sf::Vector2f spawn_pos) : textures{}, texture_id{0}, is_moving{false}, Dynamic(spawn_pos)
 {
     //sprite.setTexture(TextureManager::load("resources/images/playersmall.png"));
@@ -169,5 +171,16 @@ void Player::update()
     is_moving = (has_moved ? true : false);
 }
 
-// Bör tas bort
-bool Player::shoot_projectile() {}
+// Check if Player should be able to shoot or not
+bool Player::shoot_projectile() {
+
+    sf::Time seconds = shoot_counter.getElapsedTime();
+
+    if ( seconds.asSeconds() >= 0.3 ) {
+        sf::Time elapsed { shoot_counter.restart() };
+        return true;
+    }
+
+    return false;
+
+}

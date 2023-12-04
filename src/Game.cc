@@ -153,12 +153,17 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 	// Spawn new projectile
 	if (running)
 	{
-		if (event.type == sf::Event::MouseButtonPressed)
-		{
-			SoundManager::play("resources/music/gunshot2.ogg");
-			elements.push_back(new Projectile(elements.front()->get_pos(), static_cast<sf::Vector2f>(sf::Mouse::getPosition(window)), true));
-			//elements.push_back(new XP(static_cast<sf::Vector2f>(sf::Mouse::getPosition(window)), 1));
+		//if (event.type == sf::Event::MouseButtonPressed) {
+		if ( sf::Mouse::isButtonPressed( sf::Mouse::Left )) {
+			if ( elements.front() -> shoot_projectile() ) {
+
+				SoundManager::play("resources/music/gunshot2.ogg");
+				elements.push_back(new Projectile(elements.front()->get_pos(), static_cast<sf::Vector2f>(sf::Mouse::getPosition(window)), true));
+
+			}
 		}
+			//elements.push_back(new XP(static_cast<sf::Vector2f>(sf::Mouse::getPosition(window)), 1));
+		//}
 	}
 
 	if (event.type == sf::Event::KeyPressed)

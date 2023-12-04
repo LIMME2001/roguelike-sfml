@@ -1,7 +1,10 @@
 #ifndef PLAYER_H
 #define PLAYER_H
 
+// ===============================
 #include <SFML/Graphics.hpp>
+#include <SFML/System/Clock.hpp>
+// ===============================
 #include "Dynamic.h"
 
 class Player : public Dynamic
@@ -30,6 +33,9 @@ private:
     sf::Clock clock;
     sf::IntRect textures[7];
     sf::Sprite hearts[3];
+
+    sf::Clock shoot_counter;
+
 };
 
 #endif
