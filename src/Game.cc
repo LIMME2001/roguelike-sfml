@@ -196,7 +196,6 @@ void Game::update()
 
 		// Update each element
 		sf::Vector2f player_coords = elements.front()->get_pos();
-		int player_pickup_radius = elements.front()->get_pickup_radius();
 		for (Element* element : elements)
 		{
 			//element->set_player_coords(player_coords);

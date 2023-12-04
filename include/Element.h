@@ -21,8 +21,8 @@ public:
 
     virtual void update();
     virtual void handle();
-    virtual sf::Vector2f calculate_direction(sf::Vector2f start_pos, sf::Vector2f end_pos) const;
-    virtual int get_pickup_radius() const;
+    sf::Vector2f calculate_direction(sf::Vector2f start_pos, sf::Vector2f end_pos) const;
+    //virtual int get_pickup_radius() const;
 
     bool is_removed() const;
 

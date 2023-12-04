@@ -16,7 +16,7 @@ public:
     void increase_xp(int d_xp);
     int get_xp() const;
     void collision(Element* const other) override;
-    int get_pickup_radius() const override;
+    int get_pickup_radius() const;
     void render(sf::RenderWindow& window) override;
 
     bool shoot_projectile();
@@ -33,7 +33,6 @@ private:
     sf::Clock clock;
     sf::IntRect textures[7];
     sf::Sprite hearts[3];
-
     sf::Clock shoot_counter;
 
 };

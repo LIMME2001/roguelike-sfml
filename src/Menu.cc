@@ -7,7 +7,7 @@
 #include <iostream>
 #include "TextureManager.h"
 
-Menu::Menu(sf::RenderWindow& window): menu_font{}, menu_text{}, State()
+Menu::Menu(sf::RenderWindow& window): State(), menu_font{}, menu_text{}
 {
 	//Adjust Window
 	int width = window.getSize().x;

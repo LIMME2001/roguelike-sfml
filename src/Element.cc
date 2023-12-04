@@ -1,4 +1,5 @@
 #include "Element.h"
+#include <cmath>
 
 Element::Element(sf::Vector2f spawn_pos): removed{false}, draw_bounds{false}
 {
@@ -47,10 +48,14 @@ void Element::set_player_coords(sf::Vector2f player_coords_temp)
 */
 
 sf::Vector2f Element::calculate_direction(sf::Vector2f start_pos, sf::Vector2f end_pos) const
-{}
+{
+    sf::Vector2f dir{end_pos - start_pos};
+    float length = std::sqrt(std::pow(dir.x, 2) + std::pow(dir.y, 2));
+    sf::Vector2f norm_dir{dir.x / length, dir.y / length};
+    return norm_dir;
+}
 
-int Element::get_pickup_radius() const
-{}
+//int Element::get_pickup_radius() const{}
 
 bool Element::is_removed() const
 {

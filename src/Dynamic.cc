@@ -1,4 +1,5 @@
 #include "Dynamic.h"
+#include "Player.h"
 #include <cmath>
 #include <SFML/Graphics.hpp>
 #include <iostream>
@@ -11,18 +12,11 @@ void Dynamic::move(const sf::Vector2f& vel)
     sprite.move(vel);
 }
 
-
 // Returns normalized vector from start_pos to end_pos
-sf::Vector2f Dynamic::calculate_direction(sf::Vector2f start_pos, sf::Vector2f end_pos) const
+/*sf::Vector2f Dynamic::calculate_direction(sf::Vector2f start_pos, sf::Vector2f end_pos) const
 {
-    sf::Vector2f dir{end_pos - start_pos};
-    float length = std::sqrt(std::pow(dir.x, 2) + std::pow(dir.y, 2));
-    sf::Vector2f norm_dir{dir.x / length, dir.y / length};
-    return norm_dir;
-}
-
-//void Dynamic::collision(Element* const other)
-//{}
+    
+}*/
 
 void Dynamic::update_health(int d_hp)
 {
@@ -38,7 +32,7 @@ bool Dynamic::check_distance() //pythagoras sats
 {
     sf::Vector2f xp_coords = get_pos();
     sf::Vector2f player_coords = player_pointer->get_pos();
-    int pickup_radius = player_pointer->get_pickup_radius();
+    int pickup_radius = static_cast<Player*>(player_pointer)->get_pickup_radius();
     float dx = xp_coords.x - player_coords.x;
     float dy = xp_coords.y - player_coords.y;
     float distance = std::sqrt(dx * dx + dy * dy);
