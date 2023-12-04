@@ -24,16 +24,16 @@ Game::Game(sf::RenderWindow& window) : running{true}, game_over{false}, game_fon
 
 	// Spawn obstacles from file
 	std::vector<std::string> row;
-    std::string line, word;
-	
-    std::fstream file ("savefile/input/inputfile.csv"); // Read as "object","x-pos","y-pos"
-    while(getline(file, line))
+	std::string line, word;
+
+	std::fstream file ("savefile/input/inputfile.csv"); // Read as "object","x-pos","y-pos"
+	while (getline(file, line))
 	{
 		row.clear();
 
 		std::stringstream str(line);
 
-		while(getline(str, word, ','))
+		while (getline(str, word, ','))
 			row.push_back(word);
 		if (row[0] == "obstacle")
 		{
@@ -51,13 +51,16 @@ Game::Game(sf::RenderWindow& window) : running{true}, game_over{false}, game_fon
 	game_music.play();
 
 	// Setup texts
+	// Pause text
 	setup_text(game_font, game_text, sf::Color::Yellow, "Paused, escape to continue!", 50);
 	game_text.setOrigin(game_text.getGlobalBounds().width / 2, game_text.getGlobalBounds().height / 2);
 	game_text.setPosition(540, 360);
 
+	// Time text
 	setup_text(game_font, time_text, sf::Color(0, 255, 50), "0.01s", 50);
-	time_text.setOrigin(time_text.getGlobalBounds().width / 2, 0);
-	time_text.setPosition(540, 10);
+
+	// XP text
+	setup_text(game_font, xp_text, sf::Color(0, 50, 255), "XP: 0", 50);
 }
 
 Game::~Game()
@@ -201,9 +204,9 @@ void Game::update()
 		{
 			//element->set_player_coords(player_coords);
 			element->dir = element->calculate_direction(element->get_pos(), player_coords);
-			
+
 			// Shooter shoot projectile
-			if(element -> get_index() == 2)
+			if (element -> get_index() == 2)
 			{
 				if ( static_cast<Shooter*>(element) -> shoot_projectile() )
 				{
@@ -227,12 +230,18 @@ void Game::update()
 			}
 		}
 
+		// Update time text
 		float t = std::ceil(time.getElapsedTime().asSeconds() * 100) / 100;
 		std::stringstream stream;
 		stream << std::fixed << std::setprecision(2) << t;
 		time_text.setString(stream.str() + "s");
 		time_text.setOrigin(time_text.getGlobalBounds().width / 2, 0);
-		time_text.setPosition(540, 10);
+		time_text.setPosition(540, 0);
+
+		// Update xp text
+		xp_text.setString("xp: " + std::to_string(dynamic_cast<Player*>(elements.front())->get_xp()));
+		xp_text.setOrigin(xp_text.getGlobalBounds().width, 0);
+		xp_text.setPosition(1070, 0);
 
 		game_over = elements.front()->is_removed();
 		if (game_over) {
@@ -278,6 +287,7 @@ void Game::render(sf::RenderWindow & window)
 	}
 
 	window.draw(time_text);
+	window.draw(xp_text);
 
 	if (!running && !game_over)
 	{
