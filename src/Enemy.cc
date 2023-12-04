@@ -94,3 +94,8 @@ void Enemy::collision(Element* const other) {
     }
 
 }
+
+/*void Enemy::set_player_pointer(Element* player_pointer) {
+
+    player_pointer = player_pointer;
+};*/

@@ -11,11 +11,6 @@ class Enemy : public Dynamic
 
         virtual void update() = 0;
         void collision(Element* const other) override;
-
-    protected:
-        Element* player_pointer;
-
-    
 };
 
 #endif
