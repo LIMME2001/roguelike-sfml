@@ -46,6 +46,8 @@ https://www.ida.liu.se/~TDDC76/					(TDDC76 kurshemsida)
 https://opengameart.org/content/robot-sprite-brawlbot (Runner)
 https://opengameart.org/content/heart-pixel-art				(Hearts)
 https://opengameart.org/content/xeon-ultimate-smash-friends (main character)
+https://opengameart.org/content/asteroid-1 (obstacle - asteroid)
+https://opengameart.org/content/set-faction9-spaceships (shooter - spaceship)
 
 ### Sounds
 https://www.youtube.com/watch?v=Xa90OVJkBos (Game music)
