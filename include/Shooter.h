@@ -15,7 +15,6 @@ class Shooter : public Enemy
 	    bool check_distance();
         int get_move_radius();
 
-
         bool shoot_projectile();
 
     private:
