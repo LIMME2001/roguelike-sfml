@@ -10,7 +10,7 @@
 
 using namespace std;
 
-XP::XP(sf::Vector2f spawn_pos, int value) : XP_value (value), Dynamic(spawn_pos) {
+XP::XP(sf::Vector2f spawn_pos, int value) : Dynamic(spawn_pos), XP_value (value) {
     sprite.setTexture(TextureManager::load("resources/images/XP.png"));
     sprite.setScale(1.5, 1.5);
 };

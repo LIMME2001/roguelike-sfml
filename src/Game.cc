@@ -17,7 +17,7 @@
 #include <sstream>
 #include <iomanip>
 
-Game::Game(sf::RenderWindow& window) : running{true}, game_over{false}, game_font{}, game_text{}, elements{}, State()
+Game::Game(sf::RenderWindow& window) : State(), running{true}, game_over{false}, game_font{}, game_text{}, elements{}
 {
 	// Spawn player
 	elements.push_back(new Player(window, sf::Vector2f(540, 360)));

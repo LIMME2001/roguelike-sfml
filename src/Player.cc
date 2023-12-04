@@ -55,7 +55,7 @@ void Player::collision(Element* const other)
         sf::Vector2f diff_pos = get_pos() - other->get_pos();
 
         // Angle between player and obstacle
-        float angle{std::atan2(-1 * diff_pos.y, diff_pos.x) * 45 / atan(1)}; // 45/atan(1)==180/pi;
+        float angle{atan2f(-1 * diff_pos.y, diff_pos.x) * 45 / atanf(1)}; // 45/atanf(1)==180/pi;
 
         // Move to closest side of obstacle
         if (angle > -45 && angle < 45) // right of obst

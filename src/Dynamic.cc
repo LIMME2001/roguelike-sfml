@@ -2,7 +2,7 @@
 #include <cmath>
 #include <SFML/Graphics.hpp>
 #include <iostream>
-Dynamic::Dynamic(sf::Vector2f spawn_pos, int hp): health {hp}, Element(spawn_pos)
+Dynamic::Dynamic(sf::Vector2f spawn_pos, int hp): Element(spawn_pos), health {hp}
 {}
 //Element(x_pos, y_pos, texture)
 
@@ -25,8 +25,8 @@ sf::Vector2f Dynamic::calculate_direction(sf::Vector2f start_pos, sf::Vector2f e
     return norm_dir;
 }
 
-void Dynamic::collision(Element* const other)
-{}
+//void Dynamic::collision(Element* const other)
+//{}
 
 void Dynamic::update_health(int d_hp)
 {
