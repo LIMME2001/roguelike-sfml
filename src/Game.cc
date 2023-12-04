@@ -150,13 +150,16 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 	}
 
 	// TODO: Maybe run handle for each element and put this is player's handle?
-	// Spawn new projectile
+	
 	if (running)
 	{
 		//if (event.type == sf::Event::MouseButtonPressed) {
+
+		// Checkos if player should be able to shoot. May need balancing.
 		if ( sf::Mouse::isButtonPressed( sf::Mouse::Left )) {
 			if ( elements.front() -> shoot_projectile() ) {
 
+				// Spawn new projectile if conditions met
 				SoundManager::play("resources/music/gunshot2.ogg");
 				elements.push_back(new Projectile(elements.front()->get_pos(), static_cast<sf::Vector2f>(sf::Mouse::getPosition(window)), true));
 
