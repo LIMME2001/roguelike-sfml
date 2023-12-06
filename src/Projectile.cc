@@ -9,7 +9,7 @@
 #include <cmath>
 #include <iostream>
 
-Projectile::Projectile(sf::Vector2f start, sf::Vector2f end, bool player_shot) : Dynamic(start, 1), speed{5}, player_shot{player_shot}
+Projectile::Projectile(sf::Vector2f start, sf::Vector2f end, int hp, int speed, bool player_shot) : Dynamic(start, hp, speed), player_shot{player_shot}
 {
     // Initialize basic sprite stuff
     sprite.setTexture(TextureManager::load("resources/images/projectilesmall.jpg"));
@@ -17,9 +17,6 @@ Projectile::Projectile(sf::Vector2f start, sf::Vector2f end, bool player_shot) :
     sprite.setOrigin(rect.width / 2, rect.height / 2);
 
     // Sprite position
-    x_pos = start.x;
-    y_pos = start.y;
-    sprite.setPosition(x_pos, y_pos); //TODO: adjust start position so it's centered
 
     // Sprite velocity
     dir = calculate_direction(start, end);

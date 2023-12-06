@@ -10,7 +10,7 @@
 class Shooter : public Enemy 
 {
     public:
-        Shooter(sf::Vector2f spawn_pos = sf::Vector2f(0,0), int HPspawn = 1, Element* temp_player_pointer = nullptr);
+        Shooter(sf::Vector2f spawn_pos = sf::Vector2f(0,0), int HPspawn = 1, int speed = 1, int move_radius = 300, Element* temp_player_pointer = nullptr);
         void update() override;
 	    bool check_distance();
         int get_move_radius();

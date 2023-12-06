@@ -3,30 +3,23 @@
 #include <cmath>
 #include <SFML/Graphics.hpp>
 #include <iostream>
-Dynamic::Dynamic(sf::Vector2f spawn_pos, int hp): Element(spawn_pos), health {hp}
+Dynamic::Dynamic(sf::Vector2f spawn_pos, int hp, int speed): Element(spawn_pos), health {hp}, speed{speed}
 {}
-//Element(x_pos, y_pos, texture)
 
 void Dynamic::move(const sf::Vector2f& vel)
 {
     sprite.move(vel);
 }
 
-// Returns normalized vector from start_pos to end_pos
-/*sf::Vector2f Dynamic::calculate_direction(sf::Vector2f start_pos, sf::Vector2f end_pos) const
-{
-    
-}*/
-
 void Dynamic::update_health(int d_hp)
 {
     health += d_hp;
-}//TODO: just a stub, make it change the health variable
+}
 
 int Dynamic::get_health() const
 {
     return health;
-}//TODO: just a stub, make it increase health
+}
 
 bool Dynamic::check_distance() //pythagoras sats
 {

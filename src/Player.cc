@@ -9,7 +9,7 @@
 #include <cmath>
 
 #include <SFML/System/Time.hpp>
-Player::Player(sf::RenderWindow& window, sf::Vector2f spawn_pos, int health) : Dynamic(spawn_pos, health), texture_id {0}, is_moving {false}, textures {}
+Player::Player(sf::RenderWindow& window, sf::Vector2f spawn_pos, int health, int speed) : Dynamic(spawn_pos, health, speed), texture_id {0}, is_moving {false}, textures {}
 {
     //sprite.setTexture(TextureManager::load("resources/images/playersmall.png"));
     sprite.setTexture(TextureManager::load("resources/images/playertextures.png"));

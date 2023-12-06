@@ -6,16 +6,6 @@ Element::Element(sf::Vector2f spawn_pos): removed{false}, draw_bounds{false}
     sprite.setPosition(spawn_pos);
 }
 
-float Element::get_x_pos()
-{
-    return x_pos;
-}
-
-float Element::get_y_pos()
-{
-    return y_pos;
-}
-
 int Element::get_index()
 {
     return index;
@@ -40,13 +30,6 @@ void Element::collision(Element* const other)
 {
 }
 
-/*
-void Element::set_player_coords(sf::Vector2f player_coords_temp)
-{
-    player_coords = player_coords_temp;
-}
-*/
-
 sf::Vector2f Element::calculate_direction(sf::Vector2f start_pos, sf::Vector2f end_pos) const
 {
     sf::Vector2f dir{end_pos - start_pos};
@@ -54,8 +37,6 @@ sf::Vector2f Element::calculate_direction(sf::Vector2f start_pos, sf::Vector2f e
     sf::Vector2f norm_dir{dir.x / length, dir.y / length};
     return norm_dir;
 }
-
-//int Element::get_pickup_radius() const{}
 
 bool Element::is_removed() const
 {
@@ -76,7 +57,6 @@ void Element::render(sf::RenderWindow& window)
         bound_rect.setOutlineColor(sf::Color::Red);
         bound_rect.setOutlineThickness(2);
         bound_rect.setPosition(rect_pos.x, rect_pos.y);
-
 
         window.draw(bound_rect);
     }

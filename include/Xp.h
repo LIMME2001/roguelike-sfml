@@ -6,7 +6,7 @@
 class XP : public Dynamic {
 
 public:
-    XP(sf::Vector2f spawn_pos = sf::Vector2f(0, 0), int value = 1);
+    XP(sf::Vector2f spawn_pos = sf::Vector2f(0, 0), int hp = 1, int speed = 1, int xp_value = 1);
 
     int get_xp_value() const;
 

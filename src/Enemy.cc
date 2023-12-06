@@ -10,7 +10,7 @@
 #include <cmath>
 #include <iostream>
 
-Enemy::Enemy(sf::Vector2f spawn_pos, int HPspawn, Element* temp_player_pointer) : Dynamic(spawn_pos, HPspawn) 
+Enemy::Enemy(sf::Vector2f spawn_pos, int HPspawn, int speed, Element* temp_player_pointer) : Dynamic(spawn_pos, HPspawn, speed) 
 {
     player_pointer = temp_player_pointer;
     sf::FloatRect rect = sprite.getGlobalBounds();

@@ -7,7 +7,7 @@
 class Enemy : public Dynamic
 {
     public:
-        Enemy(sf::Vector2f spawn_pos = sf::Vector2f(0,0), int HPspawn = 1, Element* temp_player_pointer = nullptr);
+        Enemy(sf::Vector2f spawn_pos, int HPspawn, int speed, Element* temp_player_pointer);
 
         virtual void update() = 0;
         void collision(Element* const other) override;

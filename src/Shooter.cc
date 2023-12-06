@@ -14,7 +14,7 @@
 
 using namespace std;
 
-Shooter::Shooter(sf::Vector2f spawn_pos, int HPspawn, Element* temp_player_pointer) : Enemy(spawn_pos, HPspawn, temp_player_pointer)
+Shooter::Shooter(sf::Vector2f spawn_pos, int HPspawn, int speed, int move_radius, Element* temp_player_pointer) : Enemy(spawn_pos, HPspawn, speed, temp_player_pointer), move_radius{move_radius}
 {
     sprite.setTexture(TextureManager::load("resources/images/blueshuttlenoweps.png"));
     sf::FloatRect rect = sprite.getGlobalBounds();

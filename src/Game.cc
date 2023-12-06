@@ -151,7 +151,7 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 
 				// Spawn new projectile if conditions met
 				SoundManager::play("resources/music/gunshot2.ogg");
-				elements.push_back(new Projectile(elements.front()->get_pos(), static_cast<sf::Vector2f>(sf::Mouse::getPosition(window)), true));
+				elements.push_back(new Projectile(elements.front()->get_pos(), static_cast<sf::Vector2f>(sf::Mouse::getPosition(window)), 1, 1, true));
 
 			}
 		}
