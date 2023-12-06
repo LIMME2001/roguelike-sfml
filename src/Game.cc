@@ -10,6 +10,7 @@
 #include "Shooter.h"
 #include "Obstacle.h"
 #include "Projectile.h"
+#include "Settings.h"
 #include "Xp.h"
 #include "SoundManager.h"
 #include <SFML/Audio.hpp>
@@ -17,20 +18,18 @@
 #include <sstream>
 #include <iomanip>
 
-Game::Game(sf::RenderWindow& window) : State(), running{true}, game_over{false}, game_font{}, game_text{}, elements{}
+Game::Game() : State(), running{true}, game_over{false}, game_font{}, game_text{}, elements{}
 {
 	// Spawn player
-	elements.push_back(new Player(window, sf::Vector2f(540, 360)));
+	elements.push_back(new Player(sf::Vector2f(INT_SETTINGS["window_width"]/2, INT_SETTINGS["window_height"]/2), ));
 
 	// Spawn obstacles from file
 	std::vector<std::string> row;
 	std::string line, word;
-
 	std::fstream file ("savefile/input/inputfile.csv"); // Read as "object","x-pos","y-pos"
 	while (getline(file, line))
 	{
 		row.clear();
-
 		std::stringstream str(line);
 
 		while (getline(str, word, ','))
@@ -46,6 +45,7 @@ Game::Game(sf::RenderWindow& window) : State(), running{true}, game_over{false},
 	SoundManager::load("resources/music/xp2.ogg");
 	SoundManager::load("resources/music/gunshot2.ogg");
 	SoundManager::load("resources/music/gameover2.ogg");
+	// Load and play music
 	game_music.openFromFile("resources/music/GameMusic.ogg");
 	game_music.setLoop(true);
 	game_music.play();
@@ -55,10 +55,8 @@ Game::Game(sf::RenderWindow& window) : State(), running{true}, game_over{false},
 	setup_text(game_font, game_text, sf::Color::Yellow, "Paused, escape to continue!", 50);
 	game_text.setOrigin(game_text.getGlobalBounds().width / 2, game_text.getGlobalBounds().height / 2);
 	game_text.setPosition(540, 360);
-
 	// Time text
 	setup_text(game_font, time_text, sf::Color(0, 255, 50), "0.01s", 50);
-
 	// XP text
 	setup_text(game_font, xp_text, sf::Color(0, 50, 255), "XP: 0", 50);
 }
@@ -151,8 +149,7 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 
 				// Spawn new projectile if conditions met
 				SoundManager::play("resources/music/gunshot2.ogg");
-				elements.push_back(new Projectile(elements.front()->get_pos(), static_cast<sf::Vector2f>(sf::Mouse::getPosition(window)), 1, 1, true));
-
+				elements.push_back(new Projectile(elements.front()->get_pos(), static_cast<sf::Vector2f>(sf::Mouse::getPosition(window)), INT_SETTINGS["proj_hp"], INT_SETTINGS["proj_speed"], true));
 			}
 		}
 	}
@@ -275,7 +272,7 @@ void Game::render(sf::RenderWindow & window)
 
 	if (!running && !game_over)
 	{
-		sf::RectangleShape bg(sf::Vector2f(1080, 720));
+		sf::RectangleShape bg(sf::Vector2f(INT_SETTINGS["window_width"], INT_SETTINGS["window_height"]));
 		bg.setFillColor(sf::Color(0, 0, 0, 100));
 		window.draw(bg);
 		window.draw(game_text);
@@ -283,7 +280,7 @@ void Game::render(sf::RenderWindow & window)
 	
 	else if (game_over)
 	{
-		sf::RectangleShape bg(sf::Vector2f(1080, 720));
+		sf::RectangleShape bg(sf::Vector2f(INT_SETTINGS["window_width"], INT_SETTINGS["window_height"]));
 		bg.setFillColor(sf::Color(255, 0, 0, 150));
 		window.draw(bg);
 		game_text.setString("Game over! Escape to return to menu!");

@@ -71,7 +71,7 @@ void Menu::handle(sf::Event & event, std::stack<State * > & states, sf::RenderWi
 		sf::Vector2f mouse_pos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(window));
 		//Play Game pressed
 		if (button[0].getGlobalBounds().contains(mouse_pos))
-			states.push(new Game{window});
+			states.push(new Game);
 		
 		//Exit Pressed
 		if (button[1].getGlobalBounds().contains(mouse_pos))

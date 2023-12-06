@@ -10,7 +10,7 @@
 class Player : public Dynamic
 {
 public:
-    Player(sf::RenderWindow& window, sf::Vector2f spawn_pos = sf::Vector2f(0, 0), int health = 3, int speed = 1);
+    Player(sf::Vector2f spawn_pos = sf::Vector2f(0, 0), int health = 3, int speed = 1);
     void handle(); // oklart
     void update(); // oklart
     void increase_xp(int d_xp);

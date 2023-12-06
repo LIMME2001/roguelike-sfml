@@ -4,18 +4,16 @@
 #include "State.h"
 #include "Menu.h"
 #include "Game.h"
-
+#include "Settings.h"
 int main()
 {
-	//Adjust Window
-	int width = 1080;
-	int height = 720;
-	//int width = sf::VideoMode::getDesktopMode().width*0.8;
-	//int height = sf::VideoMode::getDesktopMode().height*0.8;
+	// Load settings
+	readSettingsFromFile("settings.txt");
+
 
 	// Create window and states
-	sf::RenderWindow window(sf::VideoMode(width, height), "SFML window", sf::Style::Close);
-	window.setFramerateLimit(60);
+	sf::RenderWindow window(sf::VideoMode(INT_SETTINGS["window_width"], INT_SETTINGS["window_height"]), "SFML window", sf::Style::Close);
+	window.setFramerateLimit(INT_SETTINGS["framerate"]);
 
 	std::stack<State*> states;
 	states.push(new Menu{window});

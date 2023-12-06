@@ -1,0 +1,8 @@
+# window variables
+int,window_width,1080
+int,window_height,720
+int,framerate,60
+
+# Projectile variables
+int,proj_hp,1
+int,proj_speed,5

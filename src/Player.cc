@@ -6,10 +6,11 @@
 #include "Runner.h"
 #include "Shooter.h"
 #include "Projectile.h"
+#include "Settings.h"
 #include <cmath>
 
 #include <SFML/System/Time.hpp>
-Player::Player(sf::RenderWindow& window, sf::Vector2f spawn_pos, int health, int speed) : Dynamic(spawn_pos, health, speed), texture_id {0}, is_moving {false}, textures {}
+Player::Player(sf::Vector2f spawn_pos, int health, int speed) : Dynamic(spawn_pos, health, speed), texture_id {0}, is_moving {false}, textures {}
 {
     //sprite.setTexture(TextureManager::load("resources/images/playersmall.png"));
     sprite.setTexture(TextureManager::load("resources/images/playertextures.png"));
@@ -35,7 +36,7 @@ Player::Player(sf::RenderWindow& window, sf::Vector2f spawn_pos, int health, int
     sprite.setTextureRect(textures[0]);
     sf::FloatRect rect = sprite.getLocalBounds();
     sprite.setOrigin(rect.width / 2, rect.height / 2);
-    w_rect = sf::FloatRect(0, 0, window.getSize().x, window.getSize().y);
+    w_rect = sf::FloatRect(0, 0, INT_SETTINGS["window_width"], INT_SETTINGS["window_height"]);
 }
 
 // TODO: Maybe put spawning of new projectiles from Game::handle here instead

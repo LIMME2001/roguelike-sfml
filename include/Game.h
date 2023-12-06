@@ -11,7 +11,7 @@
 class Game : public State
 {
 public:
-	Game(sf::RenderWindow& window);
+	Game();
 	~Game();
 	void handle(sf::Event& event, std::stack<State*>& states, sf::RenderWindow& window) override;
 	void update() override;
