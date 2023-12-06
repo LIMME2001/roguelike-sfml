@@ -12,6 +12,7 @@
 #include "Projectile.h"
 #include "Xp.h"
 #include "SoundManager.h"
+#include "TextureManager.h"
 #include <SFML/Audio.hpp>
 #include <fstream>
 #include <sstream>
@@ -19,6 +20,9 @@
 
 Game::Game(sf::RenderWindow& window) : State(), running{true}, game_over{false}, game_font{}, game_text{}, elements{}
 {
+	// Draw Background
+	background.setTexture(TextureManager::load("resources/images/moon.png"));
+
 	// Spawn player
 	elements.push_back(new Player(window, sf::Vector2f(540, 360)));
 
@@ -262,7 +266,8 @@ void Game::update()
 void Game::render(sf::RenderWindow & window)
 {
 	// Clear screen
-	window.clear(sf::Color(0, 99, 0));
+	window.clear();
+	window.draw(background);
 
 	// Draw elements
 	for (Element* element : elements)
