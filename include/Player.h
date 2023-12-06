@@ -20,8 +20,7 @@ public:
     void render(sf::RenderWindow& window) override;
     void level_up();
     bool shoot_projectile();
-    int get_player_level() const;
-
+    int get_player_level();
 
 
 private:
@@ -37,7 +36,6 @@ private:
     sf::IntRect textures[7];
     sf::Sprite hearts[3];
     sf::Clock shoot_counter;
-
 
 };
 
