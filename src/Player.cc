@@ -10,7 +10,8 @@
 
 #include <SFML/System/Time.hpp>
 Player::Player(sf::RenderWindow& window, sf::Vector2f spawn_pos, int health) : Dynamic(spawn_pos, health), texture_id {0}, is_moving {false}, textures {}
-{
+{   
+    current_level = 1;
     //sprite.setTexture(TextureManager::load("resources/images/playersmall.png"));
     sprite.setTexture(TextureManager::load("resources/images/playertextures.png"));
     for (int i = 0; i < 3; ++i)
@@ -118,6 +119,15 @@ int Player::get_xp() const
     return collected_xp;
 }
 
+int Player::get_player_level() 
+{   
+    if (get_xp() == 5*current_level) {
+        current_level += 1;
+    }
+
+    return current_level;
+}
+
 int Player::get_pickup_radius() const
 {
     return pickup_radius;
@@ -178,14 +188,12 @@ void Player::update()
 
 // Check if Player should be able to shoot or not
 bool Player::shoot_projectile() {
-
     sf::Time seconds = shoot_counter.getElapsedTime();
 
-    if ( seconds.asSeconds() >= 0.7 ) {
+    if ( seconds.asSeconds() >= 0.6 * pow(0.5, get_player_level() - 1)) {
         sf::Time elapsed { shoot_counter.restart() };
         return true;
     }
 
     return false;
-
 }
