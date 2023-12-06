@@ -167,7 +167,7 @@ void Player::update()
     }*/
 
     float speed{3};
-    sf::Vector2f vel[5] = {sf::Vector2(speed, 0.0f), sf::Vector2(0.0f, -speed), sf::Vector2(-speed, 0.0f), sf::Vector2(0.0f, speed)};
+    sf::Vector2f vel[5] = {sf::Vector2f(speed, 0.0f), sf::Vector2f(0.0f, -speed), sf::Vector2f(-speed, 0.0f), sf::Vector2f(0.0f, speed)};
     sf::Keyboard::Key keys[5] = {sf::Keyboard::D, sf::Keyboard::W, sf::Keyboard::A, sf::Keyboard::S};
 
     sf::FloatRect p_rect = sprite.getGlobalBounds();
