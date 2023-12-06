@@ -111,6 +111,7 @@ void Player::render(sf::RenderWindow& window)
 void Player::increase_xp(int d_xp)
 {
     collected_xp += d_xp;
+    
 }
 
 int Player::get_xp() const
@@ -121,6 +122,19 @@ int Player::get_xp() const
 int Player::get_pickup_radius() const
 {
     return pickup_radius;
+}
+
+int Player::get_player_level() const
+{
+    return player_level;
+}
+
+
+void Player::level_up()
+{
+        player_level += 1;
+        std::cout << "level up!"<<player_level << std::endl;
+        upgrade = true;
 }
 
 
@@ -142,6 +156,10 @@ void Player::update()
         clock.restart();
     }
 
+    if (collected_xp == std::pow(2, player_level))
+    {
+        level_up();
+    }
 
     float speed{3};
     sf::Vector2f vel[5] = {sf::Vector2(speed, 0.0f), sf::Vector2(0.0f, -speed), sf::Vector2(-speed, 0.0f), sf::Vector2(0.0f, speed)};
