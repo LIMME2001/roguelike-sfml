@@ -31,14 +31,13 @@ private:
     bool is_moving;
     bool moving_left;
     bool upgrade;
-    int player_level;
+    
     sf::Clock clock;
     sf::IntRect textures[7];
     sf::Sprite hearts[3];
     sf::Clock shoot_counter;
 
     int current_level;
-
 };
 
 #endif

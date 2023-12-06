@@ -134,11 +134,6 @@ int Player::get_pickup_radius() const
     return pickup_radius;
 }
 
-int Player::get_player_level() const
-{
-    return player_level;
-}
-
 
 void Player::level_up()
 {
