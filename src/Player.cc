@@ -122,7 +122,7 @@ int Player::get_xp() const
 
 int Player::get_player_level() 
 {   
-    if (get_xp() == 5*current_level) {
+    if (get_xp() == 2*current_level) {
         current_level += 1;
     }
 
@@ -135,12 +135,12 @@ int Player::get_pickup_radius() const
 }
 
 
-void Player::level_up()
+/*void Player::level_up()
 {
         player_level += 1;
         std::cout << "level up!"<<player_level << std::endl;
         upgrade = true;
-}
+*/
 
 
 // TODO: Put speed/vel/keys from somewhere else. No need to
@@ -161,10 +161,10 @@ void Player::update()
         clock.restart();
     }
 
-    if (collected_xp == std::pow(2, player_level))
+    /*if (collected_xp == std::pow(2, player_level))
     {
         level_up();
-    }
+    }*/
 
     float speed{3};
     sf::Vector2f vel[5] = {sf::Vector2(speed, 0.0f), sf::Vector2(0.0f, -speed), sf::Vector2(-speed, 0.0f), sf::Vector2(0.0f, speed)};
@@ -203,7 +203,7 @@ void Player::update()
 bool Player::shoot_projectile() {
     sf::Time seconds = shoot_counter.getElapsedTime();
 
-    if ( seconds.asSeconds() >= 0.6 * pow(0.5, get_player_level() - 1)) {
+    if ( seconds.asSeconds() >= 0.6 * pow(0.001, get_player_level() - 1)) {
         sf::Time elapsed { shoot_counter.restart() };
         return true;
     }
