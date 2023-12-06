@@ -12,9 +12,15 @@
 Projectile::Projectile(sf::Vector2f start, sf::Vector2f end, bool player_shot) : Dynamic(start, 1), speed{5}, player_shot{player_shot}
 {
     // Initialize basic sprite stuff
-    sprite.setTexture(TextureManager::load("resources/images/projectilesmall.jpg"));
+    if (player_shot) { sprite.setTexture(TextureManager::load("resources/images/playerprojectile.png")); }
+    else { sprite.setTexture(TextureManager::load("resources/images/enemyprojectile.png")); }
+    
     sf::FloatRect rect = sprite.getLocalBounds();
     sprite.setOrigin(rect.width / 2, rect.height / 2);
+
+    
+
+    
 
     // Sprite position
     x_pos = start.x;
