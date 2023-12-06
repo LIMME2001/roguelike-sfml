@@ -11,15 +11,14 @@
 
 #include <SFML/System/Time.hpp>
 
-
-using namespace std;
-
 Shooter::Shooter(sf::Vector2f spawn_pos, int HPspawn, Element* temp_player_pointer) : Enemy(spawn_pos, HPspawn, temp_player_pointer)
 {
     sprite.setTexture(TextureManager::load("resources/images/blueshuttlenoweps.png"));
     sf::FloatRect rect = sprite.getGlobalBounds();
     sprite.setOrigin(rect.width / 2, rect.height / 2);
     index = 2;
+
+    sprite.setScale(0.5f, 0.5f);
 }
 
 void Shooter::update()
