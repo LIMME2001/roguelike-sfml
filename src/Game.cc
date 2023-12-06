@@ -72,74 +72,62 @@ Game::~Game()
 	}
 	elements.clear();
 }
-void Game::spawn_runner(Element* player_pointer) {
+
+bool Game::check_spawn_enemy()
+{
 	// Needs balancing
 	int seconds;
 	seconds = time.getElapsedTime().asSeconds();
 	int randomNum = std::rand() % 1000;
 	int chance = randomNum + seconds;
-	if (chance > 1000) {
-		int side = std::rand() / (( RAND_MAX + 1u ) / 4 ); // Random side 0-3
-		if (side == 0)
-		{
-			Element* temp_runner = new Runner(sf::Vector2f(0 - 32, std::rand() / (( RAND_MAX + 1u ) / 720)));
-			elements.push_back(temp_runner);
-			temp_runner->player_pointer = player_pointer;
-		}
-		else if (side == 1)
-		{
-			Element* temp_runner = new Runner(sf::Vector2f(1080 + 32, std::rand() / (( RAND_MAX + 1u ) / 720)));
-			elements.push_back(temp_runner);
-			temp_runner->player_pointer = player_pointer;
-		}
-		else if (side == 2)
-		{
-			Element* temp_runner = new Runner(sf::Vector2f(std::rand() / (( RAND_MAX + 1u ) / 1080), 0 - 32));
-			elements.push_back(temp_runner);
-			temp_runner->player_pointer = player_pointer;
-		}
-		else
-		{
-			Element* temp_runner = new Runner(sf::Vector2f(std::rand() / (( RAND_MAX + 1u ) / 1080), 720 + 32));
-			elements.push_back(temp_runner);
-			temp_runner->player_pointer = player_pointer;
-		}
+	if (chance > 1000) return true;
+	else return false;
+}
+
+void Game::spawn_runner(Element* player_pointer) {
+	int side = std::rand() / (( RAND_MAX + 1u ) / 4 ); // Random side 0-3	
+	Element* temp_runner;
+	if (side == 0)
+	{
+		temp_runner = new Runner(sf::Vector2f(0 - 32, std::rand() / (( RAND_MAX + 1u ) / 720)));
 	}
+	else if (side == 1)
+	{
+		temp_runner = new Runner(sf::Vector2f(1080 + 32, std::rand() / (( RAND_MAX + 1u ) / 720)));
+	}
+	else if (side == 2)
+	{
+		temp_runner = new Runner(sf::Vector2f(std::rand() / (( RAND_MAX + 1u ) / 1080), 0 - 32));
+	}
+	else
+	{
+		temp_runner = new Runner(sf::Vector2f(std::rand() / (( RAND_MAX + 1u ) / 1080), 720 + 32));
+	}
+	elements.push_back(temp_runner);
+	temp_runner->player_pointer = player_pointer;
 }
 
 void Game::spawn_shooter(Element* player_pointer) {
-	// Needs balancing
-	int seconds;
-	seconds = time.getElapsedTime().asSeconds();
-	int randomNum = std::rand() % 1000;
-	int chance = randomNum + seconds;
-	if (chance > 1000) {
-		int side = std::rand() / (( RAND_MAX + 1u ) / 4 ); // Random side 0-3
-		if (side == 0)
-		{
-			Element* temp_shooter = new Shooter(sf::Vector2f(0 - 32, std::rand() / (( RAND_MAX + 1u ) / 720)));
-			elements.push_back(temp_shooter);
-			temp_shooter->player_pointer = player_pointer;
-		}
-		else if (side == 1)
-		{
-			Element* temp_shooter = new Shooter(sf::Vector2f(1080 + 32, std::rand() / (( RAND_MAX + 1u ) / 720)));
-			elements.push_back(temp_shooter);
-			temp_shooter->player_pointer = player_pointer;
-		}
-		else if (side == 2)
-		{
-			Element* temp_shooter = new Shooter(sf::Vector2f(std::rand() / (( RAND_MAX + 1u ) / 1080), 0 - 32));
-			elements.push_back(temp_shooter);
-			temp_shooter->player_pointer = player_pointer;
-		}
-		else
-		{
-			Element* temp_shooter = new Shooter(sf::Vector2f(std::rand() / (( RAND_MAX + 1u ) / 1080), 720 + 32));
-			elements.push_back(temp_shooter);
-			temp_shooter->player_pointer = player_pointer;
-		}
+	int side = std::rand() / (( RAND_MAX + 1u ) / 4 ); // Random side 0-3	
+	Element* temp_shooter;
+	if (side == 0)
+	{
+		temp_shooter = new Runner(sf::Vector2f(0 - 32, std::rand() / (( RAND_MAX + 1u ) / 720)));
 	}
+	else if (side == 1)
+	{
+		temp_shooter = new Runner(sf::Vector2f(1080 + 32, std::rand() / (( RAND_MAX + 1u ) / 720)));
+	}
+	else if (side == 2)
+	{
+		temp_shooter = new Runner(sf::Vector2f(std::rand() / (( RAND_MAX + 1u ) / 1080), 0 - 32));
+	}
+	else
+	{
+		temp_shooter = new Runner(sf::Vector2f(std::rand() / (( RAND_MAX + 1u ) / 1080), 720 + 32));
+	}
+	elements.push_back(temp_shooter);
+	temp_shooter->player_pointer = player_pointer;
 }
 
 void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWindow& window)
@@ -191,8 +179,8 @@ void Game::update()
 {
 	if (running && !game_over) {
 		// Spawn enemies
-		spawn_runner(elements.front());
-		spawn_shooter(elements.front());
+		if (check_spawn_enemy()) spawn_runner(elements.front());
+		if (check_spawn_enemy()) spawn_shooter(elements.front());
 
 		// Update each element
 		sf::Vector2f player_coords = elements.front()->get_pos();

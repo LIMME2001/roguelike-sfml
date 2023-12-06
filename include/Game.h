@@ -16,6 +16,7 @@ public:
 	void handle(sf::Event& event, std::stack<State*>& states, sf::RenderWindow& window) override;
 	void update() override;
 	void render(sf::RenderWindow& window) override;
+	bool check_spawn_enemy();
 	void spawn_runner(Element* player_pointer);
 	void spawn_shooter(Element* player_pointer);
 private:
