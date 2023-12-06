@@ -37,6 +37,8 @@ private:
     sf::Sprite hearts[3];
     sf::Clock shoot_counter;
 
+    int current_level;
+
 };
 
 #endif
