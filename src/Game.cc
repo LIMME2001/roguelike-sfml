@@ -112,19 +112,19 @@ void Game::spawn_shooter(Element* player_pointer) {
 	Element* temp_shooter;
 	if (side == 0)
 	{
-		temp_shooter = new Runner(sf::Vector2f(0 - 32, std::rand() / (( RAND_MAX + 1u ) / 720)));
+		temp_shooter = new Shooter(sf::Vector2f(0 - 32, std::rand() / (( RAND_MAX + 1u ) / 720)));
 	}
 	else if (side == 1)
 	{
-		temp_shooter = new Runner(sf::Vector2f(1080 + 32, std::rand() / (( RAND_MAX + 1u ) / 720)));
+		temp_shooter = new Shooter(sf::Vector2f(1080 + 32, std::rand() / (( RAND_MAX + 1u ) / 720)));
 	}
 	else if (side == 2)
 	{
-		temp_shooter = new Runner(sf::Vector2f(std::rand() / (( RAND_MAX + 1u ) / 1080), 0 - 32));
+		temp_shooter = new Shooter(sf::Vector2f(std::rand() / (( RAND_MAX + 1u ) / 1080), 0 - 32));
 	}
 	else
 	{
-		temp_shooter = new Runner(sf::Vector2f(std::rand() / (( RAND_MAX + 1u ) / 1080), 720 + 32));
+		temp_shooter = new Shooter(sf::Vector2f(std::rand() / (( RAND_MAX + 1u ) / 1080), 720 + 32));
 	}
 	elements.push_back(temp_shooter);
 	temp_shooter->player_pointer = player_pointer;
