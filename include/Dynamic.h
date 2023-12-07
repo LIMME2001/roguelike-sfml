@@ -7,10 +7,10 @@
 class Dynamic : public Element
 {
 public:
-	Dynamic(sf::Vector2f spawn_pos, int hp, int speed);
+	Dynamic(sf::Vector2f spawn_pos, int hp, float speed);
 protected:
 	int health;
-	int speed;
+	float speed;
 
 	void move(const sf::Vector2f& vel);
 

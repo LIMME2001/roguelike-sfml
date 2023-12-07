@@ -3,12 +3,12 @@
 #include <cmath>
 #include <SFML/Graphics.hpp>
 #include <iostream>
-Dynamic::Dynamic(sf::Vector2f spawn_pos, int hp, int speed): Element(spawn_pos), health {hp}, speed{speed}
+Dynamic::Dynamic(sf::Vector2f spawn_pos, int hp, float speed): Element(spawn_pos), health {hp}, speed{speed}
 {}
 
 void Dynamic::move(const sf::Vector2f& vel)
 {
-    sprite.move(vel);
+    sprite.move(vel * speed);
 }
 
 void Dynamic::update_health(int d_hp)

@@ -10,8 +10,10 @@
 #include <cmath>
 
 #include <SFML/System/Time.hpp>
-Player::Player(sf::Vector2f spawn_pos, int health, int speed) : Dynamic(spawn_pos, health, speed), texture_id {0}, is_moving {false}, textures {}
+Player::Player(sf::Vector2f spawn_pos, int health, float speed, int pickup_radius) : Dynamic(spawn_pos, health, speed), pickup_radius{pickup_radius}, texture_id {0}, is_moving {false}, textures{}
 {
+    current_level = 1;
+
     //sprite.setTexture(TextureManager::load("resources/images/playersmall.png"));
     sprite.setTexture(TextureManager::load("resources/images/playertextures.png"));
     for (int i = 0; i < 3; ++i)
@@ -112,11 +114,21 @@ void Player::render(sf::RenderWindow& window)
 void Player::increase_xp(int d_xp)
 {
     collected_xp += d_xp;
+    
 }
 
 int Player::get_xp() const
 {
     return collected_xp;
+}
+
+int Player::get_player_level() 
+{   
+    if (get_xp() == 2*current_level) {
+        current_level += 1;
+    }
+
+    return current_level;
 }
 
 int Player::get_pickup_radius() const
@@ -125,11 +137,17 @@ int Player::get_pickup_radius() const
 }
 
 
-// TODO: Put speed/vel/keys from somewhere else. No need to
-// create new variables each update.
+/*void Player::level_up()
+{
+        player_level += 1;
+        std::cout << "level up!"<<player_level << std::endl;
+        upgrade = true;
+*/
+
 void Player::update()
 {
-    if (clock.getElapsedTime().asSeconds() > 0.25)
+    // Animate player
+    if (clock.getElapsedTime().asSeconds() > FLOAT_SETTINGS["animation_speed"])
     {
         if (is_moving)
         {
@@ -143,13 +161,17 @@ void Player::update()
         clock.restart();
     }
 
+    /*if (collected_xp == std::pow(2, player_level))
+    {
+        level_up();
+    }*/
 
-    float speed{3};
-    sf::Vector2f vel[5] = {sf::Vector2(speed, 0.0f), sf::Vector2(0.0f, -speed), sf::Vector2(-speed, 0.0f), sf::Vector2(0.0f, speed)};
+    sf::Vector2f vel[5] = {sf::Vector2f(speed, 0.0f), sf::Vector2f(0.0f, -speed), sf::Vector2f(-speed, 0.0f), sf::Vector2f(0.0f, speed)};
     sf::Keyboard::Key keys[5] = {sf::Keyboard::D, sf::Keyboard::W, sf::Keyboard::A, sf::Keyboard::S};
 
     sf::FloatRect p_rect = sprite.getGlobalBounds();
 
+    // Move player from input
     bool has_moved{false};
     for (unsigned int i = 0; i < 4; ++i)
     {
@@ -161,6 +183,8 @@ void Player::update()
                 moving_left = false;
             has_moved = true;
             sprite.move(vel[i]);
+
+            // Keep player inside screen
             p_rect = sprite.getGlobalBounds();
             if (!(w_rect.contains(sf::Vector2f(p_rect.left, p_rect.top))&w_rect.contains(sf::Vector2f(p_rect.left + p_rect.width, p_rect.top))&w_rect.contains(sf::Vector2f(p_rect.left, p_rect.top + p_rect.height))&w_rect.contains(sf::Vector2f(p_rect.left + p_rect.width, p_rect.top + p_rect.height))))
             {
@@ -179,14 +203,12 @@ void Player::update()
 
 // Check if Player should be able to shoot or not
 bool Player::shoot_projectile() {
-
     sf::Time seconds = shoot_counter.getElapsedTime();
-
-    if ( seconds.asSeconds() >= 0.7 ) {
+    if ( seconds.asSeconds() >= 0.6 * pow(0.001, get_player_level() - 1)) 
+    {
         sf::Time elapsed { shoot_counter.restart() };
         return true;
     }
 
     return false;
-
 }

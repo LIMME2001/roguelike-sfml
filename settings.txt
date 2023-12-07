@@ -2,7 +2,27 @@
 int,window_width,1080
 int,window_height,720
 int,framerate,60
+int,fullscreen,1
 
 # Projectile variables
 int,proj_hp,1
-int,proj_speed,5
+float,proj_speed,5
+
+# Player variables
+float,animation_speed,0.25
+int,player_health,3
+float,player_speed,5
+int,player_pickup_radius,100
+
+# Runner variables
+int,runner_hp,1
+float,runner_speed,1
+
+# Shooter variables
+int,shooter_hp,1
+float,shooter_speed,1
+int,move_radius,300
+
+# xp variables
+float,xp_speed,3
+int,xp_value,1

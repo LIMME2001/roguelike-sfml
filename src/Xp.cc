@@ -10,7 +10,7 @@
 
 using namespace std;
 
-XP::XP(sf::Vector2f spawn_pos, int hp, int speed, int xp_value) : Dynamic(spawn_pos, hp, speed), XP_value (xp_value) {
+XP::XP(sf::Vector2f spawn_pos, int hp, float speed, int xp_value) : Dynamic(spawn_pos, hp, speed), XP_value (xp_value) {
     sprite.setTexture(TextureManager::load("resources/images/XP.png"));
     sprite.setScale(1.5, 1.5);
 };
@@ -22,7 +22,7 @@ int XP::get_xp_value() const
 
 void XP::update() {
     if (check_distance()) {
-        move(dir * 3.0f);
+        move(dir);
     }
 }
 

@@ -5,30 +5,30 @@
 #include "Runner.h"
 #include "Element.h"
 #include "Shooter.h"
+#include "Settings.h"
 
 #include <cmath>
 #include <iostream>
 
-Projectile::Projectile(sf::Vector2f start, sf::Vector2f end, int hp, int speed, bool player_shot) : Dynamic(start, hp, speed), player_shot{player_shot}
+Projectile::Projectile(sf::Vector2f start, sf::Vector2f end, int hp, float speed, bool player_shot) : Dynamic(start, hp, speed), player_shot{player_shot}
 {
     // Initialize basic sprite stuff
-    sprite.setTexture(TextureManager::load("resources/images/projectilesmall.jpg"));
+    if (player_shot) { sprite.setTexture(TextureManager::load("resources/images/playerprojectile.png")); }
+    else { sprite.setTexture(TextureManager::load("resources/images/enemyprojectile.png")); }
+    
     sf::FloatRect rect = sprite.getLocalBounds();
     sprite.setOrigin(rect.width / 2, rect.height / 2);
 
-    // Sprite position
-
-    // Sprite velocity
-    dir = calculate_direction(start, end);
-    vel = sf::Vector2f{dir.x * speed, dir.y * speed};
+    // direction to move in
+    vel = calculate_direction(start, end);
 
     // Projectile's rotation
-    angle = atan2(dir.y, dir.x);
+    angle = atan2(vel.y, vel.x);
     sprite.setRotation(angle * 180 / (atan(1) * 4)); //atan(1)*4 = pi
 
     // Screen size
-    width = 1080;
-    height = 720;
+    width = INT_SETTINGS["window_width"];
+    height = INT_SETTINGS["window_height"];
 }   
 
 void Projectile::update()
@@ -39,9 +39,7 @@ void Projectile::update()
     {
         removed = true;
     }
-
     move(vel);
-    
 }
 
 bool Projectile::get_player_shot() const

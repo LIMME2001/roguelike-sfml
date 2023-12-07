@@ -12,7 +12,7 @@
 
 using namespace std;
 
-Runner::Runner(sf::Vector2f spawn_pos, int HPspawn, int speed, Element* temp_player_pointer) : Enemy(spawn_pos, HPspawn, speed, temp_player_pointer)
+Runner::Runner(sf::Vector2f spawn_pos, int HPspawn, float speed, Element* temp_player_pointer) : Enemy(spawn_pos, HPspawn, speed, temp_player_pointer)
 {
     sprite.setTexture(TextureManager::load("resources/images/runnersmall.png"));
     sf::FloatRect rect = sprite.getGlobalBounds();

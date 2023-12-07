@@ -17,6 +17,7 @@ public:
 protected:
 	bool removed;
 	void setup_text(sf::Font& font, sf::Text& text, const sf::Color color, const std::string& text_string, int char_size);
+	void update_text(sf::Text& text, const std::string& text_string, const std::string& origin, sf::Vector2f pos);
 };
 
 #endif
