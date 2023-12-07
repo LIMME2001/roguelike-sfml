@@ -210,7 +210,7 @@ void Game::update()
 			{
 				if ( static_cast<Shooter*>(element) -> shoot_projectile() )
 				{
-					elements.push_back(new Projectile(element -> get_pos(), player_coords));
+					elements.push_back(new Projectile(element -> get_pos(), player_coords, INT_SETTINGS["proj_hp"], FLOAT_SETTINGS["proj_speed"], false));
 				}
 			}
 
