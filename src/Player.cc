@@ -51,9 +51,6 @@ void Player::collision(Element* const other)
     //Player collide with obstacle, stand still
     if (dynamic_cast<Obstacle*>(other))
     {
-        sf::FloatRect obst_rect = other->get_bounds();
-        sf::FloatRect this_rect = get_bounds();
-
         sf::Vector2f diff_pos = get_pos() - other->get_pos();
 
         // Angle between player and obstacle
@@ -61,13 +58,13 @@ void Player::collision(Element* const other)
 
         // Move to closest side of obstacle
         if (angle > -45 && angle < 45) // right of obst
-            move(sf::Vector2f(obst_rect.left + obst_rect.width - this_rect.left, 0));
+            move(sf::Vector2f(1, 0));
         else if (angle < -45 && angle > -135) // bottom of obst
-            move(sf::Vector2f(0, obst_rect.top + obst_rect.height - this_rect.top));
+            move(sf::Vector2f(0, 1));
         else if (angle > 45 && angle < 135) // top of obst
-            move(sf::Vector2f(0, obst_rect.top - this_rect.top - this_rect.height));
+            move(sf::Vector2f(0, -1));
         else // Left of obst
-            move(sf::Vector2f(obst_rect.left - this_rect.left - this_rect.width, 0));
+            move(sf::Vector2f(-1, 0));
     }
 
     //Player collide with projectile, player get xp
@@ -166,8 +163,8 @@ void Player::update()
         level_up();
     }*/
 
-    sf::Vector2f vel[5] = {sf::Vector2f(speed, 0.0f), sf::Vector2f(0.0f, -speed), sf::Vector2f(-speed, 0.0f), sf::Vector2f(0.0f, speed)};
-    sf::Keyboard::Key keys[5] = {sf::Keyboard::D, sf::Keyboard::W, sf::Keyboard::A, sf::Keyboard::S};
+    sf::Vector2f vels[4] = {sf::Vector2f(1, 0.0f), sf::Vector2f(0.0f, -1), sf::Vector2f(-1, 0.0f), sf::Vector2f(0.0f, 1)};
+    sf::Keyboard::Key keys[4] = {sf::Keyboard::D, sf::Keyboard::W, sf::Keyboard::A, sf::Keyboard::S};
 
     sf::FloatRect p_rect = sprite.getGlobalBounds();
 
@@ -182,13 +179,14 @@ void Player::update()
             else if (i == 0)
                 moving_left = false;
             has_moved = true;
-            sprite.move(vel[i]);
+            vel = vels[i];
+            move(vel);
 
             // Keep player inside screen
             p_rect = sprite.getGlobalBounds();
             if (!(w_rect.contains(sf::Vector2f(p_rect.left, p_rect.top))&w_rect.contains(sf::Vector2f(p_rect.left + p_rect.width, p_rect.top))&w_rect.contains(sf::Vector2f(p_rect.left, p_rect.top + p_rect.height))&w_rect.contains(sf::Vector2f(p_rect.left + p_rect.width, p_rect.top + p_rect.height))))
             {
-                sprite.move(-vel[i]);
+                move(-vel);
             }
 
         }

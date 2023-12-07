@@ -25,6 +25,7 @@ public:
 
 private:
     sf::FloatRect w_rect;
+    sf::Vector2f vel;
     int pickup_radius;
     int collected_xp = 0;
     int texture_id;
