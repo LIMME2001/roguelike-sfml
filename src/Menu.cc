@@ -1,5 +1,4 @@
 #include <SFML/Graphics.hpp>
-//#include <SFML/Graphics/Rect.hpp>
 #include <stack>
 #include "Menu.h"
 #include "Game.h"
@@ -76,10 +75,7 @@ void Menu::handle(sf::Event & event, std::stack<State * > & states, sf::RenderWi
 		//Exit Pressed
 		if (button[1].getGlobalBounds().contains(mouse_pos))
 			window.close();
-			
 	}
-
-
 }
 
 void Menu::render(sf::RenderWindow& window)
@@ -87,15 +83,16 @@ void Menu::render(sf::RenderWindow& window)
 	// Clear screen
 	window.clear();
 
-	// TODO: Draw stuff
+	// Draw stuff
 	window.draw(background);
-	window.draw(button[0]);
-	window.draw(button[1]);	
-	window.draw(menu_text[0]);
-	window.draw(menu_text[1]);
-	window.draw(menu_text[2]);
-	window.draw(menu_text[3]);
-
+	for(sf::RectangleShape but: button)
+	{
+		window.draw(but);
+	}
+	for(sf::Text m_tex: menu_text)
+	{
+		window.draw(m_tex);
+	}
 
 	// Update the window
 	window.display();
