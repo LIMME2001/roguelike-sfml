@@ -1,15 +1,21 @@
 #include <SFML/Graphics.hpp>
 #include <iostream>
 #include <stack>
+#include <random>
 #include "State.h"
 #include "Menu.h"
 #include "Game.h"
 #include "Settings.h"
 
+
 int main()
 {
 	// Load settings
 	readSettingsFromFile("settings.txt");
+
+	// Set the random seed
+	if (INT_SETTINGS["set_random_seed"] == 0) srand(time(0));
+	else srand(INT_SETTINGS["set_random_seed"]);
 
 	// Fullscreen or window size from settings
 	int style = INT_SETTINGS["fullscreen"] == 1 ? sf::Style::Fullscreen : sf::Style::Close;

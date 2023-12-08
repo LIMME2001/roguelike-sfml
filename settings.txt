@@ -3,8 +3,10 @@ int,window_width,1080
 int,window_height,720
 int,framerate,60
 int,fullscreen,1
+int,set_random_seed,0
 string,game_name,Banger Game!
 string,game_version,0.1.1
+
 
 # Projectile variables
 int,proj_hp,1
