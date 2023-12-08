@@ -31,7 +31,7 @@ Menu::Menu(sf::RenderWindow& window): State(), menu_font{}, menu_text{}
 	menu_text[2].setOrigin(text_rect.left + text_rect.width/2.0f,text_rect.top);
 	menu_text[2].setPosition(sf::Vector2f(width/2.0f,menu_text[1].getGlobalBounds().top + menu_text[1].getGlobalBounds().height + height/15));
 
-	button[0].setSize(sf::Vector2f(menu_text[2].getGlobalBounds().width * 1.1f,menu_text[2].getGlobalBounds().height* 1.3f));
+	button[0].setSize(sf::Vector2f(menu_text[2].getGlobalBounds().width * 1.2f,menu_text[2].getGlobalBounds().height* 1.3f));
 	text_rect = button[0].getLocalBounds();
 	button[0].setOrigin(text_rect.left + text_rect.width/2.0f,text_rect.top  + text_rect.height/2.0f);
 	text_rect = menu_text[2].getGlobalBounds();
@@ -40,12 +40,12 @@ Menu::Menu(sf::RenderWindow& window): State(), menu_font{}, menu_text{}
 	button[0].setFillColor(sf::Color::Transparent);
 	button[0].setOutlineThickness(10);
 
-	setup_text(menu_font, menu_text[3], sf::Color::Yellow, "Exit", height/8);
+	setup_text(menu_font, menu_text[3], sf::Color::Yellow, "Scoreboard", height/8);
     text_rect = menu_text[3].getLocalBounds();
 	menu_text[3].setOrigin(text_rect.left + text_rect.width/2.0f,text_rect.top);
 	menu_text[3].setPosition(sf::Vector2f(width/2.0f,button[0].getGlobalBounds().top + button[0].getGlobalBounds().height + height/15));
 
-	button[1].setSize(sf::Vector2f(menu_text[2].getGlobalBounds().width * 1.1f,menu_text[2].getLocalBounds().height* 1.3f));
+	button[1].setSize(sf::Vector2f(menu_text[2].getGlobalBounds().width * 1.2f,menu_text[2].getLocalBounds().height* 1.3f));
 	text_rect = button[1].getLocalBounds();
 	button[1].setOrigin(text_rect.left + text_rect.width/2.0f,text_rect.top  + text_rect.height/2.0f);
 	text_rect = menu_text[3].getGlobalBounds();
@@ -54,8 +54,22 @@ Menu::Menu(sf::RenderWindow& window): State(), menu_font{}, menu_text{}
 	button[1].setFillColor(sf::Color::Transparent);
 	button[1].setOutlineThickness(10);
 
+	setup_text(menu_font, menu_text[4], sf::Color::Yellow, "Exit", height/8);
+    text_rect = menu_text[4].getLocalBounds();
+	menu_text[4].setOrigin(text_rect.left + text_rect.width/2.0f,text_rect.top);
+	menu_text[4].setPosition(sf::Vector2f(width/2.0f,button[1].getGlobalBounds().top + button[1].getGlobalBounds().height + height/15));
+
+	button[2].setSize(sf::Vector2f(menu_text[2].getGlobalBounds().width * 1.2f,menu_text[2].getLocalBounds().height* 1.3f));
+	text_rect = button[2].getLocalBounds();
+	button[2].setOrigin(text_rect.left + text_rect.width/2.0f,text_rect.top  + text_rect.height/2.0f);
+	text_rect = menu_text[4].getGlobalBounds();
+	button[2].setPosition(text_rect.left + text_rect.width/2.0f,text_rect.top  + text_rect.height/2.0f);
+	button[2].setOutlineColor(sf::Color::Yellow);
+	button[2].setFillColor(sf::Color::Transparent);
+	button[2].setOutlineThickness(10);
+
 	background.setTexture(TextureManager::load("resources/images/background.jpg"));
-    //background.setScale(0.4, 0.4);
+    background.setScale(width / background.getLocalBounds().width, height / background.getLocalBounds().height);
 }
 
 void Menu::handle(sf::Event & event, std::stack<State * > & states, sf::RenderWindow & window)
@@ -74,6 +88,9 @@ void Menu::handle(sf::Event & event, std::stack<State * > & states, sf::RenderWi
 		
 		//Exit Pressed
 		if (button[1].getGlobalBounds().contains(mouse_pos))
+			window.close();
+
+		if (button[2].getGlobalBounds().contains(mouse_pos))
 			window.close();
 	}
 }

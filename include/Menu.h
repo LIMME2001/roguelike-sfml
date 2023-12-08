@@ -12,8 +12,8 @@ public:
 	void render(sf::RenderWindow& window) override;
 private:
 	sf::Font menu_font;
-	sf::Text menu_text[4];
-	sf::RectangleShape button[2];
+	sf::Text menu_text[5];
+	sf::RectangleShape button[3];
 	sf::Sprite background;
 };
 
