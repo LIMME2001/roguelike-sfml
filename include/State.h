@@ -16,6 +16,7 @@ public:
 	bool is_removed() const;
 protected:
 	bool removed;
+	sf::Font font;
 	void setup_text(sf::Font& font, sf::Text& text, const sf::Color color, const std::string& text_string, int char_size);
 	void update_text(sf::Text& text, const std::string& text_string, const std::string& origin, sf::Vector2f pos);
 };
