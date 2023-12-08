@@ -22,15 +22,15 @@
 Game::Game() : State(), running{true}, game_over{false}, game_text{}, elements{}
 {
 	// Draw Background
-	background.setTexture(TextureManager::load("resources/images/moon.png"));
+	background.setTexture(TextureManager::load(STRING_SETTINGS["game_bg"]));
 
 	// Spawn player
-	elements.push_back(new Player(sf::Vector2f(INT_SETTINGS["window_width"]/2, INT_SETTINGS["window_height"]/2), INT_SETTINGS["player_health"], FLOAT_SETTINGS["player_speed"], INT_SETTINGS["player_pickup_radius"]));
+	elements.push_back(new Player(sf::Vector2f(INT_SETTINGS["window_width"] / 2, INT_SETTINGS["window_height"] / 2), INT_SETTINGS["player_health"], FLOAT_SETTINGS["player_speed"], INT_SETTINGS["player_pickup_radius"]));
 
 	// Spawn obstacles from file
 	std::vector<std::string> row;
 	std::string line, word;
-	std::fstream file ("savefile/input/inputfile.csv"); // Read as "object","x-pos","y-pos"
+	std::fstream file (STRING_SETTINGS["new_game_spawn_file"]); // Read as "object","x-pos","y-pos"
 	while (getline(file, line))
 	{
 		row.clear();
@@ -45,23 +45,23 @@ Game::Game() : State(), running{true}, game_over{false}, game_text{}, elements{}
 	}
 
 	// Load sounds
-	SoundManager::load("resources/music/oof2.ogg");
-	SoundManager::load("resources/music/xp2.ogg");
-	SoundManager::load("resources/music/gunshot2.ogg");
-	SoundManager::load("resources/music/gameover2.ogg");
+	SoundManager::load(STRING_SETTINGS["enemy_death_sound"]);
+	SoundManager::load(STRING_SETTINGS["xp_pick_up_sound"]);
+	SoundManager::load(STRING_SETTINGS["gunshot_sound"]);
+	SoundManager::load(STRING_SETTINGS["gameover_sound"]);
 	// Load and play music
-	game_music.openFromFile("resources/music/GameMusic.ogg");
+	game_music.openFromFile(STRING_SETTINGS["game_music"]);
 	game_music.setLoop(true);
 	game_music.play();
 
 	// Setup texts
 	// Pause text
 	setup_text(game_font, game_text, sf::Color::Yellow, "Paused, escape to continue!", 50);
-	update_text(game_text, game_text.getString(), "center", sf::Vector2f(INT_SETTINGS["window_width"]/2, INT_SETTINGS["window_height"]/2));
-	
+	update_text(game_text, game_text.getString(), "center", sf::Vector2f(INT_SETTINGS["window_width"] / 2, INT_SETTINGS["window_height"] / 2));
+
 	// Time text
 	setup_text(game_font, time_text, sf::Color(0, 255, 50), "0.01s", 50);
-	
+
 	// XP text
 	setup_text(game_font, xp_text, sf::Color(0, 50, 255), "XP: 0", 50);
 }
@@ -88,14 +88,14 @@ bool Game::check_spawn_enemy()
 }
 
 void Game::spawn_runner(Element* player_pointer) {
-	int side = std::rand() / (( RAND_MAX + 1u ) / 4 ); // Random side 0-3	
+	int side = std::rand() / (( RAND_MAX + 1u ) / 4 ); // Random side 0-3
 	Element* temp_runner;
-	
+
 	int enemy_hp = INT_SETTINGS["runner_hp"];
 	float enemy_speed = FLOAT_SETTINGS["runner_speed"];
 
-	float rand_x_pos = rand()%INT_SETTINGS["window_width"];
-	float rand_y_pos = rand()%INT_SETTINGS["window_height"];
+	float rand_x_pos = rand() % INT_SETTINGS["window_width"];
+	float rand_y_pos = rand() % INT_SETTINGS["window_height"];
 
 	if (side == 0)
 	{
@@ -118,15 +118,15 @@ void Game::spawn_runner(Element* player_pointer) {
 }
 
 void Game::spawn_shooter(Element* player_pointer) {
-	int side = std::rand() / (( RAND_MAX + 1u ) / 4 ); // Random side 0-3	
+	int side = std::rand() / (( RAND_MAX + 1u ) / 4 ); // Random side 0-3
 	Element* temp_shooter;
-	
+
 	int enemy_hp = INT_SETTINGS["shooter_hp"];
 	float enemy_speed = FLOAT_SETTINGS["shooter_speed"];
 	int move_radius = INT_SETTINGS["move_radius"];
-	
-	float rand_x_pos = rand()%INT_SETTINGS["window_width"];
-	float rand_y_pos = rand()%INT_SETTINGS["window_height"];
+
+	float rand_x_pos = rand() % INT_SETTINGS["window_width"];
+	float rand_y_pos = rand() % INT_SETTINGS["window_height"];
 
 	if (side == 0)
 	{
@@ -159,7 +159,7 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 	}
 
 	// TODO: Maybe run handle for each element and put this is player's handle?
-	
+
 	if (running)
 	{
 
@@ -167,7 +167,7 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 		if ( sf::Mouse::isButtonPressed( sf::Mouse::Left )) {
 			if ( static_cast<Player*>(elements.front()) -> shoot_projectile() ) {
 				// Spawn new projectile if conditions met
-				SoundManager::play("resources/music/gunshot2.ogg");
+				SoundManager::play(STRING_SETTINGS["gunshot_sound"]);
 				elements.push_back(new Projectile(elements.front()->get_pos(), static_cast<sf::Vector2f>(sf::Mouse::getPosition(window)), INT_SETTINGS["proj_hp"], FLOAT_SETTINGS["proj_speed"], true));
 			}
 		}
@@ -234,18 +234,18 @@ void Game::update()
 		float t = std::ceil(time.getElapsedTime().asSeconds() * 100) / 100;
 		std::stringstream stream;
 		stream << std::fixed << std::setprecision(2) << t;
-		
+
 		std::string time_string = stream.str() + "s";
-		update_text(time_text, time_string, "top", sf::Vector2f(INT_SETTINGS["window_width"]/2,0));
+		update_text(time_text, time_string, "top", sf::Vector2f(INT_SETTINGS["window_width"] / 2, 0));
 
 		// Update xp text
-		std::string xp_string = "xp: " + std::to_string(dynamic_cast<Player*>(elements.front())->get_xp()); 
-		update_text(xp_text, xp_string, "topright", sf::Vector2f(INT_SETTINGS["window_width"],0));
+		std::string xp_string = "xp: " + std::to_string(dynamic_cast<Player*>(elements.front())->get_xp());
+		update_text(xp_text, xp_string, "topright", sf::Vector2f(INT_SETTINGS["window_width"], 0));
 
 		game_over = elements.front()->is_removed();
 		if (game_over) {
 			game_music.pause();
-			
+
 			// Save to file
 			std::ofstream savefile;
 			savefile.open ("savefile/score/score.txt");
@@ -304,9 +304,9 @@ void Game::render(sf::RenderWindow & window)
 		sf::RectangleShape bg(sf::Vector2f(INT_SETTINGS["window_width"], INT_SETTINGS["window_height"]));
 		bg.setFillColor(sf::Color(255, 0, 0, 150));
 		window.draw(bg);
-		
+
 		std::string game_over_string = "Game over! Escape to return to menu!";
-		update_text(game_text, game_over_string, "center", sf::Vector2f(INT_SETTINGS["window_width"]/2, INT_SETTINGS["window_height"]/2));
+		update_text(game_text, game_over_string, "center", sf::Vector2f(INT_SETTINGS["window_width"] / 2, INT_SETTINGS["window_height"] / 2));
 		window.draw(game_text);
 	}
 
