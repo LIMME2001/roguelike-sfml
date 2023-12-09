@@ -19,7 +19,7 @@
 #include <sstream>
 #include <iomanip>
 
-Game::Game() : State(), running{true}, game_over{false}, game_text{}, elements{}
+Game::Game() : State(), time_alive{}, running{true}, game_over{false}, game_text{}, elements{}
 {
 	// Draw Background
 	background.setTexture(TextureManager::load(STRING_SETTINGS["game_bg"]));
@@ -79,10 +79,8 @@ Game::~Game()
 bool Game::check_spawn_enemy()
 {
 	// Needs balancing
-	int seconds;
-	seconds = time.getElapsedTime().asSeconds();
 	int randomNum = std::rand() % 1000;
-	int chance = randomNum + seconds;
+	int chance = randomNum + time_alive;
 	if (chance > 1000) return true;
 	else return false;
 }
@@ -178,6 +176,7 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 		// Enter pressed
 		if (event.key.code == sf::Keyboard::Escape)
 		{
+			gametime.restart();
 			running = !running;
 			if (running) {game_music.play();}
 			else {game_music.pause();}
@@ -231,7 +230,8 @@ void Game::update()
 		}
 
 		// Update time text
-		float t = std::ceil(time.getElapsedTime().asSeconds() * 100) / 100;
+		time_alive += gametime.restart().asSeconds();
+		float t = std::ceil(time_alive * 100) / 100;
 		std::stringstream stream;
 		stream << std::fixed << std::setprecision(2) << t;
 

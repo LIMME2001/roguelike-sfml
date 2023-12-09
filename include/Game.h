@@ -20,13 +20,14 @@ public:
 	void spawn_runner(Element* player_pointer);
 	void spawn_shooter(Element* player_pointer);
 private:
+	float time_alive;
 	bool running;
 	bool game_over;
 	sf::Text game_text;
 	sf::Text time_text;
 	sf::Text xp_text;
 	sf::Font game_font;
-	sf::Clock time;
+	sf::Clock gametime;
 	std::vector<Element*> elements;
 	sf::Music game_music;
 	sf::Sprite background;
