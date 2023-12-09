@@ -2,7 +2,7 @@
 int,window_width,1080
 int,window_height,720
 int,framerate,60
-int,fullscreen,1
+int,fullscreen,0
 
 # Projectile variables
 int,proj_hp,1

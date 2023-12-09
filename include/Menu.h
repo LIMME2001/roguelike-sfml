@@ -15,6 +15,7 @@ private:
 	sf::Text menu_text[5];
 	sf::RectangleShape button[3];
 	sf::Sprite background;
+	bool show_scoreboard;
 };
 
 #endif

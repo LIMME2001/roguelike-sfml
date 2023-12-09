@@ -22,6 +22,25 @@ void State::setup_text(sf::Font& font, sf::Text& text, const sf::Color color, co
 	text.setFillColor(color);
 }
 
+void State::setup_menu_text(sf::Font& font, sf::Text& text, const sf::Color color, const std::string& text_string, int char_size, const std::string& origin, const sf::Vector2f pos)
+{
+	setup_text(font, text, color, text_string, char_size);
+	text.setString(text_string);
+	sf::FloatRect text_rect{text.getGlobalBounds()};
+
+	if (origin == "topleft") text.setOrigin(sf::Vector2f(text_rect.left,text_rect.top));
+	else if (origin == "top") text.setOrigin(sf::Vector2f(text_rect.left + text_rect.width/2.0f, text_rect.top));
+	else if (origin == "topright") text.setOrigin(sf::Vector2f(text_rect.left + text_rect.width, text_rect.top));
+	else if (origin == "left") text.setOrigin(sf::Vector2f(text_rect.left,text_rect.top + text_rect.height/2.0f));
+	else if (origin == "center") text.setOrigin(sf::Vector2f(text_rect.left + text_rect.width/2.0f,text_rect.top + text_rect.height/2.0f));
+	else if (origin == "right") text.setOrigin(sf::Vector2f(text_rect.left + text_rect.width,text_rect.top + text_rect.height/2.0f));
+	else if (origin == "bottomleft") text.setOrigin(sf::Vector2f(text_rect.left,text_rect.top + text_rect.height));
+	else if (origin == "bottom") text.setOrigin(sf::Vector2f(text_rect.left + text_rect.width/2.0f,text_rect.top + text_rect.height));
+	else if (origin == "bottomright") text.setOrigin(sf::Vector2f(text_rect.left + text_rect.width,text_rect.top + text_rect.height));
+
+	text.setPosition(pos);
+}
+
 void State::update_text(sf::Text& text, const std::string& text_string, const std::string& origin, sf::Vector2f pos)
 {
 	text.setString(text_string);
@@ -36,6 +55,28 @@ void State::update_text(sf::Text& text, const std::string& text_string, const st
 	else if (origin == "bottomleft") text.setOrigin(sf::Vector2f(0,text_rect.height));
 	else if (origin == "bottom") text.setOrigin(sf::Vector2f(text_rect.width/2,text_rect.height));
 	else if (origin == "bottomright") text.setOrigin(sf::Vector2f(text_rect.width/2,text_rect.height));
-	
+
 	text.setPosition(pos);
+}
+
+void State::add_button(sf::RectangleShape& button, const sf::Vector2f& size, const std::string& origin, const sf::Vector2f& pos, const sf::Color color, const int thickness)
+{
+	button.setSize(size);
+
+	sf::FloatRect button_rect{button.getGlobalBounds()};
+
+	if (origin == "topleft") button.setOrigin(sf::Vector2f(button_rect.left,button_rect.top));
+	else if (origin == "top") button.setOrigin(sf::Vector2f(button_rect.left + button_rect.width/2.0f, button_rect.top));
+	else if (origin == "topright") button.setOrigin(sf::Vector2f(button_rect.left + button_rect.width, button_rect.top));
+	else if (origin == "left") button.setOrigin(sf::Vector2f(button_rect.left,button_rect.top + button_rect.height/2.0f));
+	else if (origin == "center") button.setOrigin(sf::Vector2f(button_rect.left + button_rect.width/2.0f,button_rect.top + button_rect.height/2.0f));
+	else if (origin == "right") button.setOrigin(sf::Vector2f(button_rect.left + button_rect.width,button_rect.top + button_rect.height/2.0f));
+	else if (origin == "bottomleft") button.setOrigin(sf::Vector2f(button_rect.left,button_rect.top + button_rect.height));
+	else if (origin == "bottom") button.setOrigin(sf::Vector2f(button_rect.left + button_rect.width/2.0f,button_rect.top + button_rect.height));
+	else if (origin == "bottomright") button.setOrigin(sf::Vector2f(button_rect.left + button_rect.width,button_rect.top + button_rect.height));
+
+	button.setPosition(pos);
+	button.setOutlineColor(sf::Color::Yellow);
+	button.setFillColor(sf::Color::Transparent);
+	button.setOutlineThickness(thickness);
 }
