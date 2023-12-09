@@ -5,6 +5,8 @@
 
 std::unordered_map<std::string, int> INT_SETTINGS;
 std::unordered_map<std::string, float> FLOAT_SETTINGS;
+std::unordered_map<std::string, std::string> STRING_SETTINGS;
+
 
 // Load INT_SETTINGS and FLOAT_SETTINGS with data
 void readSettingsFromFile(const std::string& filename) {
@@ -28,6 +30,7 @@ void readSettingsFromFile(const std::string& filename) {
 			{
 				if (var == "int") INT_SETTINGS[key] = std::stoi(val);
 				else if (var == "float") FLOAT_SETTINGS[key] = std::stof(val);
+				else if (var == "string") STRING_SETTINGS[key] = val;
 				else std::cerr << "Invalid variable type for key: " << key << std::endl;
 			}
 			else

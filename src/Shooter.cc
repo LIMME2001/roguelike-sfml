@@ -8,14 +8,13 @@
 #include "SoundManager.h"
 #include <cmath>
 #include <iostream>
-
-#include <SFML/System/Time.hpp>
+#include "Settings.h"
 
 using namespace std;
 
 Shooter::Shooter(sf::Vector2f spawn_pos, int HPspawn, float speed, int move_radius, Element* temp_player_pointer) : Enemy(spawn_pos, HPspawn, speed, temp_player_pointer), move_radius{move_radius}
 {
-    sprite.setTexture(TextureManager::load("resources/images/blueshuttlenoweps.png"));
+    sprite.setTexture(TextureManager::load(STRING_SETTINGS["shooter_image"]));
     sf::FloatRect rect = sprite.getGlobalBounds();
     sprite.setOrigin(rect.width / 2, rect.height / 2);
     index = 2;
@@ -24,7 +23,7 @@ Shooter::Shooter(sf::Vector2f spawn_pos, int HPspawn, float speed, int move_radi
 }
 
 void Shooter::update()
-{   
+{
     rotate_towards_player();
     if (check_distance()) {
         move(dir);
@@ -64,5 +63,5 @@ bool Shooter::shoot_projectile() {
     }
 
     return false;
-    
+
 }

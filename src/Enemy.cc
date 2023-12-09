@@ -6,11 +6,11 @@
 #include "Obstacle.h"
 #include "Player.h"
 #include "Element.h"
-
+#include "Settings.h"
 #include <cmath>
 #include <iostream>
 
-Enemy::Enemy(sf::Vector2f spawn_pos, int HPspawn, float speed, Element* temp_player_pointer) : Dynamic(spawn_pos, HPspawn, speed) 
+Enemy::Enemy(sf::Vector2f spawn_pos, int HPspawn, float speed, Element* temp_player_pointer) : Dynamic(spawn_pos, HPspawn, speed)
 {
     player_pointer = temp_player_pointer;
     sf::FloatRect rect = sprite.getGlobalBounds();
@@ -43,7 +43,7 @@ void Enemy::collision(Element* const other) {
             move(sf::Vector2f(0, obst_rect.top - this_rect.top - this_rect.height));
         }
 
-        else{ // Left of obst
+        else { // Left of obst
             move(sf::Vector2f(obst_rect.left - this_rect.left - this_rect.width, 0));
         }
 
@@ -82,14 +82,14 @@ void Enemy::collision(Element* const other) {
             move(sf::Vector2f(0, player_rect.top - this_rect.top - this_rect.height));
         }
 
-        else{ // Left of player
+        else { // Left of player
             move(sf::Vector2f(player_rect.left - this_rect.left - this_rect.width, 0));
         }
     }
 
     if (get_health() <= 0)
     {
-        SoundManager::play("resources/music/oof2.ogg");
+        SoundManager::play(STRING_SETTINGS["enemy_death_sound"]);
         removed = true;
     }
 
@@ -101,7 +101,7 @@ void Enemy::rotate_towards_player() {
     sf::Vector2f player_coords = player_pointer->get_pos();
     float dx = player_coords.x - enemy_coords.x;
     float dy = player_coords.y - enemy_coords.y;
-    float angle = std::atan2(dy,dx) * 180 / M_PI;
+    float angle = std::atan2(dy, dx) * 180 / M_PI;
 
     sprite.setRotation(angle);
 };

@@ -1,8 +1,12 @@
-# window variables
+# Game variables
 int,window_width,1080
 int,window_height,720
 int,framerate,60
 int,fullscreen,0
+int,set_random_seed,0
+string,game_name,Banger Game!
+string,game_version,0.1.1
+
 
 # Projectile variables
 int,proj_hp,1
@@ -26,3 +30,28 @@ int,move_radius,300
 # xp variables
 float,xp_speed,3
 int,xp_value,1
+
+# images
+string,menu_bg,resources/images/background.jpg
+string,game_bg,resources/images/moon.png
+string,obstacle_image,resources/images/Asteroid2.png
+string,player_textures,resources/images/playertextures.png
+string,heart_image,resources/images/hearts/heartmedium.png
+string,xp_image,resources/images/XP.png
+string,shooter_image,resources/images/blueshuttlenoweps.png
+string,runner_image,resources/images/runnersmall.png
+string,player_proj_image,resources/images/playerprojectile.png
+string,enemy_proj_image,resources/images/enemyprojectile.png
+
+# sounds
+string,enemy_death_sound,resources/music/oof2.ogg
+string,xp_pick_up_sound,resources/music/xp2.ogg
+string,gunshot_sound,resources/music/gunshot2.ogg
+string,gameover_sound,resources/music/gameover2.ogg
+string,game_music,resources/music/GameMusic.ogg
+
+# files
+string,new_game_spawn_file,savefile/input/inputfile.csv
+
+# fonts
+string,font,resources/fonts/EvilEmpire.ttf

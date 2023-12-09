@@ -6,6 +6,7 @@
 #include <iostream>
 #include "TextureManager.h"
 #include "Leaderboard.h"
+#include "Settings.h"
 
 Menu::Menu(sf::RenderWindow& window): State(), menu_font{}, menu_text{}, show_scoreboard{0}
 {
@@ -13,13 +14,13 @@ Menu::Menu(sf::RenderWindow& window): State(), menu_font{}, menu_text{}, show_sc
 	int width = window.getSize().x;
 	int height = window.getSize().y;
 
-	sf::Vector2i centerWindow((sf::VideoMode::getDesktopMode().width / 2) - width/2, (sf::VideoMode::getDesktopMode().height / 2) - height/2);
+	sf::Vector2i centerWindow((sf::VideoMode::getDesktopMode().width / 2) - width / 2, (sf::VideoMode::getDesktopMode().height / 2) - height / 2);
 	window.setPosition(centerWindow);
 	
 	//Setup all text
-	setup_menu_text(menu_font, menu_text[0], sf::Color::Yellow, "Banger Game!", height/5, "center", sf::Vector2f(width/2.0f,height/7.0f));
+	setup_menu_text(menu_font, menu_text[0], sf::Color::Yellow, STRING_SETTINGS["game_name"], height/5, "center", sf::Vector2f(width/2.0f,height/7.0f));
 	sf::FloatRect text_rect = menu_text[0].getGlobalBounds();
-	setup_menu_text(menu_font, menu_text[1], sf::Color::Yellow, "Version 0.1.1", height/15, "topright", sf::Vector2f(text_rect.left + text_rect.width, text_rect.top + text_rect.height + height/500));
+	setup_menu_text(menu_font, menu_text[1], sf::Color::Yellow, "Version " + STRING_SETTINGS["game_version"], height/15, "topright", sf::Vector2f(text_rect.left + text_rect.width, text_rect.top + text_rect.height + height/500));
 	setup_menu_text(menu_font, menu_text[2], sf::Color::Yellow, "Play Game", height/8, "top", sf::Vector2f(width/2.0f,menu_text[1].getGlobalBounds().top + menu_text[1].getGlobalBounds().height + height/15));
 	setup_menu_text(menu_font, menu_text[3], sf::Color::Yellow, "Scoreboard", height/8, "top", sf::Vector2f(width/2.0f,menu_text[2].getGlobalBounds().top + menu_text[2].getGlobalBounds().height + height/12));
 	setup_menu_text(menu_font, menu_text[4], sf::Color::Yellow, "Exit", height/8, "top", sf::Vector2f(width/2.0f,menu_text[3].getGlobalBounds().top + menu_text[3].getGlobalBounds().height + height/12));
@@ -71,11 +72,11 @@ void Menu::render(sf::RenderWindow& window)
 
 	// Draw stuff
 	window.draw(background);
-	for(sf::RectangleShape but: button)
+	for (sf::RectangleShape but : button)
 	{
 		window.draw(but);
 	}
-	for(sf::Text m_tex: menu_text)
+	for (sf::Text m_tex : menu_text)
 	{
 		window.draw(m_tex);
 	}

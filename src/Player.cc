@@ -10,15 +10,15 @@
 #include <cmath>
 
 #include <SFML/System/Time.hpp>
-Player::Player(sf::Vector2f spawn_pos, int health, float speed, int pickup_radius) : Dynamic(spawn_pos, health, speed), pickup_radius{pickup_radius}, texture_id {0}, is_moving {false}, textures{}
+Player::Player(sf::Vector2f spawn_pos, int health, float speed, int pickup_radius) : Dynamic(spawn_pos, health, speed), pickup_radius {pickup_radius}, texture_id {0}, is_moving {false}, textures {}
 {
     current_level = 1;
 
     //sprite.setTexture(TextureManager::load("resources/images/playersmall.png"));
-    sprite.setTexture(TextureManager::load("resources/images/playertextures.png"));
+    sprite.setTexture(TextureManager::load(STRING_SETTINGS["player_textures"]));
     for (int i = 0; i < 3; ++i)
     {
-        hearts[i].setTexture(TextureManager::load("resources/images/hearts/heartmedium.png"));
+        hearts[i].setTexture(TextureManager::load(STRING_SETTINGS["heart_image"]));
         sf::FloatRect rect = hearts[i].getGlobalBounds();
         hearts[i].setPosition(sf::Vector2f(rect.width * i + 5 * (i + 1), 10));
     }
@@ -96,7 +96,7 @@ void Player::collision(Element* const other)
 
     if (get_health() <= 0)
     {
-        SoundManager::play("resources/music/gameover2.ogg");
+        SoundManager::play(STRING_SETTINGS["enemy_death_sound"]);
         removed = true;
     }
 }
@@ -111,7 +111,7 @@ void Player::render(sf::RenderWindow& window)
 void Player::increase_xp(int d_xp)
 {
     collected_xp += d_xp;
-    
+
 }
 
 int Player::get_xp() const
@@ -119,9 +119,9 @@ int Player::get_xp() const
     return collected_xp;
 }
 
-int Player::get_player_level() 
-{   
-    if (get_xp() == 2*current_level) {
+int Player::get_player_level()
+{
+    if (get_xp() == 2 * current_level) {
         current_level += 1;
     }
 
@@ -202,7 +202,7 @@ void Player::update()
 // Check if Player should be able to shoot or not
 bool Player::shoot_projectile() {
     sf::Time seconds = shoot_counter.getElapsedTime();
-    if ( seconds.asSeconds() >= 0.6 * pow(0.001, get_player_level() - 1)) 
+    if ( seconds.asSeconds() >= 0.6 * pow(0.001, get_player_level() - 1))
     {
         sf::Time elapsed { shoot_counter.restart() };
         return true;
