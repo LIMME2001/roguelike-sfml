@@ -13,9 +13,9 @@
 Projectile::Projectile(sf::Vector2f start, sf::Vector2f end, int hp, float speed, bool player_shot) : Dynamic(start, hp, speed), player_shot{player_shot}
 {
     // Initialize basic sprite stuff
-    if (player_shot) { sprite.setTexture(TextureManager::load("resources/images/playerprojectile.png")); }
-    else { sprite.setTexture(TextureManager::load("resources/images/enemyprojectile.png")); }
-    
+    if (player_shot) { sprite.setTexture(TextureManager::load(STRING_SETTINGS["player_proj_image"])); }
+    else { sprite.setTexture(TextureManager::load(STRING_SETTINGS["enemy_proj_image"])); }
+
     sf::FloatRect rect = sprite.getLocalBounds();
     sprite.setOrigin(rect.width / 2, rect.height / 2);
 
@@ -29,7 +29,7 @@ Projectile::Projectile(sf::Vector2f start, sf::Vector2f end, int hp, float speed
     // Screen size
     width = INT_SETTINGS["window_width"];
     height = INT_SETTINGS["window_height"];
-}   
+}
 
 void Projectile::update()
 {

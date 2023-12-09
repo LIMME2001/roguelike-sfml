@@ -3,6 +3,7 @@
 #include "SoundManager.h"
 #include "Player.h"
 #include "Element.h"
+#include "Settings.h"
 
 #include <cmath>
 #include <iostream>
@@ -11,7 +12,7 @@
 using namespace std;
 
 XP::XP(sf::Vector2f spawn_pos, int hp, float speed, int xp_value) : Dynamic(spawn_pos, hp, speed), XP_value (xp_value) {
-    sprite.setTexture(TextureManager::load("resources/images/XP.png"));
+    sprite.setTexture(TextureManager::load(STRING_SETTINGS["xp_image"]));
     sprite.setScale(1.5, 1.5);
 };
 
@@ -36,7 +37,7 @@ void XP::collision(Element* const other) {
 
     if (get_health() <= 0)
     {
-        SoundManager::play("resources/music/xp2.ogg");
+        SoundManager::play(STRING_SETTINGS["xp_pick_up_sound"]);
         removed = true;
     }
 }
