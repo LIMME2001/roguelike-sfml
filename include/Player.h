@@ -28,6 +28,7 @@ private:
     sf::Vector2f vel;
     int pickup_radius;
     int collected_xp = 0;
+    int level;
     int texture_id;
     bool is_moving;
     bool moving_left;

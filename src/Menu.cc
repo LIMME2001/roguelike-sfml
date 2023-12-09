@@ -1,18 +1,21 @@
 #include <SFML/Graphics.hpp>
 #include <stack>
-#include "Menu.h"
-#include "Game.h"
 #include <cmath>
 #include <iostream>
+#include <string>
+#include <sstream>
+#include <fstream>
+#include "Menu.h"
+#include "Game.h"
 #include "TextureManager.h"
-#include "Leaderboard.h"
+#include "Settings.h"
 #include "Settings.h"
 
 Menu::Menu(sf::RenderWindow& window): State(), menu_font{}, menu_text{}, show_scoreboard{0}
 {
 	//Adjust Window
-	int width = window.getSize().x;
-	int height = window.getSize().y;
+	int width = INT_SETTINGS["window_width"];
+	int height = INT_SETTINGS["window_height"];
 
 	sf::Vector2i centerWindow((sf::VideoMode::getDesktopMode().width / 2) - width / 2, (sf::VideoMode::getDesktopMode().height / 2) - height / 2);
 	window.setPosition(centerWindow);
@@ -40,7 +43,47 @@ Menu::Menu(sf::RenderWindow& window): State(), menu_font{}, menu_text{}, show_sc
 	//Setup Background
 	background.setTexture(TextureManager::load("resources/images/background.jpg"));
     background.setScale(width / background.getLocalBounds().width, height / background.getLocalBounds().height);
+
+	//Setup leaderboard
+	leaderboard(width, height);
 }
+
+void Menu::leaderboard(int width, int height)
+{
+	std::fstream leaderboard_file("leaderboard.txt");
+	std::string line;
+
+	for(int i = 0; i < INT_SETTINGS["number_of_scores"] + 2;++i)
+	{
+		sf::Text text;
+		leaderboard_text.push_back(text);
+	}
+	
+	setup_menu_text(menu_font, leaderboard_text[0], sf::Color::Yellow, "Return to Menu", height/8, "center", sf::Vector2f(width/2.0f,height - height/7.0f));
+	setup_menu_text(menu_font, leaderboard_text[1], sf::Color::Yellow, "Leaderboard", height/5, "center", sf::Vector2f(width/2.0f,height/7.0f));
+
+	sf::FloatRect text_rect = leaderboard_text[0].getGlobalBounds();
+	sf::Vector2f button_size(leaderboard_text[0].getGlobalBounds().width * 1.2f,leaderboard_text[0].getGlobalBounds().height* 1.3f);
+	add_button(leaderboard_button[0], button_size, "center", sf::Vector2f(text_rect.left + text_rect.width/2.0f,text_rect.top  + text_rect.height/2.0f), sf::Color::Yellow, 10);
+
+	int index{2};
+	while (getline(leaderboard_file, line))
+	{
+		std::string name, time;
+		std::istringstream linestream(line);
+
+		std::getline(linestream, name, ',');
+		std::getline(linestream, time, ',');
+
+		text_rect = leaderboard_text[index-1].getGlobalBounds();
+		sf::Vector2f pos(width / 2, text_rect.top + text_rect.height + height/30.0f);
+		setup_menu_text(menu_font, leaderboard_text[index], sf::Color::Yellow, name + ": " + time + "s", height/(4+index*2), "top", pos);
+		index++;
+		if (index == INT_SETTINGS["number_of_scores"]+2) break;
+	}
+}
+
+
 
 void Menu::handle(sf::Event & event, std::stack<State * > & states, sf::RenderWindow & window)
 {
@@ -48,37 +91,62 @@ void Menu::handle(sf::Event & event, std::stack<State * > & states, sf::RenderWi
 	if (event.type == sf::Event::Closed)
 		window.close();
 
-	// Keyboard input
-	if (event.type == sf::Event::MouseButtonPressed)
-	{
-		sf::Vector2f mouse_pos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(window));
-		//Play Game pressed
-		if (button[0].getGlobalBounds().contains(mouse_pos))
-			states.push(new Game);
-		
-		//Scoreboard Pressed
-		if (button[1].getGlobalBounds().contains(mouse_pos))
-			states.push(new Leaderboard);
-		//Exit Pressed
-		if (button[2].getGlobalBounds().contains(mouse_pos))
-			window.close();
+	if(show_scoreboard == 0)
+	{	// Keyboard input
+		if (event.type == sf::Event::MouseButtonPressed)
+		{
+			sf::Vector2f mouse_pos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(window));
+			//Play Game pressed
+			if (button[0].getGlobalBounds().contains(mouse_pos))
+				states.push(new Game);
+			//Scoreboard Pressed
+			if (button[1].getGlobalBounds().contains(mouse_pos))
+				show_scoreboard = !show_scoreboard;
+			//Exit Pressed
+			if (button[2].getGlobalBounds().contains(mouse_pos))
+				window.close();
+		}
 	}
+
+	else
+	{
+		if (event.type == sf::Event::MouseButtonPressed)
+		{
+			sf::Vector2f mouse_pos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(window));
+			//Exit Pressed
+			if (leaderboard_button[0].getGlobalBounds().contains(mouse_pos))
+				show_scoreboard = !show_scoreboard;
+		}
+	}
+
 }
 
 void Menu::render(sf::RenderWindow& window)
 {
 	// Clear screen
 	window.clear();
-
-	// Draw stuff
 	window.draw(background);
-	for (sf::RectangleShape but : button)
+	if(show_scoreboard == 0)
 	{
-		window.draw(but);
-	}
-	for (sf::Text m_tex : menu_text)
+		// Draw stuff
+		for (sf::RectangleShape but : button)
+		{
+			window.draw(but);
+		}
+		for (sf::Text m_tex : menu_text)
+		{
+			window.draw(m_tex);
+		}
+	} else
 	{
-		window.draw(m_tex);
+		for (sf::Text lead_t : leaderboard_text)
+		{
+			window.draw(lead_t);
+		}
+		for (sf::RectangleShape lead_b : leaderboard_button)
+		{
+			window.draw(lead_b);
+		}
 	}
 
 	// Update the window
