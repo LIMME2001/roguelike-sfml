@@ -247,11 +247,53 @@ void Game::update()
 			game_music.pause();
 
 			// Save to file
-			std::ofstream savefile;
-			savefile.open ("savefile/score/score.txt");
-			savefile << "Congratulations! Nice Cock!\n" << "You survived for " << t << " seconds!";
-			savefile.close();
-			return;
+			std::vector<std::vector<std::string>> data;
+			std::vector<std::string> row;
+			std::string line, word, username;
+			std::fstream readfile;
+			bool done = false;
+			readfile.open ("savefile/score/leaderboard.txt");
+			
+			while (getline(readfile, line))
+			{
+				if (line.at(0) == '#')
+				{
+					username = line;
+					data.push_back({line});
+				}
+				else if (line.length() == 0){}
+				else
+				{
+					row.clear();
+					std::stringstream str(line);
+
+					while (getline(str, word, ','))
+						row.push_back(word);
+					if ((stof(row[1]) < t) && !done)
+					{
+						done = true;
+						data.push_back({username.erase(0, 1), std::to_string(t).substr(0,std::to_string(t).size()-4)});
+					}
+					data.push_back(row);
+					
+				}
+			}
+			if (!done)
+			{
+				done = true;
+				data.push_back({username.erase(0, 1), std::to_string(t).substr(0,std::to_string(t).size()-4)});
+			}
+			readfile.close();
+			std::ofstream output;
+			output.open ("savefile/score/leaderboard.txt");
+			for (int i = 0; i < data.size(); ++i)
+			{
+				if (data[i][0].at(0) == '#')
+					output << username.insert(0, 1, '#') << std::endl;
+				else
+					output << data[i][0] << "," << data[i][1] << std::endl;
+			}
+			output.close();
 		}
 
 		// Remove objects

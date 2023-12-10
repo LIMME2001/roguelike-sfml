@@ -1,0 +1,7 @@
+#kemppe
+kemppe,147.82
+aaa,60
+bbb,50
+ccc,40
+ddd,30
+eee,20

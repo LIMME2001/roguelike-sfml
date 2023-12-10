@@ -1,17 +1,49 @@
 #include <SFML/Graphics.hpp>
 #include <iostream>
+#include <fstream>
 #include <stack>
 #include <random>
 #include "State.h"
 #include "Menu.h"
 #include "Game.h"
 #include "Settings.h"
+#include <string>
 
 
 int main()
 {
 	// Load settings
 	readSettingsFromFile("settings.txt");
+
+	// Username
+	// Username sits at the top of the leaderboard file. 
+	// Meaning that the first row is the current user and the rest
+	// is scoring/leaderboard as usual.
+	std::cout << "Type your Username and press Enter: ";
+	std::string username;
+	std::cin >> username;
+	username.insert(0, 1, '#');
+
+	std::vector<std::string> data;
+	std::string line;
+	std::fstream readfile;
+	readfile.open ("savefile/score/leaderboard.txt");
+	
+	while (getline(readfile, line))
+	{
+		if (line.at(0) == '#')
+			data.push_back({username});
+		else if (line.length() == 0){}
+		else data.push_back(line);
+	}
+	readfile.close();
+	std::ofstream output;
+	output.open ("savefile/score/leaderboard.txt");
+	for (int i = 0; i < data.size(); ++i)
+	{
+		output << data[i] << "\n";
+	}
+	output.close();
 
 	// Set the random seed
 	if (INT_SETTINGS["set_random_seed"] == 0) srand(time(0));

@@ -50,7 +50,7 @@ Menu::Menu(sf::RenderWindow& window): State(), menu_font{}, menu_text{}, show_sc
 
 void Menu::leaderboard(int width, int height)
 {
-	std::fstream leaderboard_file("leaderboard.txt");
+	std::fstream leaderboard_file("savefile/score/leaderboard.txt");
 	std::string line;
 
 	for(int i = 0; i < INT_SETTINGS["number_of_scores"] + 2;++i)
@@ -72,14 +72,18 @@ void Menu::leaderboard(int width, int height)
 		std::string name, time;
 		std::istringstream linestream(line);
 
-		std::getline(linestream, name, ',');
-		std::getline(linestream, time, ',');
+		if (line.at(0) == '#'){}
+		else
+		{
+			std::getline(linestream, name, ',');
+			std::getline(linestream, time, ',');
 
-		text_rect = leaderboard_text[index-1].getGlobalBounds();
-		sf::Vector2f pos(width / 2, text_rect.top + text_rect.height + height/30.0f);
-		setup_menu_text(menu_font, leaderboard_text[index], sf::Color::Yellow, name + ": " + time + "s", height/(4+index*2), "top", pos);
-		index++;
-		if (index == INT_SETTINGS["number_of_scores"]+2) break;
+			text_rect = leaderboard_text[index-1].getGlobalBounds();
+			sf::Vector2f pos(width / 2, text_rect.top + text_rect.height + height/30.0f);
+			setup_menu_text(menu_font, leaderboard_text[index], sf::Color::Yellow, name + ": " + time + "s", height/(4+index*2), "top", pos);
+			index++;
+			if (index == INT_SETTINGS["number_of_scores"]+2) break;
+		}
 	}
 }
 
