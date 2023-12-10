@@ -18,6 +18,8 @@
 #include <fstream>
 #include <sstream>
 #include <iomanip>
+#include <cstdlib>.h>
+#include <ctime>
 
 Game::Game() : State(), time_alive{}, running{true}, game_over{false}, game_text{}, elements{}
 {
@@ -76,12 +78,20 @@ Game::~Game()
 	elements.clear();
 }
 
+int Game::getPlayerLevel() 
+{	
+	Player player;
+	return player.get_player_level();
+}
+
 bool Game::check_spawn_enemy()
-{
+{	
+	int player_level = getPlayerLevel();
+	int spawn = 1500 - (player_level * 2);
 	// Needs balancing
-	int randomNum = std::rand() % 1000;
+	int randomNum = std::rand() % spawn;
 	int chance = randomNum + time_alive;
-	if (chance > 1000) return true;
+	if (chance > spawn) return true;
 	else return false;
 }
 

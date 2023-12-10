@@ -7,6 +7,7 @@
 #include <vector>
 #include "Element.h"
 #include <SFML/Audio.hpp>
+#include "Player.h"
 
 class Game : public State
 {
@@ -16,9 +17,13 @@ public:
 	void handle(sf::Event& event, std::stack<State*>& states, sf::RenderWindow& window) override;
 	void update() override;
 	void render(sf::RenderWindow& window) override;
-	bool check_spawn_enemy();
+	
 	void spawn_runner(Element* player_pointer);
 	void spawn_shooter(Element* player_pointer);
+
+	int getPlayerLevel();
+	bool check_spawn_enemy();
+
 private:
 	float time_alive;
 	bool running;
