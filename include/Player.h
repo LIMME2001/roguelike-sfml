@@ -23,9 +23,8 @@ public:
     int get_player_level() override;
     void upgrade_pickup_radius();
     void upgrade_speed();
-
-
-
+    int xp_collected_this_level(); //Used for xp bar
+    int xp_needed();
 
 private:
     sf::FloatRect w_rect;

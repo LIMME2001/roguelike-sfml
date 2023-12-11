@@ -38,7 +38,7 @@ private:
 	sf::Music game_music;
 	sf::Sprite background;
 	int level;
-	sf::RectangleShape xp_bar[2];
+	sf::RectangleShape xp_bar[3];
 };
 
 #endif

@@ -81,3 +81,21 @@ void State::add_button(sf::RectangleShape& button, const sf::Vector2f& size, con
 	button.setFillColor(fill);
 	button.setOutlineThickness(thickness);
 }
+
+void State::update_button(sf::RectangleShape& button, const sf::Vector2f& size, const std::string& origin, sf::Vector2f pos)
+{
+	button.setSize(size);
+	sf::FloatRect button_rect{button.getGlobalBounds()};
+
+	if (origin == "topleft") button.setOrigin(sf::Vector2f(0, 0));
+	else if (origin == "top") button.setOrigin(sf::Vector2f(button_rect.width / 2, 0));
+	else if (origin == "topright") button.setOrigin(sf::Vector2f(button_rect.width, 0));
+	else if (origin == "left") button.setOrigin(sf::Vector2f(0, button_rect.height / 2));
+	else if (origin == "center") button.setOrigin(sf::Vector2f(button_rect.width / 2, button_rect.height / 2));
+	else if (origin == "right") button.setOrigin(sf::Vector2f(button_rect.width, button_rect.height / 2));
+	else if (origin == "bottomleft") button.setOrigin(sf::Vector2f(0, button_rect.height));
+	else if (origin == "bottom") button.setOrigin(sf::Vector2f(button_rect.width / 2, button_rect.height));
+	else if (origin == "bottomright") button.setOrigin(sf::Vector2f(button_rect.width / 2, button_rect.height));
+
+	button.setPosition(pos);
+}

@@ -66,9 +66,8 @@ Game::Game() : State(), time_alive{}, running{true}, game_over{false}, game_text
 	sf::FloatRect text_rect{time_text.getGlobalBounds()};
 	int outline_thickness{5};
 	add_button(xp_bar[0], sf::Vector2f(INT_SETTINGS["window_width"]/5, text_rect.height-outline_thickness*2), "topright", sf::Vector2f(INT_SETTINGS["window_width"] - outline_thickness*3, outline_thickness*3), sf::Color::Yellow, outline_thickness, sf::Color::Transparent);
-	
-	add_button(xp_bar[1], sf::Vector2f(INT_SETTINGS["window_width"]/5, text_rect.height-outline_thickness*2), "topright", sf::Vector2f(INT_SETTINGS["window_width"] - outline_thickness*3, outline_thickness*3), sf::Color::Yellow, 0, sf::Color::Black);
-	//add_button(xp_bar[1], sf::Vector2f(INT_SETTINGS["window_width"]/5, text_rect.height-outline_thickness*2), "topright", sf::Vector2f(INT_SETTINGS["window_width"] - outline_thickness*3, outline_thickness*3), sf::Color::Yellow, outline_thickness);
+	add_button(xp_bar[1], sf::Vector2f(INT_SETTINGS["window_width"]/5, text_rect.height-outline_thickness*2), "topright", sf::Vector2f(INT_SETTINGS["window_width"] - outline_thickness*3, outline_thickness*3), sf::Color::Transparent, 0, sf::Color::Black);
+	add_button(xp_bar[2], sf::Vector2f(1, text_rect.height-outline_thickness*2), "topleft", sf::Vector2f(xp_bar[1].getGlobalBounds().left, xp_bar[1].getGlobalBounds().top), sf::Color::Transparent, 0, sf::Color::Green);
 	
 	// XP text
 	setup_text(game_font, xp_text, sf::Color::Yellow, "LV 0", 40);
@@ -304,6 +303,10 @@ void Game::update()
 		std::string xp_string = "LV " + std::to_string(dynamic_cast<Player*>(elements.front())->get_player_level());
 		update_text(xp_text, xp_string, "topright", sf::Vector2f(INT_SETTINGS["window_width"] - xp_bar[0].getOutlineThickness()*3, xp_bar[0].getGlobalBounds().height + 5));
 
+		// Update xp bar
+		sf::FloatRect bar_rect{xp_bar[1].getGlobalBounds()};
+		update_button(xp_bar[2], sf::Vector2f(bar_rect.width*(dynamic_cast<Player*>(elements.front())->xp_collected_this_level())/(dynamic_cast<Player*>(elements.front())->xp_needed()), bar_rect.height), "topleft", sf::Vector2f(bar_rect.left, bar_rect.top));
+
 		game_over = elements.front()->is_removed();
 		if (game_over) {
 			game_music.pause();
@@ -394,6 +397,7 @@ void Game::render(sf::RenderWindow & window)
 	window.draw(time_text);
 	window.draw(xp_text);
 	window.draw(xp_bar[1]);
+	window.draw(xp_bar[2]);
 	window.draw(xp_bar[0]);
 
 	// If we have paused

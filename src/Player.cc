@@ -144,6 +144,16 @@ int Player::get_player_level()
     return current_level;
 }
 
+int Player::xp_needed()
+{
+    return 5*current_level*current_level - (5*(current_level-1)*(current_level-1));
+}
+
+int Player::xp_collected_this_level()
+{
+    return get_xp() - 5*(current_level-1)*(current_level-1);
+}
+
 int Player::get_pickup_radius() const
 {
     return pickup_radius;
