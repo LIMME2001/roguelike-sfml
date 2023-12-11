@@ -74,6 +74,7 @@ void Game::load_new_game()
 	{
 		row.clear();
 		std::stringstream str(line);
+		if (line.at(0) == '#' || line.length() == 0) continue;
 
 		while (getline(str, word, ','))
 			row.push_back(word);

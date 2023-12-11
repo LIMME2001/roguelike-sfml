@@ -1,3 +1,5 @@
+# Can be read as: "object","x-pos","ypos"
+# Map grid is 32x18 (x-pos = 0 -> 32; y-pos = 0 -> 18)
 obstacle,9,5
 obstacle,5,5
 obstacle,1,5

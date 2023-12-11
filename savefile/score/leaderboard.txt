@@ -4,9 +4,12 @@ kemppe,86.77
 aaa,60
 bbb,50
 ccc,40
+kemppe,36.88
 LinusG,33.72
+kemppe,32.09
 ddd,30
 Linus,22.26
+kemppe,22.17
 eee,20
 LinusG,19.98
 kemppe,12.09
