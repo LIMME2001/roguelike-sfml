@@ -19,7 +19,7 @@
 #include <sstream>
 #include <iomanip>
 
-Game::Game() : State(), time_alive{}, running{true}, game_over{false}, game_text{}, elements{}, xp_bar{}
+Game::Game() : State(), time_alive{}, running{true}, game_over{false}, game_text{}, elements{}, xp_bar{}, upgrade_state{false}
 {
 	// Draw Background
 	background.setTexture(TextureManager::load(STRING_SETTINGS["game_bg"]));
@@ -60,18 +60,17 @@ Game::Game() : State(), time_alive{}, running{true}, game_over{false}, game_text
 	update_text(game_text, game_text.getString(), "center", sf::Vector2f(INT_SETTINGS["window_width"] / 2, INT_SETTINGS["window_height"] / 2));
 	
 	// Time text
-	setup_text(game_font, time_text, sf::Color(0, 255, 50), "0.01s", 50);
+	setup_text(game_font, time_text, sf::Color::Yellow, "0.01s", 50);
 
 	//XP bar
 	sf::FloatRect text_rect{time_text.getGlobalBounds()};
 	int outline_thickness{5};
 	add_button(xp_bar[0], sf::Vector2f(INT_SETTINGS["window_width"]/5, text_rect.height-outline_thickness*2), "topright", sf::Vector2f(INT_SETTINGS["window_width"] - outline_thickness*3, outline_thickness*3), sf::Color::Yellow, outline_thickness, sf::Color::Transparent);
 	add_button(xp_bar[1], sf::Vector2f(INT_SETTINGS["window_width"]/5, text_rect.height-outline_thickness*2), "topright", sf::Vector2f(INT_SETTINGS["window_width"] - outline_thickness*3, outline_thickness*3), sf::Color::Transparent, 0, sf::Color::Black);
-	add_button(xp_bar[2], sf::Vector2f(1, text_rect.height-outline_thickness*2), "topleft", sf::Vector2f(xp_bar[1].getGlobalBounds().left, xp_bar[1].getGlobalBounds().top), sf::Color::Transparent, 0, sf::Color::Green);
+	add_button(xp_bar[2], sf::Vector2f(1, text_rect.height-outline_thickness*2), "topleft", sf::Vector2f(xp_bar[1].getGlobalBounds().left, xp_bar[1].getGlobalBounds().top), sf::Color::Transparent, 0, sf::Color{160,160,40});
 	
 	// XP text
 	setup_text(game_font, xp_text, sf::Color::Yellow, "LV 0", 40);
-
 }
 
 Game::~Game()
@@ -209,17 +208,21 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 	}
 
 	// TODO: Maybe run handle for each element and put this is player's handle?
-	if (game_over != true) {
-		if (level != elements.front()->get_player_level()) {
-			level = elements.front()->get_player_level();
-			Element* temp_element = elements.front();
-			Player* temp_player = dynamic_cast<Player*>(temp_element);		
-			temp_player->upgrade_speed();
-			temp_player->upgrade_pickup_radius();
+	if (game_over != true && level != elements.front()->get_player_level()) {
+		level = elements.front()->get_player_level();
+		if(level > 1)
+		{
+			upgrade_state = true;
+			game_music.setVolume(30);
 		}
+
+		Element* temp_element = elements.front();
+		Player* temp_player = dynamic_cast<Player*>(temp_element);		
+		temp_player->upgrade_speed();
+		temp_player->upgrade_pickup_radius();
 	}
 
-	if (running)
+	if (running && !upgrade_state)
 	{
 
 		// Checks if player should be able to shoot. May need balancing.
@@ -232,10 +235,20 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 		}
 	}
 
+	//if(upgrade_state)
+
+
 	if (event.type == sf::Event::KeyPressed)
 	{
-		// Enter pressed
-		if (event.key.code == sf::Keyboard::Escape)
+		// Escape pressed
+		if (event.key.code == sf::Keyboard::E)
+		{
+			upgrade_state = false;
+			game_music.setVolume(100);
+			gametime.restart();
+		}
+		
+		if (event.key.code == sf::Keyboard::Escape && !upgrade_state)
 		{
 			gametime.restart();
 			running = !running;
@@ -253,7 +266,7 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 
 void Game::update()
 {
-	if (running && !game_over) {
+	if (running && !game_over && !upgrade_state) {
 		// Spawn enemies
 		if (check_spawn_enemy()) spawn_runner(elements.front());
 		if (check_spawn_enemy()) spawn_shooter(elements.front());
@@ -401,13 +414,24 @@ void Game::render(sf::RenderWindow & window)
 	window.draw(xp_bar[0]);
 
 	// If we have paused
-	if (!running && !game_over)
+	if (!running && !game_over && !upgrade_state)
 	{
 		sf::RectangleShape bg(sf::Vector2f(INT_SETTINGS["window_width"], INT_SETTINGS["window_height"]));
 		bg.setFillColor(sf::Color(0, 0, 0, 100));
 		window.draw(bg);
 		window.draw(game_text);
 	}
+
+	// If in upgrade state
+	if(running && !game_over && upgrade_state)
+	{
+		sf::RectangleShape bg(sf::Vector2f(INT_SETTINGS["window_width"], INT_SETTINGS["window_height"]));
+		bg.setFillColor(sf::Color(0, 255, 0, 100));
+		window.draw(bg);
+		window.draw(game_text);
+	}
+	
+
 	// If we have lost
 	else if (game_over)
 	{

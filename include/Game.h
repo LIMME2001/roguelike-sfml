@@ -39,6 +39,7 @@ private:
 	sf::Sprite background;
 	int level;
 	sf::RectangleShape xp_bar[3];
+	bool upgrade_state;
 };
 
 #endif
