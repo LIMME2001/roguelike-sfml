@@ -37,6 +37,7 @@ private:
 	std::vector<Element*> elements;
 	sf::Music game_music;
 	sf::Sprite background;
+	int level;
 };
 
 #endif

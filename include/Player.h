@@ -20,7 +20,11 @@ public:
     void render(sf::RenderWindow& window) override;
     void level_up();
     bool shoot_projectile();
-    int get_player_level();
+    int get_player_level() override;
+    void upgrade_pickup_radius();
+    void upgrade_speed();
+
+
 
 
 private:
@@ -32,14 +36,14 @@ private:
     int texture_id;
     bool is_moving;
     bool moving_left;
-    bool upgrade;
     
     sf::Clock clock;
     sf::IntRect textures[7];
     sf::Sprite hearts[3];
     sf::Clock shoot_counter;
 
-    int current_level;
+    int current_level{1};
+
 };
 
 #endif
