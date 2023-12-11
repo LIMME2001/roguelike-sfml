@@ -21,6 +21,8 @@ class Shooter : public Enemy
 
         sf::Clock time_alive;
         int move_radius;
+        
+        bool enable_shoot;  // To enable shooting towards player
 };
 
 #endif

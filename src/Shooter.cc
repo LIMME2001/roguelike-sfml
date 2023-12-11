@@ -44,9 +44,12 @@ bool Shooter::check_distance() //pythagoras sats
     float dy = shooter_coords.y - player_coords.y;
     float distance = std::sqrt(dx * dx + dy * dy);
     if (distance > get_move_radius()) {
+        enable_shoot = false;    // To disable from shoting towards player
         return true;
     }
     else {
+
+        enable_shoot = true;    // To enable shooting towards player
         return false;
     }
 }
@@ -57,7 +60,7 @@ bool Shooter::shoot_projectile() {
 
     sf::Time seconds = time_alive.getElapsedTime();
 
-    if ( seconds.asSeconds() >= 2 ) {
+    if ( seconds.asSeconds() >= 2 && enable_shoot ) {
         sf::Time elapsed { time_alive.restart() };
         return true;
     }

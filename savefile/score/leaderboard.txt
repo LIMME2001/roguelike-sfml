@@ -1,7 +1,10 @@
-#kemppe
+#LinusG
 kemppe,147.82
 aaa,60
 bbb,50
 ccc,40
+LinusG,33.72
 ddd,30
+Linus,22.26
 eee,20
+LinusG,19.98
