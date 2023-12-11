@@ -18,8 +18,6 @@
 #include <fstream>
 #include <sstream>
 #include <iomanip>
-#include <cstdlib>.h>
-#include <ctime>
 
 Game::Game() : State(), time_alive{}, running{true}, game_over{false}, game_text{}, elements{}
 {
@@ -84,7 +82,7 @@ int Game::getPlayerLevel()
 	return player.get_player_level();
 }
 
-bool Game::check_spawn_enemy()
+/*bool Game::check_spawn_enemy()
 {	
 	int player_level = getPlayerLevel();
 	int spawn = 1500 - (player_level * 2);
@@ -93,6 +91,24 @@ bool Game::check_spawn_enemy()
 	int chance = randomNum + time_alive;
 	if (chance > spawn) return true;
 	else return false;
+}
+*/
+
+
+bool Game::check_spawn_enemy()
+{
+	int minspawnfrequency {35};
+	int maxspawnsfrequency {200};
+
+    int playerLevel = getPlayerLevel();
+
+    int spawnfrequency = std::max(minspawnfrequency, maxspawnsfrequency - (playerLevel * 10));
+    int randomNum = rand() % 20000;
+
+    if (randomNum < spawnfrequency) {
+        return true;
+    }
+    return false;
 }
 
 void Game::spawn_runner(Element* player_pointer) {

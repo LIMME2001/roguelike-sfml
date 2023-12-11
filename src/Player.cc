@@ -121,7 +121,7 @@ int Player::get_xp() const
 
 int Player::get_player_level()
 {
-    if (get_xp() == 2 * current_level) {
+    if (get_xp() == 5 * current_level) {
         current_level += 1;
     }
 
@@ -202,7 +202,7 @@ void Player::update()
 // Check if Player should be able to shoot or not
 bool Player::shoot_projectile() {
     sf::Time seconds = shoot_counter.getElapsedTime();
-    if ( seconds.asSeconds() >= 0.6 * pow(0.001, get_player_level() - 1))
+    if ( seconds.asSeconds() >= 0.6 * pow(0.8, get_player_level() - 1))
     {
         sf::Time elapsed { shoot_counter.restart() };
         return true;
