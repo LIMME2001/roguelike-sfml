@@ -19,7 +19,7 @@
 #include <sstream>
 #include <iomanip>
 
-Game::Game() : State(), time_alive{}, running{true}, game_over{false}, game_text{}, elements{}
+Game::Game() : State(), time_alive{}, running{true}, game_over{false}, game_text{}, elements{}, xp_bar{}
 {
 	// Draw Background
 	background.setTexture(TextureManager::load(STRING_SETTINGS["game_bg"]));
@@ -58,12 +58,16 @@ Game::Game() : State(), time_alive{}, running{true}, game_over{false}, game_text
 	// Pause text
 	setup_text(game_font, game_text, sf::Color::Yellow, "Paused, escape to continue!", 50);
 	update_text(game_text, game_text.getString(), "center", sf::Vector2f(INT_SETTINGS["window_width"] / 2, INT_SETTINGS["window_height"] / 2));
-
+	
 	// Time text
 	setup_text(game_font, time_text, sf::Color(0, 255, 50), "0.01s", 50);
 
 	// XP text
 	setup_text(game_font, xp_text, sf::Color(0, 50, 255), "XP: 0", 50);
+
+	//XP bar
+	sf::FloatRect text_rect{time_text.getGlobalBounds()};
+	add_button(xp_bar[0], sf::Vector2f(INT_SETTINGS["window_width"], text_rect.height), "top", sf::Vector2f(INT_SETTINGS["window_width"] / 2, text_rect.top + text_rect.height*1.5), sf::Color::Yellow, 10);
 }
 
 Game::~Game()
@@ -387,6 +391,7 @@ void Game::render(sf::RenderWindow & window)
 	// Draw time and xp
 	window.draw(time_text);
 	window.draw(xp_text);
+	window.draw(xp_bar[0]);
 
 	// If we have paused
 	if (!running && !game_over)
