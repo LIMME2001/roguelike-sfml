@@ -34,7 +34,7 @@ int,xp_value,1
 # images
 string,menu_bg,resources/images/background.jpg
 string,game_bg,resources/images/moon.png
-string,obstacle_image,resources/images/Asteroid2.png
+string,obstacle_image,resources/images/asteroid.png
 string,player_textures,resources/images/playertextures.png
 string,heart_image,resources/images/hearts/heartmedium.png
 string,xp_image,resources/images/XP.png
