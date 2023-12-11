@@ -48,6 +48,7 @@ https://opengameart.org/content/heart-pixel-art				(Hearts)
 https://opengameart.org/content/xeon-ultimate-smash-friends (main character)
 https://opengameart.org/content/asteroid-1 (obstacle - asteroid)
 https://opengameart.org/content/set-faction9-spaceships (shooter - spaceship)
+https://opengameart.org/content/alien-spaceship-sprite-pack (shooter - alien ship)
 
 ### Sounds
 https://www.youtube.com/watch?v=Xa90OVJkBos (Game music)

@@ -9,7 +9,6 @@
 #include "Game.h"
 #include "TextureManager.h"
 #include "Settings.h"
-#include "Settings.h"
 
 Menu::Menu(sf::RenderWindow& window): State(), menu_font{}, menu_text{}, show_scoreboard{0}
 {
@@ -41,7 +40,7 @@ Menu::Menu(sf::RenderWindow& window): State(), menu_font{}, menu_text{}, show_sc
 	add_button(button[2], button_size, "center", sf::Vector2f(text_rect.left + text_rect.width / 2.0f, text_rect.top  + text_rect.height / 2.0f), sf::Color::Yellow, 10);
 
 	//Setup Background
-	background.setTexture(TextureManager::load("resources/images/background.jpg"));
+	background.setTexture(TextureManager::load(STRING_SETTINGS["menu_bg"]));
 	background.setScale(width / background.getLocalBounds().width, height / background.getLocalBounds().height);
 
 	//Setup leaderboard

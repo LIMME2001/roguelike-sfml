@@ -13,8 +13,6 @@
 Enemy::Enemy(sf::Vector2f spawn_pos, int HPspawn, float speed, Element* temp_player_pointer) : Dynamic(spawn_pos, HPspawn, speed)
 {
     player_pointer = temp_player_pointer;
-    sf::FloatRect rect = sprite.getGlobalBounds();
-    sprite.setOrigin(rect.width / 2, rect.height / 2);
 };
 
 void Enemy::collision(Element* const other) {

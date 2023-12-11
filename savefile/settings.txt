@@ -4,51 +4,54 @@ int,window_height,720
 int,framerate,60
 int,fullscreen,1
 int,set_random_seed,0
+int,number_of_scores,5
 string,game_name,Banger Game!
 string,game_version,0.1.1
-int,number_of_scores,5
+string,menu_bg,resources/images/background/menu_bg1.jpg
+string,game_bg,resources/images/background/game_bg1.png
 
 # Projectile variables
 int,proj_hp,1
+int,proj_size,10
 float,proj_speed,5
+string,player_proj_image,resources/images/projectile/playerprojectile1.png
+string,enemy_proj_image,resources/images/projectile/enemyprojectile1.png
 
 # Player variables
 float,animation_speed,0.25
 int,player_health,3
-float,player_speed,5
 int,player_pickup_radius,100
+float,player_speed,5
+string,player_textures,resources/images/playertextures.png
+string,heart_image,resources/images/heart/heart1.png
 
 # Runner variables
 int,runner_hp,1
+int,runner_size,32
 float,runner_speed,1
+string,runner_image,resources/images/runner/runner1.png
 
 # Shooter variables
 int,shooter_hp,1
-float,shooter_speed,1
+int,shooter_size,32
 int,move_radius,300
+float,shooter_speed,1
+string,shooter_image,resources/images/shooter/shooter2.png
 
 # xp variables
-float,xp_speed,3
 int,xp_value,1
+float,xp_speed,3
+string,xp_image,resources/images/xp/xp1.png
 
-# images
-string,menu_bg,resources/images/background.jpg
-string,game_bg,resources/images/moon.png
-string,obstacle_image,resources/images/asteroid.png
-string,player_textures,resources/images/playertextures.png
-string,heart_image,resources/images/hearts/heartmedium.png
-string,xp_image,resources/images/XP.png
-string,shooter_image,resources/images/blueshuttlenoweps.png
-string,runner_image,resources/images/runnersmall.png
-string,player_proj_image,resources/images/playerprojectile.png
-string,enemy_proj_image,resources/images/enemyprojectile.png
+# Obstacle variables
+string,obstacle_image,resources/images/obstacle/obstacle1.png
 
 # sounds
-string,enemy_death_sound,resources/music/oof2.ogg
-string,xp_pick_up_sound,resources/music/xp2.ogg
-string,gunshot_sound,resources/music/gunshot2.ogg
-string,gameover_sound,resources/music/gameover2.ogg
-string,game_music,resources/music/GameMusic.ogg
+string,enemy_death_sound,resources/music/enemydeath.ogg
+string,xp_pick_up_sound,resources/music/xpcollect.ogg
+string,gunshot_sound,resources/music/gunshot.ogg
+string,gameover_sound,resources/music/gameover.ogg
+string,game_music,resources/music/gamemusic.ogg
 
 # files
 string,new_game_spawn_file,savefile/input/inputfile.csv
