@@ -29,22 +29,8 @@ Game::Game() : State(), time_alive{}, running{true}, game_over{false}, game_text
 	// Spawn player
 	elements.push_back(new Player(sf::Vector2f(INT_SETTINGS["window_width"] / 2, INT_SETTINGS["window_height"] / 2), INT_SETTINGS["player_health"], FLOAT_SETTINGS["player_speed"], INT_SETTINGS["player_pickup_radius"]));
 
-	// Spawn obstacles from file
-	std::vector<std::string> row;
-	std::string line, word;
-	std::fstream file (STRING_SETTINGS["new_game_spawn_file"]); // Read as "object","x-pos","y-pos"
-	while (getline(file, line))
-	{
-		row.clear();
-		std::stringstream str(line);
-
-		while (getline(str, word, ','))
-			row.push_back(word);
-		if (row[0] == "obstacle")
-		{
-			elements.push_back(new Obstacle(sf::Vector2f(stoi(row[1]), stoi(row[2]))));
-		}
-	}
+	// Spawn obstacles
+	load_new_game();
 
 	// Load sounds
 	SoundManager::load(STRING_SETTINGS["enemy_death_sound"]);
@@ -78,14 +64,34 @@ Game::~Game()
 	elements.clear();
 }
 
-int Game::getPlayerLevel() 
-{	
+// Reads file with obstacles and adds them to the game
+void Game::load_new_game()
+{
+	std::vector<std::string> row;
+	std::string line, word;
+	std::fstream file (STRING_SETTINGS["new_game_spawn_file"]); // Read as "object","x-pos","y-pos"
+	while (getline(file, line))
+	{
+		row.clear();
+		std::stringstream str(line);
+
+		while (getline(str, word, ','))
+			row.push_back(word);
+		if (row[0] == "obstacle")
+		{
+			elements.push_back(new Obstacle(sf::Vector2f(stoi(row[1]), stoi(row[2]))));
+		}
+	}
+}
+
+int Game::getPlayerLevel()
+{
 	Player player;
 	return player.get_player_level();
 }
 
 bool Game::check_spawn_enemy()
-{	
+{
 	int player_level = getPlayerLevel();
 	int spawn = 1500 - (player_level * 2);
 	// Needs balancing
@@ -263,7 +269,7 @@ void Game::update()
 			std::fstream readfile;
 			bool done = false;
 			readfile.open ("savefile/score/leaderboard.txt");
-			
+
 			while (getline(readfile, line))
 			{
 				if (line.at(0) == '#')
@@ -271,7 +277,7 @@ void Game::update()
 					username = line;
 					data.push_back({line});
 				}
-				else if (line.length() == 0){}
+				else if (line.length() == 0) {}
 				else
 				{
 					row.clear();
@@ -282,16 +288,16 @@ void Game::update()
 					if ((stof(row[1]) < t) && !done)
 					{
 						done = true;
-						data.push_back({username.erase(0, 1), std::to_string(t).substr(0,std::to_string(t).size()-4)});
+						data.push_back({username.erase(0, 1), std::to_string(t).substr(0, std::to_string(t).size() - 4)});
 					}
 					data.push_back(row);
-					
+
 				}
 			}
 			if (!done)
 			{
 				done = true;
-				data.push_back({username.erase(0, 1), std::to_string(t).substr(0,std::to_string(t).size()-4)});
+				data.push_back({username.erase(0, 1), std::to_string(t).substr(0, std::to_string(t).size() - 4)});
 			}
 			readfile.close();
 			std::ofstream output;
