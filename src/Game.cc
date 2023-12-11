@@ -18,8 +18,6 @@
 #include <fstream>
 #include <sstream>
 #include <iomanip>
-#include <cstdlib>.h>
-#include <ctime>
 
 Game::Game() : State(), time_alive{}, running{true}, game_over{false}, game_text{}, elements{}
 {
@@ -78,7 +76,6 @@ Game::~Game()
 	elements.clear();
 }
 
-<<<<<<< HEAD
 // Reads file with obstacles and adds them to the game
 void Game::load_new_game()
 {
@@ -100,17 +97,7 @@ void Game::load_new_game()
 	}
 }
 
-int Game::getPlayerLevel()
-{
-=======
-int Game::getPlayerLevel() 
-{	
->>>>>>> acdd0d0d9b46b9a74495c050205ae406a45093c5
-	Player player;
-	return player.get_player_level();
-}
-
-bool Game::check_spawn_enemy()
+/*bool Game::check_spawn_enemy()
 {	
 	int player_level = getPlayerLevel();
 	int spawn = 1500 - (player_level * 2);
@@ -119,6 +106,27 @@ bool Game::check_spawn_enemy()
 	int chance = randomNum + time_alive;
 	if (chance > spawn) return true;
 	else return false;
+}
+*/
+
+
+bool Game::check_spawn_enemy()
+{
+	int minspawnfrequency {35};
+	int maxspawnsfrequency {200};
+
+	Element* temp_element = elements.front();
+	Player* temp_player = dynamic_cast<Player*>(temp_element);
+
+    int playerLevel = temp_player -> get_player_level();
+
+    int spawnfrequency = std::max(minspawnfrequency, maxspawnsfrequency - (playerLevel * 10));
+    int randomNum = rand() % 20000;
+
+    if (randomNum < spawnfrequency) {
+        return true;
+    }
+    return false;
 }
 
 void Game::spawn_runner(Element* player_pointer) {

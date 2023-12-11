@@ -1,6 +1,14 @@
+<<<<<<< HEAD
 #lvoe
+=======
+#asd
+>>>>>>> enemyspawn
 kemppe,147.82
+test,111.41
+afram,82.33
+asd,62.56
 aaa,60
+<<<<<<< HEAD
 love,59.11
 love,53.47
 bbb,50
@@ -39,3 +47,25 @@ love,11.97
 cl,11.82
 s,9.71
 love,7.44
+=======
+asd,54.50
+bbb,50
+asd,43.47
+ccc,40
+sdgfsd,36.43
+asd,36.13
+asd,34.91
+asd,31.57
+asd,31.27
+ddd,30
+test,28.17
+love,24.70
+123,24.37
+asd,24.10
+eee,20
+hjk,10.28
+gjfgh,10.25
+dfsdf,10.07
+hjk,8.29
+gdfg,8.20
+>>>>>>> enemyspawn
