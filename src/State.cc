@@ -60,7 +60,7 @@ void State::update_text(sf::Text& text, const std::string& text_string, const st
 	text.setPosition(pos);
 }
 
-void State::add_button(sf::RectangleShape& button, const sf::Vector2f& size, const std::string& origin, const sf::Vector2f& pos, const sf::Color color, const int thickness)
+void State::add_button(sf::RectangleShape& button, const sf::Vector2f& size, const std::string& origin, const sf::Vector2f& pos, const sf::Color color, const int thickness, sf::Color fill)
 {
 	button.setSize(size);
 
@@ -78,6 +78,6 @@ void State::add_button(sf::RectangleShape& button, const sf::Vector2f& size, con
 
 	button.setPosition(pos);
 	button.setOutlineColor(sf::Color::Yellow);
-	button.setFillColor(sf::Color::Transparent);
+	button.setFillColor(fill);
 	button.setOutlineThickness(thickness);
 }

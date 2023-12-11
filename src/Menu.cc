@@ -32,13 +32,13 @@ Menu::Menu(sf::RenderWindow& window): State(), menu_font{}, menu_text{}, show_sc
 	sf::Vector2f button_size(menu_text[2].getGlobalBounds().width * 1.2f, menu_text[2].getGlobalBounds().height * 1.3f);
 	//Play Game Button
 	text_rect = menu_text[2].getGlobalBounds();
-	add_button(button[0], button_size, "center", sf::Vector2f(text_rect.left + text_rect.width / 2.0f, text_rect.top  + text_rect.height / 2.0f), sf::Color::Yellow, 10);
+	add_button(button[0], button_size, "center", sf::Vector2f(text_rect.left + text_rect.width / 2.0f, text_rect.top  + text_rect.height / 2.0f), sf::Color::Yellow, 10, sf::Color::Transparent);
 	//Scoreboard Button
 	text_rect = menu_text[3].getGlobalBounds();
-	add_button(button[1], button_size, "center", sf::Vector2f(text_rect.left + text_rect.width / 2.0f, text_rect.top  + text_rect.height / 2.0f), sf::Color::Yellow, 10);
+	add_button(button[1], button_size, "center", sf::Vector2f(text_rect.left + text_rect.width / 2.0f, text_rect.top  + text_rect.height / 2.0f), sf::Color::Yellow, 10, sf::Color::Transparent);
 	//Exit Button
 	text_rect = menu_text[4].getGlobalBounds();
-	add_button(button[2], button_size, "center", sf::Vector2f(text_rect.left + text_rect.width / 2.0f, text_rect.top  + text_rect.height / 2.0f), sf::Color::Yellow, 10);
+	add_button(button[2], button_size, "center", sf::Vector2f(text_rect.left + text_rect.width / 2.0f, text_rect.top  + text_rect.height / 2.0f), sf::Color::Yellow, 10, sf::Color::Transparent);
 
 	//Setup Background
 	background.setTexture(TextureManager::load("resources/images/background.jpg"));
@@ -67,7 +67,7 @@ void Menu::leaderboard(int width, int height)
 
 	sf::FloatRect text_rect = leaderboard_text[0].getGlobalBounds();
 	sf::Vector2f button_size(leaderboard_text[0].getGlobalBounds().width * 1.2f, leaderboard_text[0].getGlobalBounds().height * 1.3f);
-	add_button(leaderboard_button[0], button_size, "center", sf::Vector2f(text_rect.left + text_rect.width / 2.0f, text_rect.top  + text_rect.height / 2.0f), sf::Color::Yellow, 10);
+	add_button(leaderboard_button[0], button_size, "center", sf::Vector2f(text_rect.left + text_rect.width / 2.0f, text_rect.top  + text_rect.height / 2.0f), sf::Color::Yellow, 10, sf::Color::Transparent);
 
 	int index{2};
 	while (getline(leaderboard_file, line))
