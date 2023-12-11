@@ -96,7 +96,7 @@ void Player::collision(Element* const other)
 
     if (get_health() <= 0)
     {
-        SoundManager::play(STRING_SETTINGS["enemy_death_sound"]);
+        SoundManager::play(STRING_SETTINGS["gameover_sound"]);
         removed = true;
     }
 }
