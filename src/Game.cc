@@ -67,7 +67,7 @@ Game::Game() : State(), time_alive{}, running{true}, game_over{false}, game_text
 	int outline_thickness{5};
 	add_button(xp_bar[0], sf::Vector2f(INT_SETTINGS["window_width"]/5, text_rect.height-outline_thickness*2), "topright", sf::Vector2f(INT_SETTINGS["window_width"] - outline_thickness*3, outline_thickness*3), sf::Color::Yellow, outline_thickness, sf::Color::Transparent);
 	
-	//add_button(xp_bar[1], sf::Vector2f(INT_SETTINGS["window_width"]/5, text_rect.height-outline_thickness*2), "topright", sf::Vector2f(INT_SETTINGS["window_width"] - outline_thickness*3, outline_thickness*3), sf::Color::Yellow, outline_thickness, sf::Color::Black);
+	add_button(xp_bar[1], sf::Vector2f(INT_SETTINGS["window_width"]/5, text_rect.height-outline_thickness*2), "topright", sf::Vector2f(INT_SETTINGS["window_width"] - outline_thickness*3, outline_thickness*3), sf::Color::Yellow, 0, sf::Color::Black);
 	//add_button(xp_bar[1], sf::Vector2f(INT_SETTINGS["window_width"]/5, text_rect.height-outline_thickness*2), "topright", sf::Vector2f(INT_SETTINGS["window_width"] - outline_thickness*3, outline_thickness*3), sf::Color::Yellow, outline_thickness);
 	
 	// XP text
@@ -393,6 +393,7 @@ void Game::render(sf::RenderWindow & window)
 	// Draw time and xp
 	window.draw(time_text);
 	window.draw(xp_text);
+	window.draw(xp_bar[1]);
 	window.draw(xp_bar[0]);
 
 	// If we have paused
