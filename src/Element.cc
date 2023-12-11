@@ -12,6 +12,10 @@ int Element::get_index()
     return index;
 }
 
+int Element::get_player_level() 
+{}
+
+
 sf::Vector2f Element::get_pos()
 {
     return sprite.getPosition();

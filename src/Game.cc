@@ -167,6 +167,18 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 	}
 
 	// TODO: Maybe run handle for each element and put this is player's handle?
+	if (game_over != true) {
+		if (level != elements.front()->get_player_level()) {
+			level = elements.front()->get_player_level();
+			Element* temp_element = elements.front();
+			Player* temp_player = dynamic_cast<Player*>(temp_element);		
+			temp_player->upgrade_speed();
+			temp_player->upgrade_pickup_radius();
+		}
+	}
+
+
+	
 
 	if (running)
 	{

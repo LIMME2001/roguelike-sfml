@@ -119,9 +119,21 @@ int Player::get_xp() const
     return collected_xp;
 }
 
+
+
+void Player::upgrade_pickup_radius()
+{
+    pickup_radius = pickup_radius*3/2;
+}
+
+void Player::upgrade_speed()
+{
+    speed = speed*5/4;
+}
+
 int Player::get_player_level()
 {
-    if (get_xp() == 2 * current_level) {
+    if (get_xp() == 5 * current_level) {
         current_level += 1;
     }
 

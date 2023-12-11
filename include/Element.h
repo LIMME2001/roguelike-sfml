@@ -21,17 +21,24 @@ public:
     sf::Vector2f calculate_direction(sf::Vector2f start_pos, sf::Vector2f end_pos) const;
 
     bool is_removed() const;
+    virtual int get_player_level();
+
+
 
     sf::Vector2f dir;
     Element* player_pointer;
+
+
 
 protected:
     sf::Sprite sprite;
     bool removed;
     int index = 0;
 
+
 private:
     bool draw_bounds;
+
 };
 
 #endif
