@@ -45,6 +45,7 @@ private:
 	sf::RectangleShape upgrade_button[1];
 	float upgrade_time;
 	int text_height;
+	sf::RectangleShape bg;
 };
 
 #endif

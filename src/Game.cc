@@ -20,7 +20,7 @@
 #include <iomanip>
 #include <cmath>
 
-Game::Game() : State(), time_alive{}, running{true}, game_over{false}, game_text{}, elements{}, xp_bar{}, upgrade_state{false}, upgrade_time{0}
+Game::Game() : State(), time_alive{}, running{true}, game_over{false}, game_text{}, elements{}, xp_bar{}, upgrade_state{false}, upgrade_time{0}, bg(sf::Vector2f(INT_SETTINGS["window_width"], INT_SETTINGS["window_height"]))
 {
 	// Draw Background
 	background.setTexture(TextureManager::load(STRING_SETTINGS["game_bg"]));
@@ -454,7 +454,6 @@ void Game::render(sf::RenderWindow & window)
 	// If we have paused
 	if (!running && !game_over && !upgrade_state)
 	{
-		sf::RectangleShape bg(sf::Vector2f(INT_SETTINGS["window_width"], INT_SETTINGS["window_height"]));
 		bg.setFillColor(sf::Color(0, 0, 0, 100));
 		window.draw(bg);
 		window.draw(game_text);
@@ -463,7 +462,6 @@ void Game::render(sf::RenderWindow & window)
 	// If in upgrade state
 	if(running && !game_over && upgrade_state)
 	{
-		sf::RectangleShape bg(sf::Vector2f(INT_SETTINGS["window_width"], INT_SETTINGS["window_height"]));
 		bg.setFillColor(sf::Color(0, 255, 0, 100));
 		window.draw(bg);
 		for (sf::Text upgrade_t : upgrade_text)
@@ -480,7 +478,6 @@ void Game::render(sf::RenderWindow & window)
 	// If we have lost
 	else if (game_over)
 	{
-		sf::RectangleShape bg(sf::Vector2f(INT_SETTINGS["window_width"], INT_SETTINGS["window_height"]));
 		bg.setFillColor(sf::Color(255, 0, 0, 150));
 		window.draw(bg);
 
