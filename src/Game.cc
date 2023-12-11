@@ -54,6 +54,12 @@ Game::Game() : State(), time_alive{}, running{true}, game_over{false}, game_text
 	game_music.setLoop(true);
 	game_music.play();
 
+	//XP bar
+	int outline_thickness{10};
+	add_button(xp_bar[0], sf::Vector2f(INT_SETTINGS["window_width"]-outline_thickness*2, 50), "top", sf::Vector2f(INT_SETTINGS["window_width"] / 2, outline_thickness), sf::Color::Yellow, outline_thickness);
+	// XP text
+	setup_text(game_font, xp_text, sf::Color(0, 50, 255), "LV 0", 40);
+
 	// Setup texts
 	// Pause text
 	setup_text(game_font, game_text, sf::Color::Yellow, "Paused, escape to continue!", 50);
@@ -62,12 +68,7 @@ Game::Game() : State(), time_alive{}, running{true}, game_over{false}, game_text
 	// Time text
 	setup_text(game_font, time_text, sf::Color(0, 255, 50), "0.01s", 50);
 
-	// XP text
-	setup_text(game_font, xp_text, sf::Color(0, 50, 255), "XP: 0", 50);
 
-	//XP bar
-	sf::FloatRect text_rect{time_text.getGlobalBounds()};
-	add_button(xp_bar[0], sf::Vector2f(INT_SETTINGS["window_width"], text_rect.height), "top", sf::Vector2f(INT_SETTINGS["window_width"] / 2, text_rect.top + text_rect.height*1.5), sf::Color::Yellow, 10);
 }
 
 Game::~Game()
@@ -300,7 +301,7 @@ void Game::update()
 
 		// Update xp text
 		std::string xp_string = "xp: " + std::to_string(dynamic_cast<Player*>(elements.front())->get_xp());
-		update_text(xp_text, xp_string, "topright", sf::Vector2f(INT_SETTINGS["window_width"], 0));
+		update_text(xp_text, xp_string, "topright", sf::Vector2f(INT_SETTINGS["window_width"] - xp_bar[0].getOutlineThickness()*2, xp_bar[0].getOutlineThickness()));
 
 		game_over = elements.front()->is_removed();
 		if (game_over) {

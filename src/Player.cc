@@ -38,7 +38,11 @@ Player::Player(sf::Vector2f spawn_pos, int health, float speed, int pickup_radiu
     sprite.setTextureRect(textures[0]);
     sf::FloatRect rect = sprite.getLocalBounds();
     sprite.setOrigin(rect.width / 2, rect.height / 2);
-    w_rect = sf::FloatRect(0, 0, INT_SETTINGS["window_width"], INT_SETTINGS["window_height"]);
+   
+    //Use if player should be bound to the whole window
+    //w_rect = sf::FloatRect(0, 0, INT_SETTINGS["window_width"], INT_SETTINGS["window_height"]);
+    //Use if player should be bound to the whole window - the xp bar
+    w_rect = sf::FloatRect(0, 70, INT_SETTINGS["window_width"], INT_SETTINGS["window_height"]-70);
 }
 
 // TODO: Maybe put spawning of new projectiles from Game::handle here instead
