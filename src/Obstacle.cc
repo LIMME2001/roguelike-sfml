@@ -16,11 +16,6 @@ Obstacle::Obstacle(sf::Vector2f spawn_pos) : Static(spawn_pos) {
     rect = sprite.getGlobalBounds();
     sprite.setPosition(rect.width * spawn_pos.x, rect.height * spawn_pos.y);
 
-    sprite.setPosition(x_pos, y_pos);
-
-    //sprite.setScale(0.2f, 0.2f);
-
 
 }//TODO:
-
 // MEMBERFUNCTION(S)
