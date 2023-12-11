@@ -12,11 +12,10 @@ Obstacle::Obstacle(sf::Vector2f spawn_pos) : Static(spawn_pos) {
     sf::FloatRect rect = sprite.getGlobalBounds();
     sprite.setScale(INT_SETTINGS["window_width"] / (32 * rect.width), INT_SETTINGS["window_height"] / (18 * rect.height));
 
-    // Set the position of the obstacle
+     // Set the position of the obstacle
     rect = sprite.getGlobalBounds();
     sprite.setPosition(rect.width * spawn_pos.x, rect.height * spawn_pos.y);
 
-}
     sprite.setPosition(x_pos, y_pos);
 
     //sprite.setScale(0.2f, 0.2f);
