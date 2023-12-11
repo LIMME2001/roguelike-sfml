@@ -71,6 +71,8 @@ Game::Game() : State(), time_alive{}, running{true}, game_over{false}, game_text
 	
 	// XP text
 	setup_text(game_font, xp_text, sf::Color::Yellow, "LV 0", 40);
+	
+	initialize_upgrade_state();
 }
 
 Game::~Game()
@@ -81,6 +83,29 @@ Game::~Game()
 		delete elem;
 	}
 	elements.clear();
+}
+
+void Game::initialize_upgrade_state()
+{
+	std::string chars[9] = {"L", "e", "v", "e", "l", " ", "U", "p", "!"};
+	sf::Text temp_text{};
+	setup_menu_text(game_font, temp_text, sf::Color::Yellow, "Level Up!", INT_SETTINGS["window_height"]/7, "center", sf::Vector2f(INT_SETTINGS["window_width"]/2, INT_SETTINGS["window_width"]/5));
+	sf::FloatRect text_rect{temp_text.getGlobalBounds()};
+	int distance{5};
+
+	setup_menu_text(game_font, upgrade_text[0], sf::Color::Yellow, chars[0], INT_SETTINGS["window_height"]/7, "topleft", sf::Vector2f(text_rect.left, text_rect.top));
+	for (int i = 1; i < 9; i++)
+	{	
+		if(i == 4 || i == 7){distance = 10;}
+		setup_menu_text(game_font, upgrade_text[i], sf::Color::Yellow, chars[i], INT_SETTINGS["window_height"]/7, "topleft", sf::Vector2f(upgrade_text[i-1].getGlobalBounds().left + upgrade_text[i-1].getGlobalBounds().width + distance, upgrade_text[i-1].getGlobalBounds().top));
+		distance = 5;
+	}
+
+	add_button(upgrade_button[0], sf::Vector2f(INT_SETTINGS["window_width"]/1.5f, INT_SETTINGS["window_width"]/12), "top", sf::Vector2f(text_rect.left + text_rect.width / 2.0f, text_rect.top  + text_rect.height*1.3f), sf::Color::Yellow, 10, sf::Color::Transparent);
+	text_rect = upgrade_button[0].getGlobalBounds();
+	setup_menu_text(game_font, upgrade_text[9], sf::Color::Yellow, "WD-40", INT_SETTINGS["window_height"]/30, "topleft", sf::Vector2f(text_rect.left + text_rect.width/7, text_rect.top + 15));
+	setup_menu_text(game_font, upgrade_text[10], sf::Color::Yellow, "Increases the speed of the player.", INT_SETTINGS["window_height"]/30, "topleft", sf::Vector2f(text_rect.left + 15, text_rect.top + text_rect.height/2));
+	
 }
 
 // Reads file with obstacles and adds them to the game
@@ -428,7 +453,14 @@ void Game::render(sf::RenderWindow & window)
 		sf::RectangleShape bg(sf::Vector2f(INT_SETTINGS["window_width"], INT_SETTINGS["window_height"]));
 		bg.setFillColor(sf::Color(0, 255, 0, 100));
 		window.draw(bg);
-		window.draw(game_text);
+		for (sf::Text upgrade_t : upgrade_text)
+		{
+			window.draw(upgrade_t);
+		}
+		for (sf::RectangleShape upgrade_b : upgrade_button)
+		{
+			window.draw(upgrade_b);
+		}
 	}
 	
 
