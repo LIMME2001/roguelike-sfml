@@ -40,9 +40,9 @@ Player::Player(sf::Vector2f spawn_pos, int health, float speed, int pickup_radiu
     sprite.setOrigin(rect.width / 2, rect.height / 2);
    
     //Use if player should be bound to the whole window
-    //w_rect = sf::FloatRect(0, 0, INT_SETTINGS["window_width"], INT_SETTINGS["window_height"]);
+    w_rect = sf::FloatRect(0, 0, INT_SETTINGS["window_width"], INT_SETTINGS["window_height"]);
     //Use if player should be bound to the whole window - the xp bar
-    w_rect = sf::FloatRect(0, 70, INT_SETTINGS["window_width"], INT_SETTINGS["window_height"]-70);
+    //w_rect = sf::FloatRect(0, 70, INT_SETTINGS["window_width"], INT_SETTINGS["window_height"]-70);
 }
 
 // TODO: Maybe put spawning of new projectiles from Game::handle here instead
@@ -137,7 +137,7 @@ void Player::upgrade_speed()
 
 int Player::get_player_level()
 {
-    if (get_xp() == 5 * current_level) {
+    if (get_xp() == 5*current_level*current_level) {
         current_level += 1;
     }
 
