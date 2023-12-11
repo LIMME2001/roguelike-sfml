@@ -18,8 +18,9 @@
 #include <fstream>
 #include <sstream>
 #include <iomanip>
+#include <cmath>
 
-Game::Game() : State(), time_alive{}, running{true}, game_over{false}, game_text{}, elements{}, xp_bar{}, upgrade_state{false}
+Game::Game() : State(), time_alive{}, running{true}, game_over{false}, game_text{}, elements{}, xp_bar{}, upgrade_state{false}, upgrade_time{0}
 {
 	// Draw Background
 	background.setTexture(TextureManager::load(STRING_SETTINGS["game_bg"]));
@@ -89,7 +90,7 @@ void Game::initialize_upgrade_state()
 {
 	std::string chars[9] = {"L", "e", "v", "e", "l", " ", "U", "p", "!"};
 	sf::Text temp_text{};
-	setup_menu_text(game_font, temp_text, sf::Color::Yellow, "Level Up!", INT_SETTINGS["window_height"]/7, "center", sf::Vector2f(INT_SETTINGS["window_width"]/2, INT_SETTINGS["window_width"]/5));
+	setup_menu_text(game_font, temp_text, sf::Color::Yellow, "Level Up!", INT_SETTINGS["window_height"]/7, "center", sf::Vector2f(INT_SETTINGS["window_width"]/2, INT_SETTINGS["window_height"]/5));
 	sf::FloatRect text_rect{temp_text.getGlobalBounds()};
 	int distance{5};
 
@@ -101,11 +102,12 @@ void Game::initialize_upgrade_state()
 		distance = 5;
 	}
 
-	add_button(upgrade_button[0], sf::Vector2f(INT_SETTINGS["window_width"]/1.5f, INT_SETTINGS["window_width"]/12), "top", sf::Vector2f(text_rect.left + text_rect.width / 2.0f, text_rect.top  + text_rect.height*1.3f), sf::Color::Yellow, 10, sf::Color::Transparent);
+	add_button(upgrade_button[0], sf::Vector2f(INT_SETTINGS["window_width"]/1.5f, INT_SETTINGS["window_width"]/12), "top", sf::Vector2f(text_rect.left + text_rect.width / 2.0f, text_rect.top  + text_rect.height+80), sf::Color::Yellow, 10, sf::Color::Transparent);
 	text_rect = upgrade_button[0].getGlobalBounds();
 	setup_menu_text(game_font, upgrade_text[9], sf::Color::Yellow, "WD-40", INT_SETTINGS["window_height"]/30, "topleft", sf::Vector2f(text_rect.left + text_rect.width/7, text_rect.top + 15));
 	setup_menu_text(game_font, upgrade_text[10], sf::Color::Yellow, "Increases the speed of the player.", INT_SETTINGS["window_height"]/30, "topleft", sf::Vector2f(text_rect.left + 15, text_rect.top + text_rect.height/2));
 	
+	text_height = upgrade_text[0].getGlobalBounds().top;
 }
 
 // Reads file with obstacles and adds them to the game
@@ -268,7 +270,7 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 		// Escape pressed
 		if (event.key.code == sf::Keyboard::E)
 		{
-			upgrade_state = false;
+			upgrade_state = !upgrade_state ;
 			game_music.setVolume(100);
 			gametime.restart();
 		}
@@ -416,6 +418,17 @@ void Game::update()
 				++i;
 			}
 		}
+	}
+	if (upgrade_state)
+	{
+		//update upgrade text
+		sf::FloatRect text_rect{};
+		for (int i = 0; i < 9; i++)
+		{	
+			text_rect = upgrade_text[i].getGlobalBounds();
+			upgrade_text[i].setPosition(text_rect.left, text_height + 60*std::sin(upgrade_time + i*15*3.14159/180));
+		}
+		upgrade_time += 0.05;
 	}
 }
 

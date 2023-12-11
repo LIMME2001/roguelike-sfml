@@ -43,6 +43,8 @@ private:
 	bool upgrade_state;
 	sf::Text upgrade_text[11];
 	sf::RectangleShape upgrade_button[1];
+	float upgrade_time;
+	int text_height;
 };
 
 #endif
