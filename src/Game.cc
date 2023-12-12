@@ -27,6 +27,7 @@ Game::Game() : State(), time_alive{}, running{true}, game_over{false}, game_text
 {
 	// Set background texture
 	background.setTexture(TextureManager::load(STRING_SETTINGS["game_bg"]));
+	background.setScale(INT_SETTINGS["window_width"] / background.getLocalBounds().width, INT_SETTINGS["window_height"] / background.getLocalBounds().height);
 
 	// Spawn player
 	elements.push_back(new Player(sf::Vector2f(INT_SETTINGS["window_width"] / 2, INT_SETTINGS["window_height"] / 2), INT_SETTINGS["player_health"], FLOAT_SETTINGS["player_speed"], INT_SETTINGS["player_pickup_radius"]));
@@ -111,24 +112,24 @@ void Game::initialize_upgrade_state()
 	upgrade_icon[0].setTexture(TextureManager::load("resources/images/WD40.png"));
 	upgrade_icon[1].setTexture(TextureManager::load("resources/images/magnet.png"));
 	upgrade_icon[2].setTexture(TextureManager::load("resources/images/firstaid.png"));
-	upgrade_icon[3].setTexture(TextureManager::load("resources/images/firstaid.png"));
-	upgrade_icon[4].setTexture(TextureManager::load("resources/images/firstaid.png"));
-	upgrade_icon[5].setTexture(TextureManager::load("resources/images/firstaid.png"));
+	upgrade_icon[3].setTexture(TextureManager::load("resources/images/moreguns.png"));
+	upgrade_icon[4].setTexture(TextureManager::load("resources/images/fasterbullets.png"));
+	upgrade_icon[5].setTexture(TextureManager::load("resources/images/rapidfire.png"));
 
-	for(int i = 0; i < 3; i++)
+	for(int i = 0; i < number_of_upgrades; i++)
 	{
 		upgrade_icon[i].setOrigin(0,0);
 		text_rect = upgrade_button[i].getGlobalBounds();
 		upgrade_icon[i].setScale((text_rect.height-40) / upgrade_icon[i].getLocalBounds().width, (text_rect.height-40) / upgrade_icon[i].getLocalBounds().width);
-		upgrade_icon[i].setPosition(text_rect.left+20,text_rect.top+20);
+		upgrade_icon[i].setPosition(INT_SETTINGS["window_width"]*2, INT_SETTINGS["window_height"]*2);
 	}
 
-	upgrades[0] = {"WD-40", "Increases the speed of the player.", 0, 0, 0};
-	upgrades[1]	= {"Magnet", "Increases XP pick-up radius.", 1, 0, 1};
+	upgrades[0] = {"WD-40", "Increase the speed of the player.", 0, 0, 0};
+	upgrades[1]	= {"Magnet", "Increase XP pick-up radius.", 1, 0, 1};
 	upgrades[2]	= {"First Aid", "Get one heart back.", 2, 0, 2};
-	upgrades[3]	= {"More Guns", "Shoot one more shot", 3, 0, -1};
-	upgrades[4]	= {"Faster Bullets", "Go cray cray", 4, 0, -1};
-	upgrades[5]	= {"Rapid Fire Shooting", "EVEN MORE cray cray", 5, 0, -1};
+	upgrades[3]	= {"More Guns", "Add one more bullet to every pull of the trigger", 3, 0, -1};
+	upgrades[4]	= {"Faster Bullets", "Increase the bullet speed", 4, 0, -1};
+	upgrades[5]	= {"Rapid Fire", "Increase the fire rate", 5, 0, -1};
 }
 
 // Reads file with obstacles and adds them to the game
@@ -368,7 +369,7 @@ void Game::get_upgrade(int button_i)
 				reset_after_upgrade();
 				upgrades[i].amount += 1;
 			}
-			else if(upgrades[i].name == "Rapid Fire Shooting")
+			else if(upgrades[i].name == "Rapid Fire")
 			{
 				static_cast<Player*>(elements.front()) -> upgrade_attack_speed();
 				reset_after_upgrade();
@@ -379,11 +380,12 @@ void Game::get_upgrade(int button_i)
 }
 
 void Game::update_upgrade_buttons()
-{	
+{		
 	int index_array[number_of_upgrades];
 
 	for(int i{0}; i < number_of_upgrades; ++i)
 	{
+		upgrade_icon[i].setPosition(INT_SETTINGS["window_width"]*2, INT_SETTINGS["window_height"]*2);
 		upgrades[i].button_index = -1;
 		index_array[i] = i;
 	}
