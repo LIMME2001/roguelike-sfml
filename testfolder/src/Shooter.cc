@@ -1,0 +1,68 @@
+#include "Shooter.h"
+
+#include "Projectile.h"
+#include "TextureManager.h"
+#include "Obstacle.h"
+#include "Player.h"
+#include "Element.h"
+#include "SoundManager.h"
+#include <cmath>
+#include <iostream>
+
+#include <SFML/System/Time.hpp>
+
+using namespace std;
+
+Shooter::Shooter(sf::Vector2f spawn_pos, int HPspawn, float speed, int move_radius, Element* temp_player_pointer) : Enemy(spawn_pos, HPspawn, speed, temp_player_pointer), move_radius{move_radius}
+{
+    sprite.setTexture(TextureManager::load("resources/images/blueshuttlenoweps.png"));
+    sf::FloatRect rect = sprite.getGlobalBounds();
+    sprite.setOrigin(rect.width / 2, rect.height / 2);
+    index = 2;
+
+    sprite.setScale(0.5f, 0.5f);
+}
+
+void Shooter::update()
+{   
+    rotate_towards_player();
+    if (check_distance()) {
+        move(dir);
+    }
+}
+
+int Shooter::get_move_radius()
+{
+    return move_radius;
+}
+
+
+bool Shooter::check_distance() //pythagoras sats
+{
+    sf::Vector2f shooter_coords = get_pos();
+    sf::Vector2f player_coords = player_pointer->get_pos();
+    float dx = shooter_coords.x - player_coords.x;
+    float dy = shooter_coords.y - player_coords.y;
+    float distance = std::sqrt(dx * dx + dy * dy);
+    if (distance > get_move_radius()) {
+        return true;
+    }
+    else {
+        return false;
+    }
+}
+
+// shoot_projectile checks if Shooter should shoot, projectile is spawnd in game.cc
+
+bool Shooter::shoot_projectile() {
+
+    sf::Time seconds = time_alive.getElapsedTime();
+
+    if ( seconds.asSeconds() >= 2 ) {
+        sf::Time elapsed { time_alive.restart() };
+        return true;
+    }
+
+    return false;
+    
+}

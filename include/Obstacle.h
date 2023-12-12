@@ -5,20 +5,17 @@
 // =============
 #include <SFML/Graphics.hpp>
 
-class Obstacle : private Static {
+class Obstacle : public Static {
 
 public:
 
     // CONSTRUCTOR(S)
-    Obstacle(float width, float height);
+    Obstacle(sf::Vector2f spawn_pos = sf::Vector2f(0, 0));
     ~Obstacle() = default;
 
     // MEMBERFUNCTION(S)
 
 private:
-
-    float width;
-    float height;
 
 };
 

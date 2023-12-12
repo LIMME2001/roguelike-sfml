@@ -4,7 +4,11 @@
 #include <SFML/Graphics.hpp>
 #include <string>
 #include <map>
-
+/*
+Kod hämtad från TDDC76 Fö8.
+Länk: https://gitlab.liu.se/chrho44/tddc76-sfml
+Hanterar lagring av sfml::Texture som används för instansernas sprites.
+*/
 class TextureManager
 {
 	static std::map<std::string, sf::Texture> resources;

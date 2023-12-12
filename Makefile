@@ -15,63 +15,23 @@ OBJDIR := objdir
 CCC = g++
 
 # Compiling flags
-CCFLAGS=-std=c++17 -Wall -Wextra
-LDFLAGS=-lsfml-window -lsfml-graphics -lsfml-system
+CCFLAGS=-std=c++17 -Wall -Wextra -Wno-unused-parameter
+LDFLAGS=-lsfml-window -lsfml-graphics -lsfml-system -lsfml-audio
 
 # Object modules
-OBJECTS =  $(OBJDIR)/Dynamic.o  $(OBJDIR)/Game.o  $(OBJDIR)/main.o  \
-$(OBJDIR)/Menu.o $(OBJDIR)/Player.o $(OBJDIR)/State.o $(OBJDIR)/Projectile.o \
-$(OBJDIR)/Element.o $(OBJDIR)/Xp.o $(OBJDIR)/Runner.o $(OBJDIR)/Shooter.o $(OBJDIR)/TextureManager.o \
-$(OBJDIR)/Static.o $(OBJDIR)/Obstacle.o
+OBJECTS := $(patsubst $(SRC)/%.cc,$(OBJDIR)/%.o,$(wildcard $(SRC)/*))
 
-# Main objetice - created with 'make' or 'make main'.
-game: $(OBJECTS) Makefile 
+.PHONY: game clean zap
+
+# Link the objectfiles to create game.
+game: $(OBJECTS) 
 	$(CCC) -I$(IDIR) $(CCFLAGS) -o game $(OBJECTS) $(LDFLAGS)
 
-# Part objectives
-$(OBJDIR)/Runner.o:  $(SRC)/Runner.cc dir
-	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/Runner.cc -o $(OBJDIR)/Runner.o
+# Create objectfiles
+$(OBJDIR)/%.o: $(SRC)/%.cc | dir
+	$(CCC) -I$(IDIR) $(CCFLAGS) -c $< -o $@
 
-$(OBJDIR)/Shooter.o:  $(SRC)/Shooter.cc dir
-	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/Shooter.cc -o $(OBJDIR)/Shooter.o
-
-$(OBJDIR)/Xp.o:  $(SRC)/Xp.cc dir
-	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/Xp.cc -o $(OBJDIR)/Xp.o
-
-$(OBJDIR)/Dynamic.o:  $(SRC)/Dynamic.cc dir
-	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/Dynamic.cc -o $(OBJDIR)/Dynamic.o
-
-$(OBJDIR)/Game.o:  $(SRC)/Game.cc dir
-	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/Game.cc -o $(OBJDIR)/Game.o
-
-$(OBJDIR)/main.o:  $(SRC)/main.cc dir
-	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/main.cc -o $(OBJDIR)/main.o
-
-$(OBJDIR)/Menu.o:  $(SRC)/Menu.cc dir
-	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/Menu.cc -o $(OBJDIR)/Menu.o
-
-$(OBJDIR)/Element.o:  $(SRC)/Element.cc dir
-	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/Element.cc -o $(OBJDIR)/Element.o
-
-$(OBJDIR)/Player.o:  $(SRC)/Player.cc dir
-	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/Player.cc -o $(OBJDIR)/Player.o
-
-$(OBJDIR)/State.o:  $(SRC)/State.cc dir
-	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/State.cc -o $(OBJDIR)/State.o
-
-$(OBJDIR)/Projectile.o:  $(SRC)/Projectile.cc dir
-	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/Projectile.cc -o $(OBJDIR)/Projectile.o
-
-$(OBJDIR)/TextureManager.o:  $(SRC)/TextureManager.cc dir
-	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/TextureManager.cc -o $(OBJDIR)/TextureManager.o
-
-$(OBJDIR)/Static.o:  $(SRC)/Static.cc dir
-	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/Static.cc -o $(OBJDIR)/Static.o
-
-$(OBJDIR)/Obstacle.o:  $(SRC)/Obstacle.cc dir
-	$(CCC) -I$(IDIR) $(CCFLAGS) -c $(SRC)/Obstacle.cc -o $(OBJDIR)/Obstacle.o
-
-
+# Create directory for objects
 dir:
 	@mkdir -p $(OBJDIR)
 

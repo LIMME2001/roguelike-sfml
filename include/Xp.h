@@ -1,12 +1,19 @@
 #ifndef XP_H
 #define XP_H
 
-class Xp {
-public:
-    Xp(/* parametrer*/);
-    void move_to_player (/*parametrar*/);
-    bool check_colloision (/*parametrar*/);
-    void grow_XP (/*parametrar*/);
-};
+#include "Player.h"
 
+class XP : public Dynamic {
+
+public:
+    XP(sf::Vector2f spawn_pos = sf::Vector2f(0, 0), int hp = 1, float speed = 1.0f, int xp_value = 1);
+
+    int get_xp_value() const;
+
+    void update();
+    void collision(Element* const other) override;
+
+private:
+    int XP_value;
+};
 #endif

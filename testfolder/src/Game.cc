@@ -1,0 +1,315 @@
+#include <SFML/Graphics.hpp>
+#include <vector>
+#include <random>
+#include <iostream>
+#include "Game.h"
+#include "Menu.h"
+#include "Element.h"
+#include "Player.h"
+#include "Runner.h"
+#include "Shooter.h"
+#include "Obstacle.h"
+#include "Projectile.h"
+#include "Settings.h"
+#include "Xp.h"
+#include "SoundManager.h"
+#include "TextureManager.h"
+#include <SFML/Audio.hpp>
+#include <fstream>
+#include <sstream>
+#include <iomanip>
+
+Game::Game() : State(), running{true}, game_over{false}, game_text{}, elements{}
+{
+	// Draw Background
+	background.setTexture(TextureManager::load("resources/images/moon.png"));
+
+	// Spawn player
+	elements.push_back(new Player(sf::Vector2f(INT_SETTINGS["window_width"]/2, INT_SETTINGS["window_height"]/2), INT_SETTINGS["player_health"], FLOAT_SETTINGS["player_speed"], INT_SETTINGS["player_pickup_radius"]));
+
+	// Spawn obstacles from file
+	std::vector<std::string> row;
+	std::string line, word;
+	std::fstream file ("savefile/input/inputfile.csv"); // Read as "object","x-pos","y-pos"
+	while (getline(file, line))
+	{
+		row.clear();
+		std::stringstream str(line);
+
+		while (getline(str, word, ','))
+			row.push_back(word);
+		if (row[0] == "obstacle")
+		{
+			elements.push_back(new Obstacle(sf::Vector2f(stoi(row[1]), stoi(row[2]))));
+		}
+	}
+
+	// Load sounds
+	SoundManager::load("resources/music/oof2.ogg");
+	SoundManager::load("resources/music/xp2.ogg");
+	SoundManager::load("resources/music/gunshot2.ogg");
+	SoundManager::load("resources/music/gameover2.ogg");
+	// Load and play music
+	game_music.openFromFile("resources/music/GameMusic.ogg");
+	game_music.setLoop(true);
+	game_music.play();
+
+	// Setup texts
+	// Pause text
+	setup_text(game_font, game_text, sf::Color::Yellow, "Paused, escape to continue!", 50);
+	update_text(game_text, game_text.getString(), "center", sf::Vector2f(INT_SETTINGS["window_width"]/2, INT_SETTINGS["window_height"]/2));
+	
+	// Time text
+	setup_text(game_font, time_text, sf::Color(0, 255, 50), "0.01s", 50);
+	
+	// XP text
+	setup_text(game_font, xp_text, sf::Color(0, 50, 255), "XP: 0", 50);
+}
+
+Game::~Game()
+{
+	game_music.stop();
+	for (Element* elem : elements)
+	{
+		delete elem;
+	}
+	elements.clear();
+}
+
+bool Game::check_spawn_enemy()
+{
+	// Needs balancing
+	int seconds;
+	seconds = time.getElapsedTime().asSeconds();
+	int randomNum = std::rand() % 1000;
+	int chance = randomNum + seconds;
+	if (chance > 1000) return true;
+	else return false;
+}
+
+void Game::spawn_runner(Element* player_pointer) {
+	int side = std::rand() / (( RAND_MAX + 1u ) / 4 ); // Random side 0-3	
+	Element* temp_runner;
+	
+	int enemy_hp = INT_SETTINGS["runner_hp"];
+	float enemy_speed = FLOAT_SETTINGS["runner_speed"];
+
+	float rand_x_pos = rand()%INT_SETTINGS["window_width"];
+	float rand_y_pos = rand()%INT_SETTINGS["window_height"];
+
+	if (side == 0)
+	{
+		temp_runner = new Runner(sf::Vector2f(0 - 32, rand_y_pos), enemy_hp, enemy_speed);
+	}
+	else if (side == 1)
+	{
+		temp_runner = new Runner(sf::Vector2f(INT_SETTINGS["window_width"] + 32, rand_y_pos), enemy_hp, enemy_speed);
+	}
+	else if (side == 2)
+	{
+		temp_runner = new Runner(sf::Vector2f(rand_x_pos, 0 - 32), enemy_hp, enemy_speed);
+	}
+	else
+	{
+		temp_runner = new Runner(sf::Vector2f(rand_x_pos, INT_SETTINGS["window_height"] + 32), enemy_hp, enemy_speed);
+	}
+	elements.push_back(temp_runner);
+	temp_runner->player_pointer = player_pointer;
+}
+
+void Game::spawn_shooter(Element* player_pointer) {
+	int side = std::rand() / (( RAND_MAX + 1u ) / 4 ); // Random side 0-3	
+	Element* temp_shooter;
+	
+	int enemy_hp = INT_SETTINGS["shooter_hp"];
+	float enemy_speed = FLOAT_SETTINGS["shooter_speed"];
+	int move_radius = INT_SETTINGS["move_radius"];
+	
+	float rand_x_pos = rand()%INT_SETTINGS["window_width"];
+	float rand_y_pos = rand()%INT_SETTINGS["window_height"];
+
+	if (side == 0)
+	{
+		temp_shooter = new Shooter(sf::Vector2f(0 - 32, rand_y_pos), enemy_hp, enemy_speed, move_radius);
+	}
+	else if (side == 1)
+	{
+		temp_shooter = new Shooter(sf::Vector2f(INT_SETTINGS["window_width"] + 32, rand_y_pos), enemy_hp, enemy_speed, move_radius);
+	}
+	else if (side == 2)
+	{
+		temp_shooter = new Shooter(sf::Vector2f(rand_x_pos, 0 - 32), enemy_hp, enemy_speed, move_radius);
+	}
+	else
+	{
+		temp_shooter = new Shooter(sf::Vector2f(rand_x_pos, INT_SETTINGS["window_height"] + 32), enemy_hp, enemy_speed, move_radius);
+	}
+	elements.push_back(temp_shooter);
+	temp_shooter->player_pointer = player_pointer;
+}
+
+void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWindow& window)
+{
+	// Close window
+	if (event.type == sf::Event::Closed)
+	{
+		removed = true;
+		game_music.stop();
+		window.close();
+	}
+
+	// TODO: Maybe run handle for each element and put this is player's handle?
+	
+	if (running)
+	{
+
+		// Checks if player should be able to shoot. May need balancing.
+		if ( sf::Mouse::isButtonPressed( sf::Mouse::Left )) {
+			if ( static_cast<Player*>(elements.front()) -> shoot_projectile() ) {
+				// Spawn new projectile if conditions met
+				SoundManager::play("resources/music/gunshot2.ogg");
+				elements.push_back(new Projectile(elements.front()->get_pos(), static_cast<sf::Vector2f>(sf::Mouse::getPosition(window)), INT_SETTINGS["proj_hp"], FLOAT_SETTINGS["proj_speed"], true));
+			}
+		}
+	}
+
+	if (event.type == sf::Event::KeyPressed)
+	{
+		// Enter pressed
+		if (event.key.code == sf::Keyboard::Escape)
+		{
+			running = !running;
+			if (running) {game_music.play();}
+			else {game_music.pause();}
+
+			if (game_over)
+			{
+				game_music.stop();
+				removed = true;
+			}
+		}
+	}
+}
+
+void Game::update()
+{
+	if (running && !game_over) {
+		// Spawn enemies
+		if (check_spawn_enemy()) spawn_runner(elements.front());
+		if (check_spawn_enemy()) spawn_shooter(elements.front());
+
+		// Update each element
+		sf::Vector2f player_coords = elements.front()->get_pos();
+		for (Element* element : elements)
+		{
+			//element->set_player_coords(player_coords);
+			element->dir = element->calculate_direction(element->get_pos(), player_coords);
+
+			// Shooter shoot projectile
+			if (element -> get_index() == 2)
+			{
+				if ( static_cast<Shooter*>(element) -> shoot_projectile() )
+				{
+					elements.push_back(new Projectile(element -> get_pos(), player_coords, INT_SETTINGS["proj_hp"], FLOAT_SETTINGS["proj_speed"], false));
+				}
+			}
+
+			element->update();
+		}
+
+		// Handle collisions
+		for (unsigned i{0}; i < elements.size(); ++i)
+		{
+			for (unsigned j{i + 1}; j < elements.size(); ++j)
+			{
+				if (elements.at(i)->collides(elements.at(j)))
+				{
+					elements.at(i)->collision(elements.at(j));
+					elements.at(j)->collision(elements.at(i));
+				}
+			}
+		}
+
+		// Update time text
+		float t = std::ceil(time.getElapsedTime().asSeconds() * 100) / 100;
+		std::stringstream stream;
+		stream << std::fixed << std::setprecision(2) << t;
+		
+		std::string time_string = stream.str() + "s";
+		update_text(time_text, time_string, "top", sf::Vector2f(INT_SETTINGS["window_width"]/2,0));
+
+		// Update xp text
+		std::string xp_string = "xp: " + std::to_string(dynamic_cast<Player*>(elements.front())->get_xp()); 
+		update_text(xp_text, xp_string, "topright", sf::Vector2f(INT_SETTINGS["window_width"],0));
+
+		game_over = elements.front()->is_removed();
+		if (game_over) {
+			game_music.pause();
+			
+			// Save to file
+			std::ofstream savefile;
+			savefile.open ("savefile/score/score.txt");
+			savefile << "Congratulations! Nice Cock!\n" << "You survived for " << t << " seconds!";
+			savefile.close();
+			return;
+		}
+
+		// Remove objects
+		for (unsigned i {0}; i < elements.size();) {
+			if (elements.at(i) -> is_removed()) {
+				if (elements.at(i) -> get_index() == 1 || elements.at(i) -> get_index() == 2)
+				{
+					Element* temp_xp = new XP(elements.at(i)->get_pos(), 1, INT_SETTINGS["xp_speed"], INT_SETTINGS["xp_value"]);
+					elements.push_back(temp_xp);
+					temp_xp->player_pointer = elements.front();
+				}
+				std::swap(elements.at(i), elements.back());
+				delete elements.back();
+				elements.pop_back();
+			}
+			else {
+				++i;
+			}
+		}
+	}
+}
+
+void Game::render(sf::RenderWindow & window)
+{
+	// Clear screen
+	window.clear();
+	window.draw(background);
+
+	// Draw elements
+	for (Element* element : elements)
+	{
+		element->render(window);
+	}
+
+	// Draw time and xp
+	window.draw(time_text);
+	window.draw(xp_text);
+
+	// If we have paused
+	if (!running && !game_over)
+	{
+		sf::RectangleShape bg(sf::Vector2f(INT_SETTINGS["window_width"], INT_SETTINGS["window_height"]));
+		bg.setFillColor(sf::Color(0, 0, 0, 100));
+		window.draw(bg);
+		window.draw(game_text);
+	}
+	// If we have lost
+	else if (game_over)
+	{
+		sf::RectangleShape bg(sf::Vector2f(INT_SETTINGS["window_width"], INT_SETTINGS["window_height"]));
+		bg.setFillColor(sf::Color(255, 0, 0, 150));
+		window.draw(bg);
+		
+		std::string game_over_string = "Game over! Escape to return to menu!";
+		update_text(game_text, game_over_string, "center", sf::Vector2f(INT_SETTINGS["window_width"]/2, INT_SETTINGS["window_height"]/2));
+		window.draw(game_text);
+	}
+
+	// Update the window
+	window.display();
+}

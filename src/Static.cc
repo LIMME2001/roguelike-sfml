@@ -2,9 +2,8 @@
 
 // CONSTRCUTOR(S)
 
-Static::Static() {/*Custom constructor here*/}
+Static::Static(sf::Vector2f spawn_pos) : Element(spawn_pos) {/*Custom constructor here*/}
 
-Static::~Static() {/*Custom Destructor here*/}
-
+Static::~Static() {}
 
 // MEMBERFUNCTION(S)

@@ -6,20 +6,48 @@
 #include <stack>
 #include <vector>
 #include "Element.h"
+#include <SFML/Audio.hpp>
+#include "Player.h"
 
 class Game : public State
 {
 public:
 	Game();
+	~Game();
 	void handle(sf::Event& event, std::stack<State*>& states, sf::RenderWindow& window) override;
-	void update() override;
+	void update(sf::RenderWindow& window) override;
 	void render(sf::RenderWindow& window) override;
-	void spawn_runner();
+
+	void load_new_game();
+	void spawn_runner(Element* player_pointer);
+	void spawn_shooter(Element* player_pointer);
+
+	int getPlayerLevel();
+	bool check_spawn_enemy();
+	void initialize_upgrade_state();
+	void reset_after_upgrade();
+
 private:
-	sf::Font game_font;
+	float time_alive;
+	bool running;
+	bool game_over;
 	sf::Text game_text;
-	sf::Clock time;
+	sf::Text time_text;
+	sf::Text xp_text;
+	sf::Font game_font;
+	sf::Clock gametime;
 	std::vector<Element*> elements;
+	sf::Music game_music;
+	sf::Sprite background;
+	int level;
+	sf::RectangleShape xp_bar[3];
+	bool upgrade_state;
+	sf::Text upgrade_text[15];
+	sf::RectangleShape upgrade_button[3];
+	float upgrade_time;
+	int text_height;
+	sf::RectangleShape bg;
+	sf::Sprite upgrade_icon[3];
 };
 
 #endif

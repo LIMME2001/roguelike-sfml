@@ -1,37 +1,47 @@
 #include "Dynamic.h"
+#include "Player.h"
 #include <cmath>
 #include <SFML/Graphics.hpp>
-
-Dynamic::Dynamic(): Element()
+#include <iostream>
+Dynamic::Dynamic(sf::Vector2f spawn_pos, int hp, float speed): Element(spawn_pos), health {hp}, speed{speed}
 {}
-	//Element(x_pos, y_pos, texture)
-
-
-// Maybe move to Element instead
-
-void Dynamic::update()
-{}//TODO: just a stub
 
 void Dynamic::move(const sf::Vector2f& vel)
 {
-    sprite.move(vel);
-}
-
-void Dynamic::shoot_projectile(const sf::Vector2f& pos, const sf::Vector2f& vel) const
-{
-    
-}//TODO: just a stub, projectiles are shot from Game.cc atm
-
-sf::Vector2f Dynamic::calculate_direction(sf::Vector2f start_pos, sf::Vector2f end_pos) const
-{
-    sf::Vector2f dir{end_pos-start_pos};
-    float length = std::sqrt(std::pow(dir.x,2) + std::pow(dir.y,2));
-    sf::Vector2f norm_dir{dir.x/length, dir.y/length};
-    return norm_dir;
+    sprite.move(vel * speed);
 }
 
 void Dynamic::update_health(int d_hp)
-{}//TODO: just a stub, make it change the health variable
+{
+    sf::Time seconds = damage_clock.getElapsedTime();
+    if ( seconds.asSeconds() >= damage_frequency ) {        // damage_frequenzy unique for every entity
+        
+        // Update health if conditions met
+        health += d_hp;
+
+        // Update damage_clock to hinder insta-death
+        sf::Time elapsed { damage_clock.restart() };
+    
+    }
+}
 
 int Dynamic::get_health() const
-{}//TODO: just a stub, make it increase health
+{
+    return health;
+}
+
+bool Dynamic::check_distance() //pythagoras sats
+{
+    sf::Vector2f xp_coords = get_pos();
+    sf::Vector2f player_coords = player_pointer->get_pos();
+    int pickup_radius = static_cast<Player*>(player_pointer)->get_pickup_radius();
+    float dx = xp_coords.x - player_coords.x;
+    float dy = xp_coords.y - player_coords.y;
+    float distance = std::sqrt(dx * dx + dy * dy);
+    if (distance < pickup_radius) {
+        return true;
+    }
+    else {
+        return false;
+    }
+}

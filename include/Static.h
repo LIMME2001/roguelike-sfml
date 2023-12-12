@@ -7,8 +7,9 @@
 class Static : public Element {
 public:
 
+
     // CONSTRCUTOR(S)
-    Static();
+    Static(sf::Vector2f spawn_pos);
     ~Static();
 
     // MEMBERFUNCTION(S)

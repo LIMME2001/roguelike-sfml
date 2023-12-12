@@ -7,17 +7,19 @@
 class Dynamic : public Element
 {
 public:
-	Dynamic();
-	void update() override; 
-protected:
-	int speed;
-	int health;
-
-	void move(const sf::Vector2f& vel);
-	void shoot_projectile(const sf::Vector2f& pos, const sf::Vector2f& vel) const;
-	sf::Vector2f calculate_direction(sf::Vector2f start_pos, sf::Vector2f end_pos) const;
+	Dynamic(sf::Vector2f spawn_pos, int hp, float speed);
 	void update_health(int d_hp);
 	int get_health() const;
+protected:
+	int health;
+	float speed;
+
+	sf::Clock damage_clock; // Makes sure entity can't take damage every frame
+	float damage_frequency;
+
+	void move(const sf::Vector2f& vel);
+
+	virtual bool check_distance();
 };
 
 #endif

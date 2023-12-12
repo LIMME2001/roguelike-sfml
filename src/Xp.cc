@@ -1,21 +1,46 @@
 #include "Xp.h"
+#include "TextureManager.h"
+#include "SoundManager.h"
+#include "Player.h"
+#include "Element.h"
+#include "Settings.h"
 
-Xp::Xp(/* parametrer*/) {
-    //implementation av konstruktor
+#include <cmath>
+#include <iostream>
+
+
+using namespace std;
+
+XP::XP(sf::Vector2f spawn_pos, int hp, float speed, int xp_value) : Dynamic(spawn_pos, hp, speed), XP_value (xp_value) {
+    sprite.setTexture(TextureManager::load(STRING_SETTINGS["xp_image"]));
+    sprite.setScale(1.5, 1.5);
+
+    // Set damage frequency (so it dies instantly)
+    damage_frequency = 0;
+};
+
+int XP::get_xp_value() const
+{
+    return XP_value;
 }
 
-void Xp::move_to_player (/*parametrar*/) {
-
-    //implementation av rörelsefunktionen
+void XP::update() {
+    if (check_distance()) {
+        move(dir);
+    }
 }
 
-bool Xp::check_colloision (/*parametrar*/) {
+void XP::collision(Element* const other) {
 
-    //implementation av kollision
-    //returnera 'true' om kollision sker
-}
+    //XP collide with Player, player get xp
+    if (dynamic_cast<Player*>(other))
+    {
+        update_health(-1);
+    }
 
-void Xp::grow_XP (/*parametrar*/) {
-
-    //implementation av ökning av XP hos spelaren
+    if (get_health() <= 0)
+    {
+        SoundManager::play(STRING_SETTINGS["xp_pick_up_sound"]);
+        removed = true;
+    }
 }
