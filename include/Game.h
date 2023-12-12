@@ -9,6 +9,8 @@
 #include <SFML/Audio.hpp>
 #include "Player.h"
 
+struct Upgrades{std::string name; std::string description; int index; int amount; int button_index;};
+
 class Game : public State
 {
 public:
@@ -26,6 +28,7 @@ public:
 	bool check_spawn_enemy();
 	void initialize_upgrade_state();
 	void reset_after_upgrade();
+	void get_upgrade(int button_i);
 
 private:
 	float time_alive;
@@ -48,6 +51,7 @@ private:
 	int text_height;
 	sf::RectangleShape bg;
 	sf::Sprite upgrade_icon[3];
+	Upgrades upgrades[3];
 };
 
 #endif

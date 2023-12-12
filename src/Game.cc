@@ -116,6 +116,10 @@ void Game::initialize_upgrade_state()
 		upgrade_icon[i].setScale((text_rect.height-40) / upgrade_icon[i].getLocalBounds().width, (text_rect.height-40) / upgrade_icon[i].getLocalBounds().width);
 		upgrade_icon[i].setPosition(text_rect.left+20,text_rect.top+20);
 	}
+
+	upgrades[0] = {"WD-40", "Increases the speed of the player.", 0, 0, 0};
+	upgrades[1]	= {"Magnet", "Increases XP pick-up radius.", 0, 0, 1};
+	upgrades[2]	= {"First Aid", "Get one heart back.", 0, 0, 2};
 }
 
 // Reads file with obstacles and adds them to the game
@@ -224,10 +228,11 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 		level = elements.front()->get_player_level();
 		if(level > 1)
 		{
+			//update_upgrade_buttons();
 			upgrade_state = true;
 			upgrade_time = 0;
 			game_music.setVolume(30);
-			bg.setFillColor(sf::Color(0, 0, 0, 20));
+			bg.setFillColor(sf::Color(0, 0, 0, 30));
 			SoundManager::play(STRING_SETTINGS["level_up_sound"]);
 		}
 	}
@@ -239,24 +244,17 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 		{
 			sf::Vector2f mouse_pos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(window));
 
-			
 			if (upgrade_button[0].getGlobalBounds().contains(mouse_pos))
 			{
-				static_cast<Player*>(elements.front()) -> upgrade_speed();
-				reset_after_upgrade();
+				get_upgrade(0);
 			}
 			if (upgrade_button[1].getGlobalBounds().contains(mouse_pos))
 			{
-				static_cast<Player*>(elements.front()) -> upgrade_pickup_radius();
-				reset_after_upgrade();
+				get_upgrade(1);
 			}
 			if (upgrade_button[2].getGlobalBounds().contains(mouse_pos))
 			{	
-				if(static_cast<Player*>(elements.front()) -> get_health() < 3)
-				{	
-					static_cast<Player*>(elements.front()) ->update_health(1);
-					reset_after_upgrade();
-				}
+				get_upgrade(2);
 			}
 		}
 	}
@@ -293,6 +291,45 @@ void Game::reset_after_upgrade()
 	game_music.setVolume(100);
 	gametime.restart();
 }
+
+void Game::get_upgrade(int button_i)
+{
+	for(int i{0}; i < 3; i++)
+	{
+		if(upgrades[i].button_index == button_i)
+		{
+			if(upgrades[i].name == "WD-40")
+			{
+				static_cast<Player*>(elements.front()) -> upgrade_speed();
+				reset_after_upgrade();
+				upgrades[i].amount += 1;
+			}
+			else if(upgrades[i].name == "Magnet")
+			{
+				static_cast<Player*>(elements.front()) -> upgrade_speed();
+				reset_after_upgrade();
+				upgrades[i].amount += 1;
+			}
+			else if(upgrades[i].name == "First Aid")
+			{
+				if(static_cast<Player*>(elements.front()) -> get_health() < 3)
+				{	
+					static_cast<Player*>(elements.front()) ->update_health(1);
+					reset_after_upgrade();
+					upgrades[i].amount += 1;
+				}
+			}
+			
+		}
+	}
+}
+
+// void Game::update_upgrade_buttons()
+// {
+
+
+
+// }
 
 void Game::update(sf::RenderWindow& window)
 {
