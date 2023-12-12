@@ -101,5 +101,9 @@ void Enemy::rotate_towards_player() {
     float dy = player_coords.y - enemy_coords.y;
     float angle = std::atan2(dy, dx) * 180 / M_PI;
 
+    sf::Vector2f inverted_scale{sprite_scale.x, -1*sprite_scale.y};
+
+    if (angle < 90 && angle > -90) sprite.setScale(sprite_scale);
+    else sprite.setScale(inverted_scale);
     sprite.setRotation(angle);
 }

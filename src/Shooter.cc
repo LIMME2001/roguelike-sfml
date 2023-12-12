@@ -21,6 +21,7 @@ Shooter::Shooter(sf::Vector2f spawn_pos, int HPspawn, float speed, int move_radi
 
     // Scale shoter so max(width,height) is runner_size. Keeps image aspect ratio
     float scale_factor = std::min(INT_SETTINGS["shooter_size"] / original_rect.width, INT_SETTINGS["shooter_size"] / original_rect.height);
+    sprite_scale = sf::Vector2f(scale_factor, scale_factor);
     sprite.setScale(scale_factor, scale_factor);
     sprite.setOrigin(original_rect.width / 2.0f, original_rect.height / 2.0f);
 
