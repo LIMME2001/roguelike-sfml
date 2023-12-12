@@ -260,6 +260,7 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 	//Upgrade
 	if(upgrade_state && upgrade_time > 1.5)
 	{
+		
 		if (event.type == sf::Event::MouseButtonPressed)
 		{
 			sf::Vector2f mouse_pos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(window));
@@ -336,23 +337,25 @@ void Game::update(sf::RenderWindow& window)
 				SoundManager::play(STRING_SETTINGS["gunshot_sound"]);
 				sf::Vector2f mouse_vector = static_cast<sf::Vector2f>(sf::Mouse::getPosition(window));
 				
+				float projectile_speed = static_cast<Player*>(elements.front()) -> get_projectile_speed();
+
 				if ( static_cast<Player*>(elements.front()) -> get_projectile_state() == 2 ) {
 					sf::Vector2f double_vector1 = sf::Vector2f(mouse_vector.x+ 15, mouse_vector.y + 15);
 					sf::Vector2f double_vector2 = sf::Vector2f(mouse_vector.x- 15, mouse_vector.y - 15); 
-					elements.push_back(new Projectile(elements.front()->get_pos(), double_vector1, INT_SETTINGS["proj_hp"], FLOAT_SETTINGS["proj_speed"], true));
-					elements.push_back(new Projectile(elements.front()->get_pos(), double_vector2, INT_SETTINGS["proj_hp"], FLOAT_SETTINGS["proj_speed"], true));
+					elements.push_back(new Projectile(elements.front()->get_pos(), double_vector1, INT_SETTINGS["proj_hp"], projectile_speed, true));
+					elements.push_back(new Projectile(elements.front()->get_pos(), double_vector2, INT_SETTINGS["proj_hp"], projectile_speed, true));
 				}
 				if ( static_cast<Player*>(elements.front()) -> get_projectile_state() == 3 ) {
 					sf::Vector2f double_vector1 = sf::Vector2f(mouse_vector.x+ 15, mouse_vector.y + 15);
 					sf::Vector2f double_vector2 = sf::Vector2f(mouse_vector.x- 15, mouse_vector.y - 15); 
-					elements.push_back(new Projectile(elements.front()->get_pos(), double_vector1, INT_SETTINGS["proj_hp"], FLOAT_SETTINGS["proj_speed"], true));
-					elements.push_back(new Projectile(elements.front()->get_pos(), double_vector2, INT_SETTINGS["proj_hp"], FLOAT_SETTINGS["proj_speed"], true));
-					elements.push_back(new Projectile(elements.front()->get_pos(), mouse_vector, INT_SETTINGS["proj_hp"], FLOAT_SETTINGS["proj_speed"], true));
+					elements.push_back(new Projectile(elements.front()->get_pos(), double_vector1, INT_SETTINGS["proj_hp"], projectile_speed, true));
+					elements.push_back(new Projectile(elements.front()->get_pos(), double_vector2, INT_SETTINGS["proj_hp"], projectile_speed, true));
+					elements.push_back(new Projectile(elements.front()->get_pos(), mouse_vector, INT_SETTINGS["proj_hp"], projectile_speed, true));
 
 				}
 
 				else {
-					elements.push_back(new Projectile(elements.front()->get_pos(), mouse_vector, INT_SETTINGS["proj_hp"], FLOAT_SETTINGS["proj_speed"], true));
+					elements.push_back(new Projectile(elements.front()->get_pos(), mouse_vector, INT_SETTINGS["proj_hp"], projectile_speed, true));
 				}
 			
 // Fixa så det är en int istället
