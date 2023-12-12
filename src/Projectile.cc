@@ -31,6 +31,9 @@ Projectile::Projectile(sf::Vector2f start, sf::Vector2f end, int hp, float speed
     // Set damage frequency (so that it insta-dies)
     damage_frequency = FLOAT_SETTINGS["projectile_damage_frequency"];
 
+    // Index for projectile to allow for explosion, is used in game.cc
+    index = 10;
+
     // Screen size
     width = INT_SETTINGS["window_width"];
     height = INT_SETTINGS["window_height"];
