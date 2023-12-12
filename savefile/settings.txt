@@ -29,7 +29,7 @@ string,heart_image,resources/images/heart/heart1.png
 int,runner_hp,1
 int,runner_size,48
 float,runner_speed,1
-string,runner_image,resources/images/runner/runner2.png
+string,runner_image,resources/images/runner/runner1.png
 
 # Shooter variables
 int,shooter_hp,1
