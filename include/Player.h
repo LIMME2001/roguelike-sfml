@@ -14,17 +14,22 @@ public:
     void handle(); // oklart
     void update(); // oklart
     void increase_xp(int d_xp);
-    int get_xp() const;
     void collision(Element* const other) override;
-    int get_pickup_radius() const;
     void render(sf::RenderWindow& window) override;
     void level_up();
-    bool shoot_projectile();
-    int get_player_level() override;
     void upgrade_pickup_radius();
     void upgrade_speed();
+
+    bool shoot_projectile();
+
+    float projectile_speed();
+    
+    int get_player_level() override;
     int xp_collected_this_level(); //Used for xp bar
     int xp_needed();
+    int get_projectile_state() const;
+    int get_xp() const;
+    int get_pickup_radius() const;
 
 private:
     sf::FloatRect w_rect;
@@ -35,6 +40,9 @@ private:
     int texture_id;
     bool is_moving;
     bool moving_left;
+
+    int projectile_state;
+
     
     sf::Clock clock;
     sf::IntRect textures[7];
