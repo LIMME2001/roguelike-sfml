@@ -1,6 +1,5 @@
 #include <SFML/Graphics.hpp>
 #include <vector>
-#include <random>
 #include <iostream>
 #include "Game.h"
 #include "Menu.h"
@@ -19,6 +18,8 @@
 #include <sstream>
 #include <iomanip>
 #include <cmath>
+#include <algorithm>
+#include <random>
 
 Game::Game() : State(), time_alive{}, running{true}, game_over{false}, game_text{}, elements{}, xp_bar{}, upgrade_state{false}, upgrade_time{0}, bg(sf::Vector2f(INT_SETTINGS["window_width"], INT_SETTINGS["window_height"]))
 {
@@ -228,7 +229,7 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 		level = elements.front()->get_player_level();
 		if(level > 1)
 		{
-			//update_upgrade_buttons();
+			update_upgrade_buttons();
 			upgrade_state = true;
 			upgrade_time = 0;
 			game_music.setVolume(30);
@@ -294,21 +295,29 @@ void Game::reset_after_upgrade()
 
 void Game::get_upgrade(int button_i)
 {
+	std::cout << upgrades[0].button_index << upgrades[0].name << std::endl;
+	std::cout << upgrades[1].button_index << upgrades[1].name << std::endl;
+	std::cout << upgrades[2].button_index << upgrades[2].name << std::endl;
+
 	for(int i{0}; i < 3; i++)
 	{
+		std::cout << i << std::endl;
 		if(upgrades[i].button_index == button_i)
 		{
+			std::cout << "upgraderar" << std::endl;
 			if(upgrades[i].name == "WD-40")
 			{
 				static_cast<Player*>(elements.front()) -> upgrade_speed();
 				reset_after_upgrade();
 				upgrades[i].amount += 1;
+				std::cout << "speed" << std::endl;
 			}
 			else if(upgrades[i].name == "Magnet")
 			{
-				static_cast<Player*>(elements.front()) -> upgrade_speed();
+				static_cast<Player*>(elements.front()) -> upgrade_pickup_radius();
 				reset_after_upgrade();
 				upgrades[i].amount += 1;
+				std::cout << "mag" << std::endl;
 			}
 			else if(upgrades[i].name == "First Aid")
 			{
@@ -317,6 +326,7 @@ void Game::get_upgrade(int button_i)
 					static_cast<Player*>(elements.front()) ->update_health(1);
 					reset_after_upgrade();
 					upgrades[i].amount += 1;
+					std::cout << "heal" << std::endl;
 				}
 			}
 			
@@ -324,12 +334,34 @@ void Game::get_upgrade(int button_i)
 	}
 }
 
-// void Game::update_upgrade_buttons()
-// {
+void Game::update_upgrade_buttons()
+{	
+	int index_array[3];
 
+	for(int i{0}; i < 3; ++i)
+	{
+		upgrades[i].button_index = -1;
+		index_array[i] = i;
+	}
 
+	size_t array_size = sizeof(index_array) / sizeof(index_array[0]);
+	std::random_device rd;
+	std::mt19937 gen(rd());
+	std::shuffle(index_array, index_array + array_size, gen);
 
-// }
+	upgrades[index_array[0]].button_index = 0;
+	upgrades[index_array[1]].button_index = 1;
+	upgrades[index_array[2]].button_index = 2;
+
+	upgrade_text[9].setString(upgrades[index_array[0]].name);
+	upgrade_text[10].setString(upgrades[index_array[0]].description);
+
+	upgrade_text[11].setString(upgrades[index_array[1]].name);
+	upgrade_text[12].setString(upgrades[index_array[1]].description);
+
+	upgrade_text[13].setString(upgrades[index_array[2]].name);
+	upgrade_text[14].setString(upgrades[index_array[2]].description);
+}
 
 void Game::update(sf::RenderWindow& window)
 {

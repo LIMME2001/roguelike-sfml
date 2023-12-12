@@ -29,6 +29,7 @@ public:
 	void initialize_upgrade_state();
 	void reset_after_upgrade();
 	void get_upgrade(int button_i);
+	void update_upgrade_buttons();
 
 private:
 	float time_alive;
