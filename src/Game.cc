@@ -111,6 +111,8 @@ void Game::initialize_upgrade_state()
 	upgrade_icon[1].setTexture(TextureManager::load("resources/images/magnet.png"));
 	upgrade_icon[2].setTexture(TextureManager::load("resources/images/firstaid.png"));
 	upgrade_icon[3].setTexture(TextureManager::load("resources/images/firstaid.png"));
+	upgrade_icon[4].setTexture(TextureManager::load("resources/images/firstaid.png"));
+	upgrade_icon[5].setTexture(TextureManager::load("resources/images/firstaid.png"));
 
 	for(int i = 0; i < 3; i++)
 	{
