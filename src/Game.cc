@@ -306,7 +306,7 @@ void Game::update(sf::RenderWindow& window)
 			if ( static_cast<Player*>(elements.front()) -> shoot_projectile() ) {
 				// Spawn new projectile if conditions met
 				SoundManager::play(STRING_SETTINGS["gunshot_sound"]);
-				elements.push_back(new Projectile(elements.front()->get_pos(), static_cast<sf::Vector2f>(sf::Mouse::getPosition(window)), INT_SETTINGS["proj_hp"], FLOAT_SETTINGS["proj_speed"], true));
+				elements.push_back(new Projectile(elements.front()->get_pos(), static_cast<sf::Vector2f>(sf::Mouse::getPosition(window)), INT_SETTINGS["proj_hp"], static_cast<Player*>(elements.front()) -> projectile_speed(), true));
 			}
 		}
 

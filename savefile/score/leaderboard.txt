@@ -1,4 +1,10 @@
-#asd
+##afram
+###afram
+Meta,104.70
+####afram
+asd,64.68
+afram,40.68
+Meta,31.48
 asd,23.16
 asd,22.67
 asd,21.37
@@ -25,7 +31,7 @@ aaa,0
 aaa,0
 aaa,0
 aaa,0
-#LinusG
+#####afram
 kemppe,147.82
 aaa,60
 bbb,50
