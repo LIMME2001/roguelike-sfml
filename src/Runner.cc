@@ -22,11 +22,12 @@ Runner::Runner(sf::Vector2f spawn_pos, int HPspawn, float speed, Element* temp_p
 
     // Scale runner so max(width,height) is runner_size. Keeps image aspect ratio
     float scale_factor = std::min(INT_SETTINGS["runner_size"] / original_rect.width, INT_SETTINGS["runner_size"] / original_rect.height);
+    sprite_scale = sf::Vector2f(scale_factor, scale_factor);
     sprite.setScale(scale_factor, scale_factor);
     sprite.setOrigin(original_rect.width / 2.0f, original_rect.height / 2.0f);
 
     // Set damage_frequency
-    damage_frequency = 0;
+    damage_frequency = FLOAT_SETTINGS["runner_damage_frequency"];
 }
 
 void Runner::update() {

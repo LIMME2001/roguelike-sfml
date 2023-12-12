@@ -12,6 +12,8 @@ class Enemy : public Dynamic
         virtual void update() = 0;
         void collision(Element* const other) override;
         void rotate_towards_player();
+    protected:
+        sf::Vector2f sprite_scale;
 };
 
 #endif

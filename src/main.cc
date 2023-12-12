@@ -9,6 +9,7 @@
 #include "Settings.h"
 #include <string>
 
+void set_username();
 
 int main()
 {
@@ -16,34 +17,7 @@ int main()
 	readSettingsFromFile("savefile/settings.txt");
 
 	// Username
-	// Username sits at the top of the leaderboard file.
-	// Meaning that the first row is the current user and the rest
-	// is scoring/leaderboard as usual.
-	std::cout << "Type your Username and press Enter: ";
-	std::string username;
-	std::cin >> username;
-	username.insert(0, 1, '#');
-
-	std::vector<std::string> data;
-	std::string line;
-	std::fstream readfile;
-	readfile.open ("savefile/score/leaderboard.txt");
-
-	while (getline(readfile, line))
-	{
-		if (line.at(0) == '#')
-			data.push_back({username});
-		else if (line.length() == 0) {}
-		else data.push_back(line);
-	}
-	readfile.close();
-	std::ofstream output;
-	output.open ("savefile/score/leaderboard.txt");
-	for (int i = 0; i < data.size(); ++i)
-	{
-		output << data[i] << "\n";
-	}
-	output.close();
+	set_username();
 
 	// Set the random seed
 	if (INT_SETTINGS["set_random_seed"] == 0) srand(time(0));
@@ -80,11 +54,12 @@ int main()
 		}
 
 		// Update logic
-		current_state->update();
+		current_state->update(window);
 
 		// Draw on screen
 		current_state->render(window);
 
+		// Remove current state from stack if removed=true
 		if (current_state->is_removed()) {
 			delete current_state;
 			states.pop();
@@ -98,7 +73,39 @@ int main()
 		delete current_state;
 		states.pop();
 	}
-
-
 	return 0;
+}
+
+/*
+Set the user's name used for the leaderboard.
+Username sits at the top of the leaderboard file.
+Meaning that the first row is the current user and the rest
+is scoring/leaderboard as usual.*/
+void set_username()
+{
+	std::cout << "Type your Username and press Enter: ";
+	std::string username;
+	std::cin >> username;
+	username.insert(0, 1, '#');
+
+	std::vector<std::string> data;
+	std::string line;
+	std::fstream readfile;
+	readfile.open ("savefile/score/leaderboard.txt");
+
+	while (getline(readfile, line))
+	{
+		if (line.at(0) == '#')
+			data.push_back({username});
+		else if (line.length() == 0) {}
+		else data.push_back(line);
+	}
+	readfile.close();
+	std::ofstream output;
+	output.open ("savefile/score/leaderboard.txt");
+	for (long unsigned int i = 0; i < data.size(); ++i)
+	{
+		output << data[i] << "\n";
+	}
+	output.close();
 }

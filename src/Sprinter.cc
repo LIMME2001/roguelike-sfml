@@ -22,11 +22,12 @@ Sprinter::Sprinter(sf::Vector2f spawn_pos, int HPspawn, float speed, Element* te
 
     // Scale sprinter so max(width,height) is sprinter_size. Keeps image aspect ratio
     float scale_factor = std::min(INT_SETTINGS["sprinter_size"] / original_rect.width, INT_SETTINGS["sprinter_size"] / original_rect.height);
+    sprite_scale = sf::Vector2f(scale_factor, scale_factor);    
     sprite.setScale(scale_factor, scale_factor);
     sprite.setOrigin(original_rect.width / 2.0f, original_rect.height / 2.0f);
 
     // Set damage_frequency
-    damage_frequency = 1;
+    damage_frequency = FLOAT_SETTINGS["sprinter_damage_frequency"];
 }
 
 void Sprinter::update() {

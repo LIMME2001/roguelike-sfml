@@ -1,10 +1,10 @@
-##kemppe
+#kemppe
 kemppe,27.41
 asd,23.16
 asd,22.67
 asd,21.37
 asd,19.29
-###kemppe
+#kemppe
 asd,16.67
 asd,15.90
 asd,15.22
@@ -24,8 +24,8 @@ ldkf,6.77
 k,4.42
 asd,3.99
 as,3.81
-####kemppe
-#####kemppe
+#kemppe
+#kemppe
 dfa,3.78
 as,1.85
 aaa,0
@@ -33,7 +33,7 @@ aaa,0
 aaa,0
 aaa,0
 aaa,0
-######kemppe
+#kemppe
 kemppe,147.82
 aaa,60
 bbb,50

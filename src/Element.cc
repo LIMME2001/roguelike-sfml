@@ -1,7 +1,7 @@
 #include "Element.h"
 #include <cmath>
 
-Element::Element(sf::Vector2f spawn_pos): removed{false}, draw_bounds{true}
+Element::Element(sf::Vector2f spawn_pos): removed{false}, draw_bounds{false}
 {
     sprite.setPosition(spawn_pos);
     //draw_bounds = 1; // Devtool
@@ -13,7 +13,7 @@ int Element::get_index()
 }
 
 int Element::get_player_level()
-{}
+{return 0;}
 
 
 sf::Vector2f Element::get_pos()

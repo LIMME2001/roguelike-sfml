@@ -23,28 +23,14 @@
 
 Game::Game() : State(), time_alive{}, running{true}, game_over{false}, game_text{}, elements{}, xp_bar{}, upgrade_state{false}, upgrade_time{0}, bg(sf::Vector2f(INT_SETTINGS["window_width"], INT_SETTINGS["window_height"]))
 {
-	// Draw Background
+	// Set background texture
 	background.setTexture(TextureManager::load(STRING_SETTINGS["game_bg"]));
 
 	// Spawn player
 	elements.push_back(new Player(sf::Vector2f(INT_SETTINGS["window_width"] / 2, INT_SETTINGS["window_height"] / 2), INT_SETTINGS["player_health"], FLOAT_SETTINGS["player_speed"], INT_SETTINGS["player_pickup_radius"]));
 
 	// Spawn obstacles from file
-	std::vector<std::string> row;
-	std::string line, word;
-	std::fstream file (STRING_SETTINGS["new_game_spawn_file"]); // Read as "object","x-pos","y-pos"
-	while (getline(file, line))
-	{
-		row.clear();
-		std::stringstream str(line);
-
-		while (getline(str, word, ','))
-			row.push_back(word);
-		if (row[0] == "obstacle")
-		{
-			elements.push_back(new Obstacle(sf::Vector2f(stoi(row[1]), stoi(row[2]))));
-		}
-	}
+	load_new_game();
 
 	// Load sounds
 	SoundManager::load(STRING_SETTINGS["enemy_death_sound"]);
@@ -65,7 +51,7 @@ Game::Game() : State(), time_alive{}, running{true}, game_over{false}, game_text
 	// Time text
 	setup_text(game_font, time_text, sf::Color::Yellow, "0.01s", 50);
 
-	//XP bar
+	// XP bar
 	sf::FloatRect text_rect{time_text.getGlobalBounds()};
 	int outline_thickness{5};
 	add_button(xp_bar[0], sf::Vector2f(INT_SETTINGS["window_width"]/5, text_rect.height-outline_thickness*2), "topright", sf::Vector2f(INT_SETTINGS["window_width"] - outline_thickness*3, outline_thickness*3), sf::Color::Yellow, outline_thickness, sf::Color::Transparent);
@@ -154,19 +140,7 @@ void Game::load_new_game()
 	}
 }
 
-/*bool Game::check_spawn_enemy()
-{	
-	int player_level = getPlayerLevel();
-	int spawn = 1500 - (player_level * 2);
-	// Needs balancing
-	int randomNum = std::rand() % spawn;
-	int chance = randomNum + time_alive;
-	if (chance > spawn) return true;
-	else return false;
-}
-*/
-
-
+// Returns true if an enemy should spawn
 bool Game::check_spawn_enemy()
 {
 	int minspawnfrequency {35};
@@ -191,27 +165,21 @@ void Game::spawn_runner(Element* player_pointer) {
 	Element* temp_runner;
 
 	int enemy_hp = INT_SETTINGS["runner_hp"];
+	int enemy_size = INT_SETTINGS["runner_size"];
 	float enemy_speed = FLOAT_SETTINGS["runner_speed"];
 
 	float rand_x_pos = rand() % INT_SETTINGS["window_width"];
 	float rand_y_pos = rand() % INT_SETTINGS["window_height"];
 
-	if (side == 0)
-	{
-		temp_runner = new Runner(sf::Vector2f(0 - 32, rand_y_pos), enemy_hp, enemy_speed);
-	}
-	else if (side == 1)
-	{
-		temp_runner = new Runner(sf::Vector2f(INT_SETTINGS["window_width"] + 32, rand_y_pos), enemy_hp, enemy_speed);
-	}
-	else if (side == 2)
-	{
-		temp_runner = new Runner(sf::Vector2f(rand_x_pos, 0 - 32), enemy_hp, enemy_speed);
-	}
-	else
-	{
-		temp_runner = new Runner(sf::Vector2f(rand_x_pos, INT_SETTINGS["window_height"] + 32), enemy_hp, enemy_speed);
-	}
+	if (side == 0) // Left side
+		temp_runner = new Runner(sf::Vector2f(0 - enemy_size, rand_y_pos), enemy_hp, enemy_speed);
+	else if (side == 1) // Right side
+		temp_runner = new Runner(sf::Vector2f(INT_SETTINGS["window_width"] + enemy_size, rand_y_pos), enemy_hp, enemy_speed);
+	else if (side == 2) // Top side
+		temp_runner = new Runner(sf::Vector2f(rand_x_pos, 0 - enemy_size), enemy_hp, enemy_speed);
+	else // Bottom side
+		temp_runner = new Runner(sf::Vector2f(rand_x_pos, INT_SETTINGS["window_height"] + enemy_size), enemy_hp, enemy_speed);
+	
 	elements.push_back(temp_runner);
 	temp_runner->player_pointer = player_pointer;
 }
@@ -221,28 +189,23 @@ void Game::spawn_shooter(Element* player_pointer) {
 	Element* temp_shooter;
 
 	int enemy_hp = INT_SETTINGS["shooter_hp"];
-	float enemy_speed = FLOAT_SETTINGS["shooter_speed"];
+	int enemy_size = INT_SETTINGS["shooter_size"];
 	int move_radius = INT_SETTINGS["move_radius"];
+	float enemy_speed = FLOAT_SETTINGS["shooter_speed"];
+	
 
 	float rand_x_pos = rand() % INT_SETTINGS["window_width"];
 	float rand_y_pos = rand() % INT_SETTINGS["window_height"];
 
-	if (side == 0)
-	{
-		temp_shooter = new Shooter(sf::Vector2f(0 - 32, rand_y_pos), enemy_hp, enemy_speed, move_radius);
-	}
-	else if (side == 1)
-	{
-		temp_shooter = new Shooter(sf::Vector2f(INT_SETTINGS["window_width"] + 32, rand_y_pos), enemy_hp, enemy_speed, move_radius);
-	}
-	else if (side == 2)
-	{
-		temp_shooter = new Shooter(sf::Vector2f(rand_x_pos, 0 - 32), enemy_hp, enemy_speed, move_radius);
-	}
-	else
-	{
-		temp_shooter = new Shooter(sf::Vector2f(rand_x_pos, INT_SETTINGS["window_height"] + 32), enemy_hp, enemy_speed, move_radius);
-	}
+	if (side == 0) // Left side
+		temp_shooter = new Shooter(sf::Vector2f(0 - enemy_size, rand_y_pos), enemy_hp, enemy_speed, move_radius);
+	else if (side == 1) // Right side
+		temp_shooter = new Shooter(sf::Vector2f(INT_SETTINGS["window_width"] + enemy_size, rand_y_pos), enemy_hp, enemy_speed, move_radius);
+	else if (side == 2) // Top side
+		temp_shooter = new Shooter(sf::Vector2f(rand_x_pos, 0 - enemy_size), enemy_hp, enemy_speed, move_radius);
+	else // Bottom side
+		temp_shooter = new Shooter(sf::Vector2f(rand_x_pos, INT_SETTINGS["window_height"] + enemy_size), enemy_hp, enemy_speed, move_radius);
+	
 	elements.push_back(temp_shooter);
 	temp_shooter->player_pointer = player_pointer;
 }
@@ -252,27 +215,21 @@ void Game::spawn_sprinter(Element* player_pointer) {
 	Element* temp_sprinter;
 
 	int enemy_hp = INT_SETTINGS["sprinter_hp"];
+	int enemy_size = INT_SETTINGS["sprinter_size"];
 	float enemy_speed = FLOAT_SETTINGS["sprinter_speed"];
 
 	float rand_x_pos = rand() % INT_SETTINGS["window_width"];
 	float rand_y_pos = rand() % INT_SETTINGS["window_height"];
 
-	if (side == 0)
-	{
+	if (side == 0) // Left side
 		temp_sprinter = new Sprinter(sf::Vector2f(0 - 32, rand_y_pos), enemy_hp, enemy_speed);
-	}
-	else if (side == 1)
-	{
+	else if (side == 1) // Right side
 		temp_sprinter = new Sprinter(sf::Vector2f(INT_SETTINGS["window_width"] + 32, rand_y_pos), enemy_hp, enemy_speed);
-	}
-	else if (side == 2)
-	{
+	else if (side == 2) // Top side
 		temp_sprinter = new Sprinter(sf::Vector2f(rand_x_pos, 0 - 32), enemy_hp, enemy_speed);
-	}
-	else
-	{
+	else // Bottom side
 		temp_sprinter = new Sprinter(sf::Vector2f(rand_x_pos, INT_SETTINGS["window_height"] + 32), enemy_hp, enemy_speed);
-	}
+	
 	elements.push_back(temp_sprinter);
 	temp_sprinter->player_pointer = player_pointer;
 }
@@ -297,18 +254,6 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 			game_music.setVolume(30);
 			bg.setFillColor(sf::Color(0, 0, 0, 20));
 			SoundManager::play(STRING_SETTINGS["level_up_sound"]);
-		}
-	}
-
-	if (running && !upgrade_state)
-	{
-		// Checks if player should be able to shoot. May need balancing.
-		if ( sf::Mouse::isButtonPressed( sf::Mouse::Left )) {
-			if ( static_cast<Player*>(elements.front()) -> shoot_projectile() ) {
-				// Spawn new projectile if conditions met
-				SoundManager::play(STRING_SETTINGS["gunshot_sound"]);
-				elements.push_back(new Projectile(elements.front()->get_pos(), static_cast<sf::Vector2f>(sf::Mouse::getPosition(window)), INT_SETTINGS["proj_hp"], FLOAT_SETTINGS["proj_speed"], true));
-			}
 		}
 	}
 
@@ -374,7 +319,7 @@ void Game::reset_after_upgrade()
 	gametime.restart();
 }
 
-void Game::update()
+void Game::update(sf::RenderWindow& window)
 {
 	if (running && !game_over && !upgrade_state) {
 		// Spawn enemies
@@ -383,6 +328,15 @@ void Game::update()
 			if (check_spawn_enemy()) spawn_shooter(elements.front()); // Spawn rate 1/2
 		if (std::rand() % 3 == 0) 
 			if (check_spawn_enemy()) spawn_sprinter(elements.front()); // Spawn rate 1/3
+
+		// Shoot if player holds left mouse button and can shoot
+		if ( sf::Mouse::isButtonPressed( sf::Mouse::Left )) {
+			if ( static_cast<Player*>(elements.front()) -> shoot_projectile() ) {
+				// Spawn new projectile if conditions met
+				SoundManager::play(STRING_SETTINGS["gunshot_sound"]);
+				elements.push_back(new Projectile(elements.front()->get_pos(), static_cast<sf::Vector2f>(sf::Mouse::getPosition(window)), INT_SETTINGS["proj_hp"], FLOAT_SETTINGS["proj_speed"], true));
+			}
+		}
 
 		// Update each element
 		sf::Vector2f player_coords = elements.front()->get_pos();
@@ -477,7 +431,7 @@ void Game::update()
 			readfile.close();
 			std::ofstream output;
 			output.open ("savefile/score/leaderboard.txt");
-			for (int i = 0; i < data.size(); ++i)
+			for (unsigned long int i = 0; i < data.size(); ++i)
 			{
 				if (data[i][0].at(0) == '#')
 					output << username.insert(0, 1, '#') << std::endl;

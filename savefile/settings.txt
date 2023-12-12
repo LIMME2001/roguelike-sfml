@@ -14,6 +14,7 @@ string,game_bg,resources/images/background/game_bg1.png
 int,proj_hp,1
 int,proj_size,10
 float,proj_speed,5
+float,projectile_damage_frequency,0
 string,player_proj_image,resources/images/projectile/playerprojectile1.png
 string,enemy_proj_image,resources/images/projectile/enemyprojectile1.png
 
@@ -22,31 +23,36 @@ float,animation_speed,0.25
 int,player_health,3
 int,player_pickup_radius,100
 float,player_speed,5
+float,player_damage_frequency,1
 string,player_textures,resources/images/playertextures.png
 string,heart_image,resources/images/heart/heart1.png
 
 # Runner variables
 int,runner_hp,2
-int,runner_size,64
+int,runner_size,48
 float,runner_speed,1
+float,runner_damage_frequency,0
 string,runner_image,resources/images/runner/runner1.png
 
 # Shooter variables
 int,shooter_hp,1
-int,shooter_size,64
+int,shooter_size,48
 int,move_radius,300
 float,shooter_speed,1
-string,shooter_image,resources/images/shooter/shooter1.png
+float,shooter_damage_frequency,0
+string,shooter_image,resources/images/shooter/shooter3.png
 
 # Sprinter variables
 int,sprinter_hp,1
 int,sprinter_size,48
 float,sprinter_speed,3
+float,sprinter_damage_frequency,0
 string,sprinter_image,resources/images/sprinter/sprinter1.png
 
 # xp variables
 int,xp_value,1
 float,xp_speed,3
+float,xp_damage_frequency,0
 string,xp_image,resources/images/xp/xp1.png
 
 # Obstacle variables

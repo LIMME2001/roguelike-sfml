@@ -91,7 +91,7 @@ void Menu::leaderboard(int width, int height)
 }
 
 //Used for animations
-void Menu::update()
+void Menu::update(sf::RenderWindow& window)
 {
 	// if(1000 < startup_time.getElapsedTime().asMilliseconds() && filter.getFillColor().a !=0)
 	// {
@@ -100,22 +100,22 @@ void Menu::update()
 	// 	filter.setFillColor(current_color);
 	// }
 
-	if(1 < startup_time.getElapsedTime().asSeconds() && menu_text[0].getColor().a != 255)
+	if(1 < startup_time.getElapsedTime().asSeconds() && menu_text[0].getFillColor().a != 255)
 	{
-		sf::Color current_color = menu_text[0].getColor();
+		sf::Color current_color = menu_text[0].getFillColor();
 		current_color.a = current_color.a + 3;
-		menu_text[0].setColor(current_color);
-		menu_text[1].setColor(current_color);
+		menu_text[0].setFillColor(current_color);
+		menu_text[1].setFillColor(current_color);
 	}
 
 
-	if(3 < startup_time.getElapsedTime().asSeconds() && menu_text[3].getColor().a != 255)
+	if(3 < startup_time.getElapsedTime().asSeconds() && menu_text[3].getFillColor().a != 255)
 	{
-		sf::Color current_color_2 = menu_text[3].getColor();
+		sf::Color current_color_2 = menu_text[3].getFillColor();
 		current_color_2.a = current_color_2.a + 3;
 		for(int i{0}; i < 3; i++)
 		{
-			menu_text[i+2].setColor(current_color_2);
+			menu_text[i+2].setFillColor(current_color_2);
 			button[i].setOutlineColor(current_color_2);
 		}
 	}
