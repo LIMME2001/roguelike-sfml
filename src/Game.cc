@@ -21,7 +21,7 @@
 #include <algorithm>
 #include <random>
 
-Game::Game() : State(), time_alive{}, running{true}, game_over{false}, game_text{}, elements{}, xp_bar{}, upgrade_state{false}, upgrade_time{0}, bg(sf::Vector2f(INT_SETTINGS["window_width"], INT_SETTINGS["window_height"])), number_of_upgrades{3}
+Game::Game() : State(), time_alive{}, running{true}, game_over{false}, game_text{}, elements{}, xp_bar{}, upgrade_state{false}, upgrade_time{0}, bg(sf::Vector2f(INT_SETTINGS["window_width"], INT_SETTINGS["window_height"])), number_of_upgrades{4}
 {
 	// Set background texture
 	background.setTexture(TextureManager::load(STRING_SETTINGS["game_bg"]));
@@ -109,6 +109,7 @@ void Game::initialize_upgrade_state()
 	upgrade_icon[0].setTexture(TextureManager::load("resources/images/WD40.png"));
 	upgrade_icon[1].setTexture(TextureManager::load("resources/images/magnet.png"));
 	upgrade_icon[2].setTexture(TextureManager::load("resources/images/firstaid.png"));
+	upgrade_icon[3].setTexture(TextureManager::load("resources/images/firstaid.png"));
 
 	for(int i = 0; i < 3; i++)
 	{
@@ -121,6 +122,7 @@ void Game::initialize_upgrade_state()
 	upgrades[0] = {"WD-40", "Increases the speed of the player.", 0, 0, 0};
 	upgrades[1]	= {"Magnet", "Increases XP pick-up radius.", 1, 0, 1};
 	upgrades[2]	= {"First Aid", "Get one heart back.", 2, 0, 2};
+	upgrades[3]	= {"More Guns", "Shoot one more shot", 3, 0, -1};
 }
 
 // Reads file with obstacles and adds them to the game
@@ -297,23 +299,19 @@ void Game::get_upgrade(int button_i)
 {
 	for(int i{0}; i < number_of_upgrades; i++)
 	{
-		std::cout << i << std::endl;
 		if(upgrades[i].button_index == button_i)
 		{
-			std::cout << "upgraderar" << std::endl;
 			if(upgrades[i].name == "WD-40")
 			{
 				static_cast<Player*>(elements.front()) -> upgrade_speed();
 				reset_after_upgrade();
 				upgrades[i].amount += 1;
-				std::cout << "speed" << std::endl;
 			}
 			else if(upgrades[i].name == "Magnet")
 			{
 				static_cast<Player*>(elements.front()) -> upgrade_pickup_radius();
 				reset_after_upgrade();
 				upgrades[i].amount += 1;
-				std::cout << "mag" << std::endl;
 			}
 			else if(upgrades[i].name == "First Aid")
 			{
@@ -322,10 +320,15 @@ void Game::get_upgrade(int button_i)
 					static_cast<Player*>(elements.front()) ->update_health(1);
 					reset_after_upgrade();
 					upgrades[i].amount += 1;
-					std::cout << "heal" << std::endl;
 				}
 			}
-			
+			else if(upgrades[i].name == "More Guns")
+			{
+				static_cast<Player*>(elements.front()) -> upgrade_pickup_radius();
+				reset_after_upgrade();
+				upgrades[i].amount += 1;
+				std::cout << "gun" << std::endl;
+			}
 		}
 	}
 }

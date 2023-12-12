@@ -51,8 +51,8 @@ private:
 	float upgrade_time;
 	int text_height;
 	sf::RectangleShape bg;
-	sf::Sprite upgrade_icon[3];
-	Upgrades upgrades[3];
+	sf::Sprite upgrade_icon[4];
+	Upgrades upgrades[4];
 	int number_of_upgrades;
 };
 
