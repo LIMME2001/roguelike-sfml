@@ -237,12 +237,21 @@ int Player::get_projectile_state() const {
     return projectile_state;
 }
 
+float Player::get_attack_speed() const {
+    return attack_speed;
+}
+
+void Player::upgrade_attack_speed() {
+    attack_speed = attack_speed+0.3;
+}
+
 
 // Check if Player should be able to shoot or not
 bool Player::shoot_projectile() {
     sf::Time seconds = shoot_counter.getElapsedTime();
-    if ( seconds.asSeconds() >= 0.6 * pow(0.8, get_player_level() - 1))
+    if ( seconds.asSeconds() >= 0.6 * pow(0.8, get_attack_speed())) //get_attack_speed()+1)
     {
+        std::cout << get_attack_speed() << std::endl;
         sf::Time elapsed { shoot_counter.restart() };
         return true;
     }

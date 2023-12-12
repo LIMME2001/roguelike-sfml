@@ -264,6 +264,7 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 		if (event.type == sf::Event::MouseButtonPressed)
 		{
 			sf::Vector2f mouse_pos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(window));
+			static_cast<Player*>(elements.front()) -> upgrade_attack_speed();
 
 			
 			if (upgrade_button[0].getGlobalBounds().contains(mouse_pos))
@@ -487,6 +488,7 @@ void Game::update(sf::RenderWindow& window)
 	}
 	if (upgrade_state)
 	{
+
 		//update upgrade text
 		sf::FloatRect text_rect{};
 		for (int i = 0; i < 9; i++)

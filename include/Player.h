@@ -30,11 +30,13 @@ public:
     int get_projectile_state() const;
     int get_xp() const;
     int get_pickup_radius() const;
+    float get_attack_speed() const;
    
     void level_up();
     void upgrade_pickup_radius();
     void upgrade_speed();
     void upgrade_projectile_speed();
+    void upgrade_attack_speed();
 
 private:
     sf::FloatRect w_rect;
@@ -47,7 +49,8 @@ private:
     bool moving_left;
 
     float projectile_speed{FLOAT_SETTINGS["proj_speed"]};
-    int projectile_state;
+    int projectile_state{1};
+    float attack_speed{1};
 
     
     sf::Clock clock;
