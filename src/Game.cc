@@ -7,6 +7,7 @@
 #include "Player.h"
 #include "Runner.h"
 #include "Shooter.h"
+#include "Sprinter.h"
 #include "Obstacle.h"
 #include "Projectile.h"
 #include "Settings.h"
@@ -216,6 +217,30 @@ void Game::spawn_shooter(Element* player_pointer) {
 	temp_shooter->player_pointer = player_pointer;
 }
 
+void Game::spawn_sprinter(Element* player_pointer) {
+	int side = std::rand() / (( RAND_MAX + 1u ) / 4 ); // Random side 0-3
+	Element* temp_sprinter;
+
+	int enemy_hp = INT_SETTINGS["sprinter_hp"];
+	int enemy_size = INT_SETTINGS["sprinter_size"];
+	float enemy_speed = FLOAT_SETTINGS["sprinter_speed"];
+
+	float rand_x_pos = rand() % INT_SETTINGS["window_width"];
+	float rand_y_pos = rand() % INT_SETTINGS["window_height"];
+
+	if (side == 0) // Left side
+		temp_sprinter = new Sprinter(sf::Vector2f(0 - 32, rand_y_pos), enemy_hp, enemy_speed);
+	else if (side == 1) // Right side
+		temp_sprinter = new Sprinter(sf::Vector2f(INT_SETTINGS["window_width"] + 32, rand_y_pos), enemy_hp, enemy_speed);
+	else if (side == 2) // Top side
+		temp_sprinter = new Sprinter(sf::Vector2f(rand_x_pos, 0 - 32), enemy_hp, enemy_speed);
+	else // Bottom side
+		temp_sprinter = new Sprinter(sf::Vector2f(rand_x_pos, INT_SETTINGS["window_height"] + 32), enemy_hp, enemy_speed);
+	
+	elements.push_back(temp_sprinter);
+	temp_sprinter->player_pointer = player_pointer;
+}
+
 void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWindow& window)
 {
 	// Close window
@@ -243,6 +268,7 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 	//Upgrade
 	if(upgrade_state && upgrade_time > 1.5)
 	{
+		
 		if (event.type == sf::Event::MouseButtonPressed)
 		{
 			sf::Vector2f mouse_pos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(window));
@@ -376,15 +402,41 @@ void Game::update(sf::RenderWindow& window)
 {
 	if (running && !game_over && !upgrade_state) {
 		// Spawn enemies
-		if (check_spawn_enemy()) spawn_runner(elements.front());
-		if (check_spawn_enemy()) spawn_shooter(elements.front());
+		if (check_spawn_enemy()) spawn_runner(elements.front()); // Spawn rate 1
+		if (std::rand() % 2 == 0)
+			if (check_spawn_enemy()) spawn_shooter(elements.front()); // Spawn rate 1/2
+		if (std::rand() % 3 == 0) 
+			if (check_spawn_enemy()) spawn_sprinter(elements.front()); // Spawn rate 1/3
 
 		// Shoot if player holds left mouse button and can shoot
 		if ( sf::Mouse::isButtonPressed( sf::Mouse::Left )) {
 			if ( static_cast<Player*>(elements.front()) -> shoot_projectile() ) {
 				// Spawn new projectile if conditions met
 				SoundManager::play(STRING_SETTINGS["gunshot_sound"]);
-				elements.push_back(new Projectile(elements.front()->get_pos(), static_cast<sf::Vector2f>(sf::Mouse::getPosition(window)), INT_SETTINGS["proj_hp"], FLOAT_SETTINGS["proj_speed"], true));
+				sf::Vector2f mouse_vector = static_cast<sf::Vector2f>(sf::Mouse::getPosition(window));
+				
+				float projectile_speed = static_cast<Player*>(elements.front()) -> get_projectile_speed();
+				if ( static_cast<Player*>(elements.front()) -> get_projectile_state() == 2 ) {
+					sf::Vector2f double_vector1 = sf::Vector2f(mouse_vector.x+ 15, mouse_vector.y + 15);
+					sf::Vector2f double_vector2 = sf::Vector2f(mouse_vector.x- 15, mouse_vector.y - 15); 
+					elements.push_back(new Projectile(elements.front()->get_pos(), double_vector1, INT_SETTINGS["proj_hp"], projectile_speed, true));
+					elements.push_back(new Projectile(elements.front()->get_pos(), double_vector2, INT_SETTINGS["proj_hp"], projectile_speed, true));
+				}
+				else if ( static_cast<Player*>(elements.front()) -> get_projectile_state() == 3 ) {
+					sf::Vector2f double_vector1 = sf::Vector2f(mouse_vector.x+ 15, mouse_vector.y + 15);
+					sf::Vector2f double_vector2 = sf::Vector2f(mouse_vector.x- 15, mouse_vector.y - 15); 
+					elements.push_back(new Projectile(elements.front()->get_pos(), double_vector1, INT_SETTINGS["proj_hp"], projectile_speed, true));
+					elements.push_back(new Projectile(elements.front()->get_pos(), double_vector2, INT_SETTINGS["proj_hp"], projectile_speed, true));
+					elements.push_back(new Projectile(elements.front()->get_pos(), mouse_vector, INT_SETTINGS["proj_hp"], projectile_speed, true));
+
+				}
+				else {
+					elements.push_back(new Projectile(elements.front()->get_pos(), mouse_vector, INT_SETTINGS["proj_hp"], projectile_speed, true));
+				}
+			
+// Fixa så det är en int istället
+
+
 			}
 		}
 
@@ -511,6 +563,7 @@ void Game::update(sf::RenderWindow& window)
 	}
 	if (upgrade_state)
 	{
+		
 		//update upgrade text
 		sf::FloatRect text_rect{};
 		for (int i = 0; i < 9; i++)

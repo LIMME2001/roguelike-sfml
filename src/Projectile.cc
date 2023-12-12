@@ -3,6 +3,7 @@
 #include "Obstacle.h"
 #include "Player.h"
 #include "Runner.h"
+#include "Sprinter.h"
 #include "Element.h"
 #include "Shooter.h"
 #include "Settings.h"
@@ -29,7 +30,7 @@ Projectile::Projectile(sf::Vector2f start, sf::Vector2f end, int hp, float speed
     sprite.setRotation(angle * 180 / (atan(1) * 4)); //atan(1)*4 = pi
 
     // Set damage frequency (so that it insta-dies)
-    damage_frequency = 0;
+    damage_frequency = FLOAT_SETTINGS["projectile_damage_frequency"];
 
     // Screen size
     width = INT_SETTINGS["window_width"];
@@ -71,6 +72,14 @@ void Projectile::collision(Element* const other)
 
     //Projectile collide with Enemy
     if (dynamic_cast<Shooter*>(other))
+    {
+        if (player_shot) {
+            update_health(-1);
+        }
+    }
+
+    //Projectil collid with Enemy
+    if (dynamic_cast<Sprinter*>(other))
     {
         if (player_shot) {
             update_health(-1);

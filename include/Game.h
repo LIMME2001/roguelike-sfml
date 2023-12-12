@@ -23,6 +23,7 @@ public:
 	void load_new_game();
 	void spawn_runner(Element* player_pointer);
 	void spawn_shooter(Element* player_pointer);
+	void spawn_sprinter(Element* player_pointer);
 
 	int getPlayerLevel();
 	bool check_spawn_enemy();

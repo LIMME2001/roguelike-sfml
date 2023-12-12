@@ -5,6 +5,7 @@
 #include "Obstacle.h"
 #include "Runner.h"
 #include "Shooter.h"
+#include "Sprinter.h"
 #include "Projectile.h"
 #include "Settings.h"
 #include <cmath>
@@ -15,7 +16,7 @@ Player::Player(sf::Vector2f spawn_pos, int health, float speed, int pickup_radiu
     current_level = 1;
 
     // Set damage frequency
-    damage_frequency = 1;
+    damage_frequency = FLOAT_SETTINGS["player_damage_frequency"];
 
     //sprite.setTexture(TextureManager::load("resources/images/playersmall.png"));
     sprite.setTexture(TextureManager::load(STRING_SETTINGS["player_textures"]));
@@ -92,6 +93,11 @@ void Player::collision(Element* const other)
     //Player collide with Runner
     if (dynamic_cast<Runner*>(other)) {
        update_health(-1);
+    }
+
+    //Player collilde with Sprinter
+    if (dynamic_cast<Sprinter*>(other)) {
+        update_health(-1);
     }
 
     //Projectile collide with Enemy
@@ -227,14 +233,40 @@ void Player::update()
     is_moving = (has_moved ? true : false);
 }
 
+int Player::get_projectile_state() const {
+    return projectile_state;
+}
+
+float Player::get_attack_speed() const {
+    return attack_speed;
+}
+
+void Player::upgrade_attack_speed() {
+    attack_speed = attack_speed+0.3;
+}
+
+void Player::upgrade_projectile_state() {
+    projectile_state = projectile_state+1;
+}
+
 // Check if Player should be able to shoot or not
 bool Player::shoot_projectile() {
     sf::Time seconds = shoot_counter.getElapsedTime();
-    if ( seconds.asSeconds() >= 0.6 * pow(0.8, get_player_level() - 1))
+    if ( seconds.asSeconds() >= 0.6 * pow(0.8, get_attack_speed())) //get_attack_speed()+1)
     {
         sf::Time elapsed { shoot_counter.restart() };
         return true;
     }
 
     return false;
+}
+
+float Player::get_projectile_speed()
+{   
+    return projectile_speed;
+}
+
+void Player::upgrade_projectile_speed()
+{
+    projectile_speed= projectile_speed+0.02;
 }
