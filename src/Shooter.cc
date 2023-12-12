@@ -20,6 +20,9 @@ Shooter::Shooter(sf::Vector2f spawn_pos, int HPspawn, float speed, int move_radi
     index = 2;
 
     sprite.setScale(0.5f, 0.5f);
+
+    // Set damage_frequency
+    damage_frequency = 1;
 }
 
 void Shooter::update()

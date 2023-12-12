@@ -5,6 +5,9 @@ bbb,50
 ccc,40
 LinusG,33.72
 ddd,30
+LinusG,27.95
+LinusG,24.30
 Linus,22.26
 eee,20
 LinusG,19.98
+LinusG,9.80

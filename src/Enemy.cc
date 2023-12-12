@@ -104,4 +104,4 @@ void Enemy::rotate_towards_player() {
     float angle = std::atan2(dy, dx) * 180 / M_PI;
 
     sprite.setRotation(angle);
-};
+}
