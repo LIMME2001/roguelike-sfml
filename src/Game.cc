@@ -350,10 +350,12 @@ void Game::get_upgrade(int button_i)
 			}
 			else if(upgrades[i].name == "More Guns")
 			{
-				static_cast<Player*>(elements.front()) -> upgrade_pickup_radius();
-				reset_after_upgrade();
-				upgrades[i].amount += 1;
-				std::cout << "gun" << std::endl;
+				if(static_cast<Player*>(elements.front()) -> get_projectile_state() < 4)
+				{	
+					static_cast<Player*>(elements.front()) -> upgrade_projectile_state();
+					reset_after_upgrade();
+					upgrades[i].amount += 1;
+				}
 			}
 		}
 	}
