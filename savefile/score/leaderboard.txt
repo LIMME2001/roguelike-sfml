@@ -1,19 +1,19 @@
 <<<<<<< HEAD
-##love
-###love
+#asf
+#asf
 l,78.37
 love,50.84
-####love
+#asf
 lo,33.45
 sa,32.88
 le,29.95
 sa,29.21
 lvoe,26.93
 =======
-##afram
-###afram
+#asf
+#asf
 Meta,104.70
-####afram
+#asf
 asd,64.68
 afram,40.68
 Meta,31.48
@@ -56,9 +56,9 @@ aaa,0
 aaa,0
 aaa,0
 <<<<<<< HEAD
-#####love
+#asf
 =======
-#####afram
+#asf
 >>>>>>> temp
 kemppe,147.82
 aaa,60

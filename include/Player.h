@@ -28,7 +28,8 @@ public:
     int xp_collected_this_level(); //Used for xp bar
     int xp_needed();
     int get_projectile_state() const;
-
+    int get_xp() const;
+    int get_pickup_radius() const;
 
 private:
     sf::FloatRect w_rect;
