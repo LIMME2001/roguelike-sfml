@@ -15,7 +15,7 @@ Player::Player(sf::Vector2f spawn_pos, int health, float speed, int pickup_radiu
     current_level = 1;
 
     // Set damage frequency
-    damage_frequency = 1;
+    damage_frequency = FLOAT_SETTINGS["player_damage_frequency"];
 
     //sprite.setTexture(TextureManager::load("resources/images/playersmall.png"));
     sprite.setTexture(TextureManager::load(STRING_SETTINGS["player_textures"]));

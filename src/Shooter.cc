@@ -15,6 +15,7 @@ using namespace std;
 Shooter::Shooter(sf::Vector2f spawn_pos, int HPspawn, float speed, int move_radius, Element* temp_player_pointer) : Enemy(spawn_pos, HPspawn, speed, temp_player_pointer), move_radius{move_radius}
 {
     index = 2;
+    damage_frequency = FLOAT_SETTINGS["shooter_damage_frequency"];
 
     sprite.setTexture(TextureManager::load(STRING_SETTINGS["shooter_image"]));
     sf::FloatRect original_rect = sprite.getGlobalBounds();
@@ -25,8 +26,6 @@ Shooter::Shooter(sf::Vector2f spawn_pos, int HPspawn, float speed, int move_radi
     sprite.setScale(scale_factor, scale_factor);
     sprite.setOrigin(original_rect.width / 2.0f, original_rect.height / 2.0f);
 
-    // Set damage_frequency
-    damage_frequency = 1;
 }
 
 void Shooter::update()

@@ -27,7 +27,7 @@ Runner::Runner(sf::Vector2f spawn_pos, int HPspawn, float speed, Element* temp_p
     sprite.setOrigin(original_rect.width / 2.0f, original_rect.height / 2.0f);
 
     // Set damage_frequency
-    damage_frequency = 1;
+    damage_frequency = FLOAT_SETTINGS["runner_damage_frequency"];
 }
 
 void Runner::update() {
