@@ -31,15 +31,15 @@ string,heart_image,resources/images/heart/heart1.png
 int,runner_hp,1
 int,runner_size,48
 float,runner_speed,1
-float,runner_damage_frequency,1
-string,runner_image,resources/images/runner/runner2.png
+float,runner_damage_frequency,0
+string,runner_image,resources/images/runner/runner1.png
 
 # Shooter variables
 int,shooter_hp,1
 int,shooter_size,48
 int,move_radius,300
 float,shooter_speed,1
-float,shooter_damage_frequency,1
+float,shooter_damage_frequency,0
 string,shooter_image,resources/images/shooter/shooter3.png
 
 # xp variables
