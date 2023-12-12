@@ -50,6 +50,8 @@ https://opengameart.org/content/asteroid-1                  (obstacle1.png)
 https://opengameart.org/content/set-faction9-spaceships     (shooter1.png)
 https://opengameart.org/content/alien-spaceship-sprite-pack (shooter2.png)
 https://opengameart.org/content/astrominer-sprites          (shooter3.png)
+https://opengameart.org/content/assets-free-laser-bullets-pack-2020 (Projectiles)
+
 
 ### Sounds
 https://www.youtube.com/watch?v=Xa90OVJkBos (Game music)
