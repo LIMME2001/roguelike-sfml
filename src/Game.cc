@@ -356,7 +356,7 @@ void Game::get_upgrade(int button_i)
 			}
 			else if(upgrades[i].name == "More Guns")
 			{
-				if(static_cast<Player*>(elements.front()) -> get_projectile_state() < 4)
+				if(static_cast<Player*>(elements.front()) -> get_projectile_state() < 3)
 				{	
 					static_cast<Player*>(elements.front()) -> upgrade_projectile_state();
 					reset_after_upgrade();
