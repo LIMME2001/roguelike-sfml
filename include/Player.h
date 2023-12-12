@@ -25,6 +25,8 @@ public:
     void upgrade_speed();
     int xp_collected_this_level(); //Used for xp bar
     int xp_needed();
+    bool get_double_projectile() const;
+
 
 private:
     sf::FloatRect w_rect;
@@ -35,6 +37,9 @@ private:
     int texture_id;
     bool is_moving;
     bool moving_left;
+
+    bool double_projectile;
+
     
     sf::Clock clock;
     sf::IntRect textures[7];

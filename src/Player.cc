@@ -227,6 +227,11 @@ void Player::update()
     is_moving = (has_moved ? true : false);
 }
 
+bool Player::get_double_projectile() const {
+    return double_projectile;
+}
+
+
 // Check if Player should be able to shoot or not
 bool Player::shoot_projectile() {
     sf::Time seconds = shoot_counter.getElapsedTime();

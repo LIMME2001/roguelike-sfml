@@ -306,7 +306,21 @@ void Game::update(sf::RenderWindow& window)
 			if ( static_cast<Player*>(elements.front()) -> shoot_projectile() ) {
 				// Spawn new projectile if conditions met
 				SoundManager::play(STRING_SETTINGS["gunshot_sound"]);
-				elements.push_back(new Projectile(elements.front()->get_pos(), static_cast<sf::Vector2f>(sf::Mouse::getPosition(window)), INT_SETTINGS["proj_hp"], FLOAT_SETTINGS["proj_speed"], true));
+				sf::Vector2f mouse_vector = static_cast<sf::Vector2f>(sf::Mouse::getPosition(window));
+				
+				if ( static_cast<Player*>(elements.front()) -> get_double_projectile() == true ) {
+					sf::Vector2f double_vector1 = sf::Vector2f(mouse_vector.x+ 15, mouse_vector.y + 15);
+					sf::Vector2f double_vector2 = sf::Vector2f(mouse_vector.x- 15, mouse_vector.y - 15); 
+					elements.push_back(new Projectile(elements.front()->get_pos(), double_vector1, INT_SETTINGS["proj_hp"], FLOAT_SETTINGS["proj_speed"], true));
+					elements.push_back(new Projectile(elements.front()->get_pos(), double_vector2, INT_SETTINGS["proj_hp"], FLOAT_SETTINGS["proj_speed"], true));
+				}
+				else {
+					elements.push_back(new Projectile(elements.front()->get_pos(), mouse_vector, INT_SETTINGS["proj_hp"], FLOAT_SETTINGS["proj_speed"], true));
+				}
+			
+
+
+
 			}
 		}
 
