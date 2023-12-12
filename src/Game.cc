@@ -22,7 +22,7 @@
 #include <algorithm>
 #include <random>
 
-Game::Game() : State(), time_alive{}, running{true}, game_over{false}, game_text{}, elements{}, xp_bar{}, upgrade_state{false}, upgrade_time{0}, bg(sf::Vector2f(INT_SETTINGS["window_width"], INT_SETTINGS["window_height"])), number_of_upgrades{4}
+Game::Game() : State(), time_alive{}, running{true}, game_over{false}, game_text{}, elements{}, xp_bar{}, upgrade_state{false}, upgrade_time{0}, bg(sf::Vector2f(INT_SETTINGS["window_width"], INT_SETTINGS["window_height"])), number_of_upgrades{6}
 {
 	// Set background texture
 	background.setTexture(TextureManager::load(STRING_SETTINGS["game_bg"]));
@@ -124,6 +124,8 @@ void Game::initialize_upgrade_state()
 	upgrades[1]	= {"Magnet", "Increases XP pick-up radius.", 1, 0, 1};
 	upgrades[2]	= {"First Aid", "Get one heart back.", 2, 0, 2};
 	upgrades[3]	= {"More Guns", "Shoot one more shot", 3, 0, -1};
+	upgrades[4]	= {"Faster Bullets", "Go cray cray", 4, 0, -1};
+	upgrades[5]	= {"Rapid Fire Shooting", "EVEN MORE cray cray", 5, 0, -1};
 }
 
 // Reads file with obstacles and adds them to the game
@@ -356,6 +358,18 @@ void Game::get_upgrade(int button_i)
 					reset_after_upgrade();
 					upgrades[i].amount += 1;
 				}
+			}
+			else if(upgrades[i].name == "Faster Bullets")
+			{
+				static_cast<Player*>(elements.front()) -> upgrade_projectile_speed();
+				reset_after_upgrade();
+				upgrades[i].amount += 1;
+			}
+			else if(upgrades[i].name == "Rapid Fire Shooting")
+			{
+				static_cast<Player*>(elements.front()) -> upgrade_attack_speed();
+				reset_after_upgrade();
+				upgrades[i].amount += 1;
 			}
 		}
 	}
