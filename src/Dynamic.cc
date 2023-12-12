@@ -13,7 +13,16 @@ void Dynamic::move(const sf::Vector2f& vel)
 
 void Dynamic::update_health(int d_hp)
 {
-    health += d_hp;
+    sf::Time seconds = damage_clock.getElapsedTime();
+    if ( seconds.asSeconds() >= damage_frequency ) {        // damage_frequenzy unique for every entity
+        
+        // Update health if conditions met
+        health += d_hp;
+
+        // Update damage_clock to hinder insta-death
+        sf::Time elapsed { damage_clock.restart() };
+    
+    }
 }
 
 int Dynamic::get_health() const

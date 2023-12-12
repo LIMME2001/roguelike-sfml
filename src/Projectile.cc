@@ -28,6 +28,9 @@ Projectile::Projectile(sf::Vector2f start, sf::Vector2f end, int hp, float speed
     angle = atan2(vel.y, vel.x);
     sprite.setRotation(angle * 180 / (atan(1) * 4)); //atan(1)*4 = pi
 
+    // Set damage frequency (so that it insta-dies)
+    damage_frequency = 0;
+
     // Screen size
     width = INT_SETTINGS["window_width"];
     height = INT_SETTINGS["window_height"];

@@ -14,6 +14,9 @@ Player::Player(sf::Vector2f spawn_pos, int health, float speed, int pickup_radiu
 {
     current_level = 1;
 
+    // Set damage frequency
+    damage_frequency = 1;
+
     //sprite.setTexture(TextureManager::load("resources/images/playersmall.png"));
     sprite.setTexture(TextureManager::load(STRING_SETTINGS["player_textures"]));
     for (int i = 0; i < 3; ++i)
@@ -86,10 +89,9 @@ void Player::collision(Element* const other)
         increase_xp(static_cast<XP*>(other)->get_xp_value());
     }
 
-    //Projectile collide with Enemy
-    if (dynamic_cast<Runner*>(other))
-    {
-        update_health(-1);
+    //Player collide with Runner
+    if (dynamic_cast<Runner*>(other)) {
+       update_health(-1);
     }
 
     //Projectile collide with Enemy

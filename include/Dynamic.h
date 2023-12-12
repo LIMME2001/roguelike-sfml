@@ -14,6 +14,9 @@ protected:
 	int health;
 	float speed;
 
+	sf::Clock damage_clock; // Makes sure entity can't take damage every frame
+	float damage_frequency;
+
 	void move(const sf::Vector2f& vel);
 
 	virtual bool check_distance();
