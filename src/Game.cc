@@ -8,6 +8,7 @@
 #include "Player.h"
 #include "Runner.h"
 #include "Shooter.h"
+#include "Sprinter.h"
 #include "Obstacle.h"
 #include "Projectile.h"
 #include "Settings.h"
@@ -246,6 +247,36 @@ void Game::spawn_shooter(Element* player_pointer) {
 	temp_shooter->player_pointer = player_pointer;
 }
 
+void Game::spawn_sprinter(Element* player_pointer) {
+	int side = std::rand() / (( RAND_MAX + 1u ) / 4 ); // Random side 0-3
+	Element* temp_sprinter;
+
+	int enemy_hp = INT_SETTINGS["sprinter_hp"];
+	float enemy_speed = FLOAT_SETTINGS["sprinter_speed"];
+
+	float rand_x_pos = rand() % INT_SETTINGS["window_width"];
+	float rand_y_pos = rand() % INT_SETTINGS["window_height"];
+
+	if (side == 0)
+	{
+		temp_sprinter = new Sprinter(sf::Vector2f(0 - 32, rand_y_pos), enemy_hp, enemy_speed);
+	}
+	else if (side == 1)
+	{
+		temp_sprinter = new Sprinter(sf::Vector2f(INT_SETTINGS["window_width"] + 32, rand_y_pos), enemy_hp, enemy_speed);
+	}
+	else if (side == 2)
+	{
+		temp_sprinter = new Sprinter(sf::Vector2f(rand_x_pos, 0 - 32), enemy_hp, enemy_speed);
+	}
+	else
+	{
+		temp_sprinter = new Sprinter(sf::Vector2f(rand_x_pos, INT_SETTINGS["window_height"] + 32), enemy_hp, enemy_speed);
+	}
+	elements.push_back(temp_sprinter);
+	temp_sprinter->player_pointer = player_pointer;
+}
+
 void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWindow& window)
 {
 	// Close window
@@ -349,6 +380,7 @@ void Game::update()
 		// Spawn enemies
 		if (check_spawn_enemy()) spawn_runner(elements.front());
 		if (check_spawn_enemy()) spawn_shooter(elements.front());
+		if (check_spawn_enemy()) spawn_sprinter(elements.front());
 
 		// Update each element
 		sf::Vector2f player_coords = elements.front()->get_pos();

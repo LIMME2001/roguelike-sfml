@@ -38,6 +38,12 @@ int,move_radius,300
 float,shooter_speed,1
 string,shooter_image,resources/images/shooter/shooter1.png
 
+# Sprinter variables
+int,sprinter_hp,1
+int,sprinter_size,48
+float,sprinter_speed,3
+string,sprinter_image,resources/images/sprinter/sprinter1.png
+
 # xp variables
 int,xp_value,1
 float,xp_speed,3

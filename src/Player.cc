@@ -5,6 +5,7 @@
 #include "Obstacle.h"
 #include "Runner.h"
 #include "Shooter.h"
+#include "Sprinter.h"
 #include "Projectile.h"
 #include "Settings.h"
 #include <cmath>
@@ -92,6 +93,11 @@ void Player::collision(Element* const other)
     //Player collide with Runner
     if (dynamic_cast<Runner*>(other)) {
        update_health(-1);
+    }
+
+    //Player collilde with Sprinter
+    if (dynamic_cast<Sprinter*>(other)) {
+        update_health(-1);
     }
 
     //Projectile collide with Enemy

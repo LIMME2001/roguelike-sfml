@@ -1,5 +1,6 @@
 #include "Enemy.h"
 #include "Runner.h"
+#include "Sprinter.h"
 #include "Projectile.h"
 #include "SoundManager.h"
 #include "TextureManager.h"

@@ -3,6 +3,7 @@
 #include "Obstacle.h"
 #include "Player.h"
 #include "Runner.h"
+#include "Sprinter.h"
 #include "Element.h"
 #include "Shooter.h"
 #include "Settings.h"
@@ -71,6 +72,14 @@ void Projectile::collision(Element* const other)
 
     //Projectile collide with Enemy
     if (dynamic_cast<Shooter*>(other))
+    {
+        if (player_shot) {
+            update_health(-1);
+        }
+    }
+
+    //Projectil collid with Enemy
+    if (dynamic_cast<Sprinter*>(other))
     {
         if (player_shot) {
             update_health(-1);
