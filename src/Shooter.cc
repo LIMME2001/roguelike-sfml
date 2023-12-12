@@ -67,7 +67,7 @@ bool Shooter::shoot_projectile() {
     sf::Time seconds = time_alive.getElapsedTime();
 
     if ( seconds.asSeconds() >= 2 && enable_shoot ) {
-        sf::Time elapsed { time_alive.restart() };
+        time_alive.restart();
         return true;
     }
 

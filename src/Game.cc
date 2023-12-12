@@ -12,6 +12,7 @@
 #include "Projectile.h"
 #include "Settings.h"
 #include "Xp.h"
+#include "Explosion.h"
 #include "SoundManager.h"
 #include "TextureManager.h"
 #include <SFML/Audio.hpp>
@@ -486,8 +487,10 @@ void Game::update(sf::RenderWindow& window)
 			{
 				if (elements.at(i)->collides(elements.at(j)))
 				{
+					
 					elements.at(i)->collision(elements.at(j));
 					elements.at(j)->collision(elements.at(i));
+
 				}
 			}
 		}
@@ -566,12 +569,17 @@ void Game::update(sf::RenderWindow& window)
 		// Remove objects
 		for (unsigned i {0}; i < elements.size();) {
 			if (elements.at(i) -> is_removed()) {
-				if (elements.at(i) -> get_index() == 1 || elements.at(i) -> get_index() == 2)
+				if (elements.at(i) -> get_index() == 1 || elements.at(i) -> get_index() == 2 || elements.at(i) -> get_index() == 3 )
 				{
 					Element* temp_xp = new XP(elements.at(i)->get_pos(), 1, FLOAT_SETTINGS["xp_speed"], INT_SETTINGS["xp_value"]);
 					elements.push_back(temp_xp);
 					temp_xp->player_pointer = elements.front();
+
+					// Enemy explode when killed (if mashine)
+					if (elements.at(i) -> get_index() != 3) { elements.push_back( new Explosion(elements.at(i) -> get_pos()) ); }
+					
 				}
+				
 				std::swap(elements.at(i), elements.back());
 				delete elements.back();
 				elements.pop_back();
