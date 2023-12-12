@@ -245,6 +245,9 @@ void Player::upgrade_attack_speed() {
     attack_speed = attack_speed+0.3;
 }
 
+void Player::upgrade_projectile_state() {
+    projectile_state = projectile_state+1;
+}
 
 // Check if Player should be able to shoot or not
 bool Player::shoot_projectile() {

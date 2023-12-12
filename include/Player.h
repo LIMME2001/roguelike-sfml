@@ -37,6 +37,7 @@ public:
     void upgrade_speed();
     void upgrade_projectile_speed();
     void upgrade_attack_speed();
+    void upgrade_projectile_state();
 
 private:
     sf::FloatRect w_rect;
