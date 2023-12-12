@@ -101,13 +101,22 @@ void Game::initialize_upgrade_state()
 		setup_menu_text(game_font, upgrade_text[i], sf::Color::Yellow, chars[i], INT_SETTINGS["window_height"]/7, "topleft", sf::Vector2f(upgrade_text[i-1].getGlobalBounds().left + upgrade_text[i-1].getGlobalBounds().width + distance, upgrade_text[i-1].getGlobalBounds().top));
 		distance = 5;
 	}
+	text_height = upgrade_text[0].getGlobalBounds().top;
 
-	add_button(upgrade_button[0], sf::Vector2f(INT_SETTINGS["window_width"]/1.5f, INT_SETTINGS["window_width"]/12), "top", sf::Vector2f(text_rect.left + text_rect.width / 2.0f, text_rect.top  + text_rect.height+80), sf::Color::Yellow, 10, sf::Color::Transparent);
+	add_button(upgrade_button[0], sf::Vector2f(INT_SETTINGS["window_width"]/1.5f, INT_SETTINGS["window_width"]/12), "top", sf::Vector2f(text_rect.left + text_rect.width / 2.0f, text_rect.top  + text_rect.height+80), sf::Color::Yellow, 10, sf::Color{0,0,0, 200});
 	text_rect = upgrade_button[0].getGlobalBounds();
-	setup_menu_text(game_font, upgrade_text[9], sf::Color::Yellow, "WD-40", INT_SETTINGS["window_height"]/30, "topleft", sf::Vector2f(text_rect.left + text_rect.width/7, text_rect.top + 15));
+	setup_menu_text(game_font, upgrade_text[9], sf::Color::Yellow, "WD-40", INT_SETTINGS["window_height"]/25, "topleft", sf::Vector2f(text_rect.left + text_rect.width/7, text_rect.top + 15));
 	setup_menu_text(game_font, upgrade_text[10], sf::Color::Yellow, "Increases the speed of the player.", INT_SETTINGS["window_height"]/30, "topleft", sf::Vector2f(text_rect.left + 15, text_rect.top + text_rect.height/2));
 	
-	text_height = upgrade_text[0].getGlobalBounds().top;
+	add_button(upgrade_button[1], sf::Vector2f(INT_SETTINGS["window_width"]/1.5f, INT_SETTINGS["window_width"]/12), "top", sf::Vector2f(text_rect.left + text_rect.width / 2.0f, text_rect.top  + text_rect.height+20), sf::Color::Yellow, 10, sf::Color{0,0,0, 200});
+	text_rect = upgrade_button[1].getGlobalBounds();
+	setup_menu_text(game_font, upgrade_text[11], sf::Color::Yellow, "Magnet", INT_SETTINGS["window_height"]/25, "topleft", sf::Vector2f(text_rect.left + text_rect.width/7, text_rect.top + 15));
+	setup_menu_text(game_font, upgrade_text[12], sf::Color::Yellow, "Increases XP pick-up radius.", INT_SETTINGS["window_height"]/30, "topleft", sf::Vector2f(text_rect.left + 15, text_rect.top + text_rect.height/2));
+	
+	add_button(upgrade_button[2], sf::Vector2f(INT_SETTINGS["window_width"]/1.5f, INT_SETTINGS["window_width"]/12), "top", sf::Vector2f(text_rect.left + text_rect.width / 2.0f, text_rect.top  + text_rect.height+20), sf::Color::Yellow, 10, sf::Color{0,0,0, 200});
+	text_rect = upgrade_button[2].getGlobalBounds();
+	setup_menu_text(game_font, upgrade_text[13], sf::Color::Yellow, "First Aid", INT_SETTINGS["window_height"]/25, "topleft", sf::Vector2f(text_rect.left + text_rect.width/7, text_rect.top + 15));
+	setup_menu_text(game_font, upgrade_text[14], sf::Color::Yellow, "Get one heart back.", INT_SETTINGS["window_height"]/30, "topleft", sf::Vector2f(text_rect.left + 15, text_rect.top + text_rect.height/2));
 }
 
 // Reads file with obstacles and adds them to the game
@@ -240,18 +249,14 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 		if(level > 1)
 		{
 			upgrade_state = true;
+			upgrade_time = 0;
 			game_music.setVolume(30);
+			bg.setFillColor(sf::Color(0, 0, 0, 20));
 		}
-
-		Element* temp_element = elements.front();
-		Player* temp_player = dynamic_cast<Player*>(temp_element);		
-		temp_player->upgrade_speed();
-		temp_player->upgrade_pickup_radius();
 	}
 
 	if (running && !upgrade_state)
 	{
-
 		// Checks if player should be able to shoot. May need balancing.
 		if ( sf::Mouse::isButtonPressed( sf::Mouse::Left )) {
 			if ( static_cast<Player*>(elements.front()) -> shoot_projectile() ) {
@@ -262,15 +267,41 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 		}
 	}
 
-	//if(upgrade_state)
+	//Upgrade
+	if(upgrade_state && upgrade_time > 1.5)
+	{
+		if (event.type == sf::Event::MouseButtonPressed)
+		{
+			sf::Vector2f mouse_pos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(window));
 
+			
+			if (upgrade_button[0].getGlobalBounds().contains(mouse_pos))
+			{
+				static_cast<Player*>(elements.front()) -> upgrade_speed();
+				reset_after_upgrade();
+			}
+			if (upgrade_button[1].getGlobalBounds().contains(mouse_pos))
+			{
+				static_cast<Player*>(elements.front()) -> upgrade_pickup_radius();
+				reset_after_upgrade();
+			}
+			if (upgrade_button[2].getGlobalBounds().contains(mouse_pos))
+			{	
+				if(static_cast<Player*>(elements.front()) -> get_health() < 3)
+				{	
+					static_cast<Player*>(elements.front()) ->update_health(1);
+					reset_after_upgrade();
+				}
+			}
+		}
+	}
 
 	if (event.type == sf::Event::KeyPressed)
 	{
 		// Escape pressed
 		if (event.key.code == sf::Keyboard::E)
 		{
-			upgrade_state = !upgrade_state ;
+			upgrade_state = !upgrade_state;
 			game_music.setVolume(100);
 			gametime.restart();
 		}
@@ -289,6 +320,13 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 			}
 		}
 	}
+}
+
+void Game::reset_after_upgrade()
+{
+	upgrade_state = false;
+	game_music.setVolume(100);
+	gametime.restart();
 }
 
 void Game::update()
@@ -429,6 +467,14 @@ void Game::update()
 			upgrade_text[i].setPosition(text_rect.left, text_height + 60*std::sin(upgrade_time + i*15*3.14159/180));
 		}
 		upgrade_time += 0.05;
+
+		//update background color 
+		sf::Color currentColor = bg.getFillColor();
+		int colorShiftSpeed = 1;
+		currentColor.r = static_cast<sf::Uint8>((std::sin(colorShiftSpeed * upgrade_time) + 1) * 127.5);
+        currentColor.g = static_cast<sf::Uint8>((std::sin(colorShiftSpeed * upgrade_time + 2) + 1) * 127.5);
+        currentColor.b = static_cast<sf::Uint8>((std::sin(colorShiftSpeed * upgrade_time + 4) + 1) * 127.5);
+        bg.setFillColor(currentColor);
 	}
 }
 
@@ -462,15 +508,14 @@ void Game::render(sf::RenderWindow & window)
 	// If in upgrade state
 	if(running && !game_over && upgrade_state)
 	{
-		bg.setFillColor(sf::Color(0, 255, 0, 100));
 		window.draw(bg);
-		for (sf::Text upgrade_t : upgrade_text)
-		{
-			window.draw(upgrade_t);
-		}
 		for (sf::RectangleShape upgrade_b : upgrade_button)
 		{
 			window.draw(upgrade_b);
+		}
+		for (sf::Text upgrade_t : upgrade_text)
+		{
+			window.draw(upgrade_t);
 		}
 	}
 	

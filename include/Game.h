@@ -25,6 +25,7 @@ public:
 	int getPlayerLevel();
 	bool check_spawn_enemy();
 	void initialize_upgrade_state();
+	void reset_after_upgrade();
 
 private:
 	float time_alive;
@@ -41,8 +42,8 @@ private:
 	int level;
 	sf::RectangleShape xp_bar[3];
 	bool upgrade_state;
-	sf::Text upgrade_text[11];
-	sf::RectangleShape upgrade_button[1];
+	sf::Text upgrade_text[15];
+	sf::RectangleShape upgrade_button[3];
 	float upgrade_time;
 	int text_height;
 	sf::RectangleShape bg;

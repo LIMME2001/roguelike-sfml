@@ -8,6 +8,8 @@ class Dynamic : public Element
 {
 public:
 	Dynamic(sf::Vector2f spawn_pos, int hp, float speed);
+	void update_health(int d_hp);
+	int get_health() const;
 protected:
 	int health;
 	float speed;
@@ -15,9 +17,6 @@ protected:
 	void move(const sf::Vector2f& vel);
 
 	virtual bool check_distance();
-	void update_health(int d_hp);
-	int get_health() const;
-
 };
 
 #endif
