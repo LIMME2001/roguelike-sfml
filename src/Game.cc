@@ -406,7 +406,7 @@ void Game::update()
 			readfile.close();
 			std::ofstream output;
 			output.open ("savefile/score/leaderboard.txt");
-			for (int i = 0; i < data.size(); ++i)
+			for (unsigned long int i = 0; i < data.size(); ++i)
 			{
 				if (data[i][0].at(0) == '#')
 					output << username.insert(0, 1, '#') << std::endl;

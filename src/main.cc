@@ -103,7 +103,7 @@ void set_username()
 	readfile.close();
 	std::ofstream output;
 	output.open ("savefile/score/leaderboard.txt");
-	for (int i = 0; i < data.size(); ++i)
+	for (long unsigned int i = 0; i < data.size(); ++i)
 	{
 		output << data[i] << "\n";
 	}

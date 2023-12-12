@@ -15,7 +15,7 @@ OBJDIR := objdir
 CCC = g++
 
 # Compiling flags
-CCFLAGS=-std=c++17 -Wall -Wextra
+CCFLAGS=-std=c++17 -Wall -Wextra -Wno-unused-parameter
 LDFLAGS=-lsfml-window -lsfml-graphics -lsfml-system -lsfml-audio
 
 # Object modules

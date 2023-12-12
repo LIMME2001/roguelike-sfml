@@ -13,7 +13,7 @@ int Element::get_index()
 }
 
 int Element::get_player_level()
-{}
+{return 0;}
 
 
 sf::Vector2f Element::get_pos()
