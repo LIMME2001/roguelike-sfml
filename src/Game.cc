@@ -105,18 +105,30 @@ void Game::initialize_upgrade_state()
 
 	add_button(upgrade_button[0], sf::Vector2f(INT_SETTINGS["window_width"]/1.5f, INT_SETTINGS["window_width"]/12), "top", sf::Vector2f(text_rect.left + text_rect.width / 2.0f, text_rect.top  + text_rect.height+80), sf::Color::Yellow, 10, sf::Color{0,0,0, 200});
 	text_rect = upgrade_button[0].getGlobalBounds();
-	setup_menu_text(game_font, upgrade_text[9], sf::Color::Yellow, "WD-40", INT_SETTINGS["window_height"]/25, "topleft", sf::Vector2f(text_rect.left + text_rect.width/7, text_rect.top + 15));
-	setup_menu_text(game_font, upgrade_text[10], sf::Color::Yellow, "Increases the speed of the player.", INT_SETTINGS["window_height"]/30, "topleft", sf::Vector2f(text_rect.left + 15, text_rect.top + text_rect.height/2));
+	setup_menu_text(game_font, upgrade_text[9], sf::Color::Yellow, "WD-40", INT_SETTINGS["window_height"]/20, "topleft", sf::Vector2f(text_rect.left + text_rect.width/7, text_rect.top + 20));
+	setup_menu_text(game_font, upgrade_text[10], sf::Color::Yellow, "Increases the speed of the player.", INT_SETTINGS["window_height"]/30, "left", sf::Vector2f(text_rect.left + text_rect.width/7, text_rect.top + 3*(text_rect.height-20)/4));
 	
 	add_button(upgrade_button[1], sf::Vector2f(INT_SETTINGS["window_width"]/1.5f, INT_SETTINGS["window_width"]/12), "top", sf::Vector2f(text_rect.left + text_rect.width / 2.0f, text_rect.top  + text_rect.height+20), sf::Color::Yellow, 10, sf::Color{0,0,0, 200});
 	text_rect = upgrade_button[1].getGlobalBounds();
-	setup_menu_text(game_font, upgrade_text[11], sf::Color::Yellow, "Magnet", INT_SETTINGS["window_height"]/25, "topleft", sf::Vector2f(text_rect.left + text_rect.width/7, text_rect.top + 15));
-	setup_menu_text(game_font, upgrade_text[12], sf::Color::Yellow, "Increases XP pick-up radius.", INT_SETTINGS["window_height"]/30, "topleft", sf::Vector2f(text_rect.left + 15, text_rect.top + text_rect.height/2));
+	setup_menu_text(game_font, upgrade_text[11], sf::Color::Yellow, "Magnet", INT_SETTINGS["window_height"]/20, "topleft", sf::Vector2f(text_rect.left + text_rect.width/7, text_rect.top + 20));
+	setup_menu_text(game_font, upgrade_text[12], sf::Color::Yellow, "Increases XP pick-up radius.", INT_SETTINGS["window_height"]/30, "left", sf::Vector2f(text_rect.left + text_rect.width/7, text_rect.top + 3*(text_rect.height-20)/4));
 	
 	add_button(upgrade_button[2], sf::Vector2f(INT_SETTINGS["window_width"]/1.5f, INT_SETTINGS["window_width"]/12), "top", sf::Vector2f(text_rect.left + text_rect.width / 2.0f, text_rect.top  + text_rect.height+20), sf::Color::Yellow, 10, sf::Color{0,0,0, 200});
 	text_rect = upgrade_button[2].getGlobalBounds();
-	setup_menu_text(game_font, upgrade_text[13], sf::Color::Yellow, "First Aid", INT_SETTINGS["window_height"]/25, "topleft", sf::Vector2f(text_rect.left + text_rect.width/7, text_rect.top + 15));
-	setup_menu_text(game_font, upgrade_text[14], sf::Color::Yellow, "Get one heart back.", INT_SETTINGS["window_height"]/30, "topleft", sf::Vector2f(text_rect.left + 15, text_rect.top + text_rect.height/2));
+	setup_menu_text(game_font, upgrade_text[13], sf::Color::Yellow, "First Aid", INT_SETTINGS["window_height"]/20, "topleft", sf::Vector2f(text_rect.left + text_rect.width/7, text_rect.top + 20));
+	setup_menu_text(game_font, upgrade_text[14], sf::Color::Yellow, "Get one heart back.", INT_SETTINGS["window_height"]/30, "left", sf::Vector2f(text_rect.left + text_rect.width/7, text_rect.top + 3*(text_rect.height-20)/4));
+	
+	upgrade_icon[0].setTexture(TextureManager::load("resources/images/WD40.png"));
+	upgrade_icon[1].setTexture(TextureManager::load("resources/images/magnet.png"));
+	upgrade_icon[2].setTexture(TextureManager::load("resources/images/firstaid.png"));
+
+	for(int i = 0; i < 3; i++)
+	{
+		upgrade_icon[i].setOrigin(0,0);
+		text_rect = upgrade_button[i].getGlobalBounds();
+		upgrade_icon[i].setScale((text_rect.height-40) / upgrade_icon[i].getLocalBounds().width, (text_rect.height-40) / upgrade_icon[i].getLocalBounds().width);
+		upgrade_icon[i].setPosition(text_rect.left+20,text_rect.top+20);
+	}
 }
 
 // Reads file with obstacles and adds them to the game
@@ -516,6 +528,10 @@ void Game::render(sf::RenderWindow & window)
 		for (sf::Text upgrade_t : upgrade_text)
 		{
 			window.draw(upgrade_t);
+		}
+		for (sf::Sprite upgrade_i : upgrade_icon)
+		{
+			window.draw(upgrade_i);
 		}
 	}
 	

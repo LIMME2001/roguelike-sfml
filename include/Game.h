@@ -47,6 +47,7 @@ private:
 	float upgrade_time;
 	int text_height;
 	sf::RectangleShape bg;
+	sf::Sprite upgrade_icon[3];
 };
 
 #endif
