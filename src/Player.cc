@@ -243,3 +243,20 @@ bool Player::shoot_projectile() {
 
     return false;
 }
+
+float Player::projectile_speed()
+{   
+    float player_projectile_speed {FLOAT_SETTINGS["proj_speed"]};
+
+    if (current_level == 1) 
+    {
+        return player_projectile_speed;
+    }
+
+    else {
+
+        player_projectile_speed = get_player_level() + player_projectile_speed;
+
+        return player_projectile_speed;
+    }
+}
