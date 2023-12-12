@@ -18,6 +18,8 @@ Player::Player(sf::Vector2f spawn_pos, int health, float speed, int pickup_radiu
     // Set damage frequency
     damage_frequency = FLOAT_SETTINGS["player_damage_frequency"];
 
+    index = 11;
+
     //sprite.setTexture(TextureManager::load("resources/images/playersmall.png"));
     sprite.setTexture(TextureManager::load(STRING_SETTINGS["player_textures"]));
     for (int i = 0; i < 3; ++i)
@@ -178,7 +180,7 @@ int Player::get_pickup_radius() const
 void Player::update()
 {
     // Animate player
-    if (clock.getElapsedTime().asSeconds() > FLOAT_SETTINGS["animation_speed"])
+    if (clock.getElapsedTime().asSeconds() > FLOAT_SETTINGS["player_animation_speed"])
     {
         if (is_moving)
         {
@@ -254,7 +256,7 @@ bool Player::shoot_projectile() {
     sf::Time seconds = shoot_counter.getElapsedTime();
     if ( seconds.asSeconds() >= 0.6 * pow(0.8, get_attack_speed())) //get_attack_speed()+1)
     {
-        sf::Time elapsed { shoot_counter.restart() };
+        shoot_counter.restart();
         return true;
     }
 
