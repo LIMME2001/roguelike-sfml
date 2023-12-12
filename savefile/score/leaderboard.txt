@@ -1,6 +1,8 @@
 ##love
 ###love
 l,78.37
+love,50.84
+####love
 lo,33.45
 sa,32.88
 le,29.95
@@ -19,6 +21,8 @@ asd,15.22
 asd,14.81
 asd,14.25
 love,14.05
+lvoe,13.54
+love,13.41
 asd,13.25
 lo,13.25
 asd,12.15
@@ -41,7 +45,7 @@ aaa,0
 aaa,0
 aaa,0
 aaa,0
-####love
+#####love
 kemppe,147.82
 aaa,60
 bbb,50

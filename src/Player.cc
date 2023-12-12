@@ -227,8 +227,8 @@ void Player::update()
     is_moving = (has_moved ? true : false);
 }
 
-bool Player::get_double_projectile() const {
-    return double_projectile;
+int Player::get_projectile_state() const {
+    return projectile_state;
 }
 
 

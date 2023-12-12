@@ -25,7 +25,7 @@ public:
     void upgrade_speed();
     int xp_collected_this_level(); //Used for xp bar
     int xp_needed();
-    bool get_double_projectile() const;
+    int get_projectile_state() const;
 
 
 private:
@@ -38,7 +38,7 @@ private:
     bool is_moving;
     bool moving_left;
 
-    bool double_projectile;
+    int projectile_state;
 
     
     sf::Clock clock;
