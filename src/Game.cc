@@ -481,12 +481,12 @@ void Game::update()
 		upgrade_time += 0.05;
 
 		//update background color 
-		sf::Color currentColor = bg.getFillColor();
-		int colorShiftSpeed = 1;
-		currentColor.r = static_cast<sf::Uint8>((std::sin(colorShiftSpeed * upgrade_time) + 1) * 127.5);
-        currentColor.g = static_cast<sf::Uint8>((std::sin(colorShiftSpeed * upgrade_time + 2) + 1) * 127.5);
-        currentColor.b = static_cast<sf::Uint8>((std::sin(colorShiftSpeed * upgrade_time + 4) + 1) * 127.5);
-        bg.setFillColor(currentColor);
+		sf::Color current_color = bg.getFillColor();
+		int color_shift_speed = 1;
+		current_color.r = static_cast<sf::Uint8>((std::sin(color_shift_speed * upgrade_time) + 1) * 127.5);
+        current_color.g = static_cast<sf::Uint8>((std::sin(color_shift_speed * upgrade_time + 2) + 1) * 127.5);
+        current_color.b = static_cast<sf::Uint8>((std::sin(color_shift_speed * upgrade_time + 4) + 1) * 127.5);
+        bg.setFillColor(current_color);
 	}
 }
 

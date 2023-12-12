@@ -77,7 +77,7 @@ void State::add_button(sf::RectangleShape& button, const sf::Vector2f& size, con
 	else if (origin == "bottomright") button.setOrigin(sf::Vector2f(button_rect.left + button_rect.width,button_rect.top + button_rect.height));
 
 	button.setPosition(pos);
-	button.setOutlineColor(sf::Color::Yellow);
+	button.setOutlineColor(color);
 	button.setFillColor(fill);
 	button.setOutlineThickness(thickness);
 }
