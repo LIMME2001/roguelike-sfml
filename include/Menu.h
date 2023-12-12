@@ -12,7 +12,7 @@ public:
 	Menu(sf::RenderWindow& window);
 	void handle(sf::Event& event, std::stack<State*>& states, sf::RenderWindow& window) override;
 	void render(sf::RenderWindow& window) override;
-	void update() override;
+	void update(sf::RenderWindow& window) override;
 private:
 	void leaderboard(int width, int height);
 	sf::Font menu_font;

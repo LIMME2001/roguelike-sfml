@@ -11,7 +11,7 @@ public:
 	State();
 	virtual ~State() = default;
 	virtual void handle(sf::Event& event, std::stack<State*>& states, sf::RenderWindow& window) = 0;
-	virtual void update();
+	virtual void update(sf::RenderWindow& window) = 0;
 	virtual void render(sf::RenderWindow& window) = 0;
 	bool is_removed() const;
 protected:

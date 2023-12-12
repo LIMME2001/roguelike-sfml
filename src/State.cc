@@ -5,8 +5,6 @@
 
 State::State(): removed{false} {}
 
-void State::update() {}
-
 bool State::is_removed() const
 {
 	return removed;

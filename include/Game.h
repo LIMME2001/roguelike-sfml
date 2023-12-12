@@ -15,7 +15,7 @@ public:
 	Game();
 	~Game();
 	void handle(sf::Event& event, std::stack<State*>& states, sf::RenderWindow& window) override;
-	void update() override;
+	void update(sf::RenderWindow& window) override;
 	void render(sf::RenderWindow& window) override;
 
 	void load_new_game();

@@ -91,7 +91,7 @@ void Menu::leaderboard(int width, int height)
 }
 
 //Used for animations
-void Menu::update()
+void Menu::update(sf::RenderWindow& window)
 {
 	// if(1000 < startup_time.getElapsedTime().asMilliseconds() && filter.getFillColor().a !=0)
 	// {

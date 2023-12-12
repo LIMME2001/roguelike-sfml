@@ -232,18 +232,6 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 		}
 	}
 
-	if (running && !upgrade_state)
-	{
-		// Checks if player should be able to shoot. May need balancing.
-		if ( sf::Mouse::isButtonPressed( sf::Mouse::Left )) {
-			if ( static_cast<Player*>(elements.front()) -> shoot_projectile() ) {
-				// Spawn new projectile if conditions met
-				SoundManager::play(STRING_SETTINGS["gunshot_sound"]);
-				elements.push_back(new Projectile(elements.front()->get_pos(), static_cast<sf::Vector2f>(sf::Mouse::getPosition(window)), INT_SETTINGS["proj_hp"], FLOAT_SETTINGS["proj_speed"], true));
-			}
-		}
-	}
-
 	//Upgrade
 	if(upgrade_state && upgrade_time > 1.5)
 	{
@@ -306,12 +294,21 @@ void Game::reset_after_upgrade()
 	gametime.restart();
 }
 
-void Game::update()
+void Game::update(sf::RenderWindow& window)
 {
 	if (running && !game_over && !upgrade_state) {
 		// Spawn enemies
 		if (check_spawn_enemy()) spawn_runner(elements.front());
 		if (check_spawn_enemy()) spawn_shooter(elements.front());
+
+		// Shoot if player holds left mouse button and can shoot
+		if ( sf::Mouse::isButtonPressed( sf::Mouse::Left )) {
+			if ( static_cast<Player*>(elements.front()) -> shoot_projectile() ) {
+				// Spawn new projectile if conditions met
+				SoundManager::play(STRING_SETTINGS["gunshot_sound"]);
+				elements.push_back(new Projectile(elements.front()->get_pos(), static_cast<sf::Vector2f>(sf::Mouse::getPosition(window)), INT_SETTINGS["proj_hp"], FLOAT_SETTINGS["proj_speed"], true));
+			}
+		}
 
 		// Update each element
 		sf::Vector2f player_coords = elements.front()->get_pos();

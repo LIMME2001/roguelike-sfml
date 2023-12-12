@@ -54,7 +54,7 @@ int main()
 		}
 
 		// Update logic
-		current_state->update();
+		current_state->update(window);
 
 		// Draw on screen
 		current_state->render(window);
