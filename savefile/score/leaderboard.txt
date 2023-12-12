@@ -1,5 +1,4 @@
 #asd
-<<<<<<< HEAD
 asd,23.16
 asd,22.67
 asd,21.37
@@ -27,12 +26,8 @@ aaa,0
 aaa,0
 aaa,0
 #LinusG
-=======
-#asd
->>>>>>> temp
 kemppe,147.82
 aaa,60
-<<<<<<< HEAD
 bbb,50
 ccc,40
 LinusG,33.72
@@ -43,5 +38,3 @@ Linus,22.26
 eee,20
 LinusG,19.98
 LinusG,9.80
-=======
->>>>>>> temp

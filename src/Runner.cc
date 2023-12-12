@@ -17,7 +17,6 @@ Runner::Runner(sf::Vector2f spawn_pos, int HPspawn, float speed, Element* temp_p
 {
     index = 1;
 
-<<<<<<< HEAD
     sprite.setTexture(TextureManager::load(STRING_SETTINGS["runner_image"]));
     sf::FloatRect original_rect = sprite.getGlobalBounds();
 
@@ -29,8 +28,6 @@ Runner::Runner(sf::Vector2f spawn_pos, int HPspawn, float speed, Element* temp_p
 
     // Set damage_frequency
     damage_frequency = 1;
-=======
->>>>>>> temp
 }
 
 void Runner::update() {
