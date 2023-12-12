@@ -573,8 +573,13 @@ void Game::update(sf::RenderWindow& window)
 					elements.push_back(temp_xp);
 					temp_xp->player_pointer = elements.front();
 
-					// Enemy explode when killed (if mashine)
-					if (elements.at(i) -> get_index() != 3) { elements.push_back( new Explosion(elements.at(i) -> get_pos()) ); }
+					// Kill animation for enemies
+					bool machine {}; // Enemy type
+
+					if (elements.at(i) -> get_index() != 3) { machine = true; }
+					else { machine = false;  }
+
+					elements.push_back( new Explosion(elements.at(i) -> get_pos(), machine) );
 					
 				}
 				
