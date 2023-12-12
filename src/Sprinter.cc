@@ -15,7 +15,7 @@ using namespace std;
 
 Sprinter::Sprinter(sf::Vector2f spawn_pos, int HPspawn, float speed, Element* temp_player_pointer) : Enemy(spawn_pos, HPspawn, speed, temp_player_pointer)
 {
-    index = 1;
+    index = 3;
 
     sprite.setTexture(TextureManager::load(STRING_SETTINGS["sprinter_image"]));
     sf::FloatRect original_rect = sprite.getGlobalBounds();
