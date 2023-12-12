@@ -1,71 +1,7 @@
-<<<<<<< HEAD
-#lvoe
-=======
 #asd
->>>>>>> enemyspawn
+#asd
 kemppe,147.82
 test,111.41
 afram,82.33
 asd,62.56
 aaa,60
-<<<<<<< HEAD
-love,59.11
-love,53.47
-bbb,50
-love,41.61
-ccc,40
-<<<<<<< HEAD
-kemppe,36.88
-LinusG,33.72
-kemppe,32.09
-ddd,30
-Linus,22.26
-kemppe,22.17
-=======
-s,38.59
-love,35.54
-love,33.43
-love,33.34
-ove,33.27
-Love,32.63
-love,32.34
-lvoe,30.28
-ddd,30
-sd,29.91
-lvoe,27.54
-love,26.82
-love,23.24
-love,22.37
-love,20.34
->>>>>>> acdd0d0d9b46b9a74495c050205ae406a45093c5
-eee,20
-love,16.60
-love,15.77
-s,14.40
-love,13.70
-love,11.97
-cl,11.82
-s,9.71
-love,7.44
-=======
-asd,54.50
-bbb,50
-asd,43.47
-ccc,40
-sdgfsd,36.43
-asd,36.13
-asd,34.91
-asd,31.57
-asd,31.27
-ddd,30
-test,28.17
-love,24.70
-123,24.37
-asd,24.10
-eee,20
-hjk,10.28
-gjfgh,10.25
-dfsdf,10.07
-hjk,8.29
-gdfg,8.20
->>>>>>> enemyspawn

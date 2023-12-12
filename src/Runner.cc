@@ -20,8 +20,6 @@ Runner::Runner(sf::Vector2f spawn_pos, int HPspawn, float speed, Element* temp_p
     sprite.setOrigin(rect.width / 2, rect.height / 2);
     index = 1;
 
-    //sprite.setScale(0.4f, 0.4f);
-
 }
 
 void Runner::update() {
