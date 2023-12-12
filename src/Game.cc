@@ -21,7 +21,7 @@
 #include <algorithm>
 #include <random>
 
-Game::Game() : State(), time_alive{}, running{true}, game_over{false}, game_text{}, elements{}, xp_bar{}, upgrade_state{false}, upgrade_time{0}, bg(sf::Vector2f(INT_SETTINGS["window_width"], INT_SETTINGS["window_height"]))
+Game::Game() : State(), time_alive{}, running{true}, game_over{false}, game_text{}, elements{}, xp_bar{}, upgrade_state{false}, upgrade_time{0}, bg(sf::Vector2f(INT_SETTINGS["window_width"], INT_SETTINGS["window_height"])), number_of_upgrades{3}
 {
 	// Set background texture
 	background.setTexture(TextureManager::load(STRING_SETTINGS["game_bg"]));
@@ -119,8 +119,8 @@ void Game::initialize_upgrade_state()
 	}
 
 	upgrades[0] = {"WD-40", "Increases the speed of the player.", 0, 0, 0};
-	upgrades[1]	= {"Magnet", "Increases XP pick-up radius.", 0, 0, 1};
-	upgrades[2]	= {"First Aid", "Get one heart back.", 0, 0, 2};
+	upgrades[1]	= {"Magnet", "Increases XP pick-up radius.", 1, 0, 1};
+	upgrades[2]	= {"First Aid", "Get one heart back.", 2, 0, 2};
 }
 
 // Reads file with obstacles and adds them to the game
@@ -295,11 +295,7 @@ void Game::reset_after_upgrade()
 
 void Game::get_upgrade(int button_i)
 {
-	std::cout << upgrades[0].button_index << upgrades[0].name << std::endl;
-	std::cout << upgrades[1].button_index << upgrades[1].name << std::endl;
-	std::cout << upgrades[2].button_index << upgrades[2].name << std::endl;
-
-	for(int i{0}; i < 3; i++)
+	for(int i{0}; i < number_of_upgrades; i++)
 	{
 		std::cout << i << std::endl;
 		if(upgrades[i].button_index == button_i)
@@ -336,9 +332,9 @@ void Game::get_upgrade(int button_i)
 
 void Game::update_upgrade_buttons()
 {	
-	int index_array[3];
+	int index_array[number_of_upgrades];
 
-	for(int i{0}; i < 3; ++i)
+	for(int i{0}; i < number_of_upgrades; ++i)
 	{
 		upgrades[i].button_index = -1;
 		index_array[i] = i;
@@ -361,6 +357,16 @@ void Game::update_upgrade_buttons()
 
 	upgrade_text[13].setString(upgrades[index_array[2]].name);
 	upgrade_text[14].setString(upgrades[index_array[2]].description);
+	
+	sf::FloatRect text_rect;
+	
+	for(int i = 0; i < 3; i++)
+	{
+		upgrade_icon[upgrades[index_array[i]].index].setOrigin(0,0);
+		text_rect = upgrade_button[i].getGlobalBounds();
+		upgrade_icon[upgrades[index_array[i]].index].setScale((text_rect.height-40) / upgrade_icon[upgrades[index_array[i]].index].getLocalBounds().width, (text_rect.height-40) / upgrade_icon[upgrades[index_array[i]].index].getLocalBounds().width);
+		upgrade_icon[upgrades[index_array[i]].index].setPosition(text_rect.left+20,text_rect.top+20);
+	}
 }
 
 void Game::update(sf::RenderWindow& window)

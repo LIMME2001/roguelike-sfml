@@ -53,6 +53,7 @@ private:
 	sf::RectangleShape bg;
 	sf::Sprite upgrade_icon[3];
 	Upgrades upgrades[3];
+	int number_of_upgrades;
 };
 
 #endif
