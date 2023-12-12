@@ -52,6 +52,7 @@ string,xp_pick_up_sound,resources/music/xpcollect.ogg
 string,gunshot_sound,resources/music/gunshot.ogg
 string,gameover_sound,resources/music/gameover.ogg
 string,game_music,resources/music/gamemusic.ogg
+string,level_up_sound,resources/music/levelup.ogg
 
 # files
 string,new_game_spawn_file,savefile/input/inputfile.csv

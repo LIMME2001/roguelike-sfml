@@ -50,6 +50,7 @@ Game::Game() : State(), time_alive{}, running{true}, game_over{false}, game_text
 	SoundManager::load(STRING_SETTINGS["xp_pick_up_sound"]);
 	SoundManager::load(STRING_SETTINGS["gunshot_sound"]);
 	SoundManager::load(STRING_SETTINGS["gameover_sound"]);
+	SoundManager::load(STRING_SETTINGS["level_up_sound"]);
 	// Load and play music
 	game_music.openFromFile(STRING_SETTINGS["game_music"]);
 	game_music.setLoop(true);
@@ -264,6 +265,7 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 			upgrade_time = 0;
 			game_music.setVolume(30);
 			bg.setFillColor(sf::Color(0, 0, 0, 20));
+			SoundManager::play(STRING_SETTINGS["level_up_sound"]);
 		}
 	}
 
