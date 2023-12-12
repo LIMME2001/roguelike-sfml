@@ -251,7 +251,6 @@ bool Player::shoot_projectile() {
     sf::Time seconds = shoot_counter.getElapsedTime();
     if ( seconds.asSeconds() >= 0.6 * pow(0.8, get_attack_speed())) //get_attack_speed()+1)
     {
-        std::cout << get_attack_speed() << std::endl;
         sf::Time elapsed { shoot_counter.restart() };
         return true;
     }
