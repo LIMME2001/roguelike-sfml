@@ -49,6 +49,7 @@ https://opengameart.org/content/xeon-ultimate-smash-friends (main character)
 https://opengameart.org/content/asteroid-1 (obstacle - asteroid)
 https://opengameart.org/content/set-faction9-spaceships (shooter - spaceship)
 https://opengameart.org/content/alien-spaceship-sprite-pack (shooter - alien ship)
+https://opengameart.org/content/assets-free-laser-bullets-pack-2020 (Projectiles)
 
 ### Sounds
 https://www.youtube.com/watch?v=Xa90OVJkBos (Game music)
