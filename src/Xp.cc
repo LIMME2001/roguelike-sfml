@@ -12,11 +12,13 @@
 using namespace std;
 
 XP::XP(sf::Vector2f spawn_pos, int hp, float speed, int xp_value) : Dynamic(spawn_pos, hp, speed), XP_value (xp_value) {
+    
+    // Set damage frequency (so it dies instantly)
+    damage_frequency = FLOAT_SETTINGS["xp_damage_frequency"];
+
     sprite.setTexture(TextureManager::load(STRING_SETTINGS["xp_image"]));
     sprite.setScale(1.5, 1.5);
 
-    // Set damage frequency (so it dies instantly)
-    damage_frequency = 0;
 };
 
 int XP::get_xp_value() const
