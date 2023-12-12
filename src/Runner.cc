@@ -15,13 +15,13 @@ using namespace std;
 
 Runner::Runner(sf::Vector2f spawn_pos, int HPspawn, float speed, Element* temp_player_pointer) : Enemy(spawn_pos, HPspawn, speed, temp_player_pointer)
 {
-    sprite.setTexture(TextureManager::load(STRING_SETTINGS["runner_image"]));
-    sf::FloatRect rect = sprite.getGlobalBounds();
-    sprite.setOrigin(rect.width / 2, rect.height / 2);
     index = 1;
 
-    //sprite.setScale(0.4f, 0.4f);
+    sprite.setTexture(TextureManager::load(STRING_SETTINGS["runner_image"]));
+    sf::FloatRect original_rect = sprite.getGlobalBounds();
 
+    sprite.setScale(INT_SETTINGS["runner_size"] / original_rect.width, INT_SETTINGS["runner_size"] / original_rect.height);
+    sprite.setOrigin(original_rect.width / 2.0f, original_rect.height / 2.0f);
 }
 
 void Runner::update() {

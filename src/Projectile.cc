@@ -16,8 +16,10 @@ Projectile::Projectile(sf::Vector2f start, sf::Vector2f end, int hp, float speed
     if (player_shot) { sprite.setTexture(TextureManager::load(STRING_SETTINGS["player_proj_image"])); }
     else { sprite.setTexture(TextureManager::load(STRING_SETTINGS["enemy_proj_image"])); }
 
-    sf::FloatRect rect = sprite.getLocalBounds();
-    sprite.setOrigin(rect.width / 2, rect.height / 2);
+    sf::FloatRect original_rect = sprite.getLocalBounds();
+
+    sprite.setScale(INT_SETTINGS["proj_size"] / original_rect.width, INT_SETTINGS["proj_size"] / original_rect.height);
+    sprite.setOrigin(original_rect.width / 2.0f, original_rect.height / 2.0f);
 
     // direction to move in
     vel = calculate_direction(start, end);

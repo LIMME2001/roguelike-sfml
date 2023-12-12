@@ -14,12 +14,13 @@ using namespace std;
 
 Shooter::Shooter(sf::Vector2f spawn_pos, int HPspawn, float speed, int move_radius, Element* temp_player_pointer) : Enemy(spawn_pos, HPspawn, speed, temp_player_pointer), move_radius{move_radius}
 {
-    sprite.setTexture(TextureManager::load(STRING_SETTINGS["shooter_image"]));
-    sf::FloatRect rect = sprite.getGlobalBounds();
-    sprite.setOrigin(rect.width / 2, rect.height / 2);
     index = 2;
 
-    sprite.setScale(0.5f, 0.5f);
+    sprite.setTexture(TextureManager::load(STRING_SETTINGS["shooter_image"]));
+    sf::FloatRect original_rect = sprite.getGlobalBounds();
+
+    sprite.setScale(INT_SETTINGS["shooter_size"] / original_rect.width, INT_SETTINGS["shooter_size"] / original_rect.height);
+    sprite.setOrigin(original_rect.width / 2.0f, original_rect.height / 2.0f);
 }
 
 void Shooter::update()
