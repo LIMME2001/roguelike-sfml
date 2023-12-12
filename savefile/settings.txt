@@ -27,16 +27,16 @@ string,heart_image,resources/images/heart/heart1.png
 
 # Runner variables
 int,runner_hp,1
-int,runner_size,32
+int,runner_size,64
 float,runner_speed,1
 string,runner_image,resources/images/runner/runner1.png
 
 # Shooter variables
 int,shooter_hp,1
-int,shooter_size,32
+int,shooter_size,64
 int,move_radius,300
 float,shooter_speed,1
-string,shooter_image,resources/images/shooter/shooter2.png
+string,shooter_image,resources/images/shooter/shooter1.png
 
 # xp variables
 int,xp_value,1

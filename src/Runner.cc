@@ -20,7 +20,9 @@ Runner::Runner(sf::Vector2f spawn_pos, int HPspawn, float speed, Element* temp_p
     sprite.setTexture(TextureManager::load(STRING_SETTINGS["runner_image"]));
     sf::FloatRect original_rect = sprite.getGlobalBounds();
 
-    sprite.setScale(INT_SETTINGS["runner_size"] / original_rect.width, INT_SETTINGS["runner_size"] / original_rect.height);
+    // Scale runner so max(width,height) is runner_size. Keeps image aspect ratio
+    float scale_factor = std::min(INT_SETTINGS["runner_size"] / original_rect.width, INT_SETTINGS["runner_size"] / original_rect.height);
+    sprite.setScale(scale_factor, scale_factor);
     sprite.setOrigin(original_rect.width / 2.0f, original_rect.height / 2.0f);
 }
 
