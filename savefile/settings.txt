@@ -60,8 +60,8 @@ string,obstacle_image,resources/images/obstacle/obstacle1.png
 
 # Explosion variables
 float,explosion_animation_speed,0.085
-string,enemy_explosion_texture,resources/images/projectile/enemyexplosion.png
-string,player_explosion_texture,resources/images/projectile/enemyexplosion.png
+string,explosion_texture,resources/images/projectile/enemyexplosion.png
+string,blood_texture,resources/images/projectile/bloodanimation.png
 
 # sounds
 string,enemy_death_sound,resources/music/enemydeath.ogg
