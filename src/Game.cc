@@ -378,9 +378,11 @@ void Game::update()
 {
 	if (running && !game_over && !upgrade_state) {
 		// Spawn enemies
-		if (check_spawn_enemy()) spawn_runner(elements.front());
-		if (check_spawn_enemy()) spawn_shooter(elements.front());
-		if (check_spawn_enemy()) spawn_sprinter(elements.front());
+		if (check_spawn_enemy()) spawn_runner(elements.front()); // Spawn rate 1
+		if (std::rand() % 2 == 0)
+			if (check_spawn_enemy()) spawn_shooter(elements.front()); // Spawn rate 1/2
+		if (std::rand() % 3 == 0) 
+			if (check_spawn_enemy()) spawn_sprinter(elements.front()); // Spawn rate 1/3
 
 		// Update each element
 		sf::Vector2f player_coords = elements.front()->get_pos();

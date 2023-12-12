@@ -26,7 +26,7 @@ string,player_textures,resources/images/playertextures.png
 string,heart_image,resources/images/heart/heart1.png
 
 # Runner variables
-int,runner_hp,1
+int,runner_hp,2
 int,runner_size,64
 float,runner_speed,1
 string,runner_image,resources/images/runner/runner1.png
