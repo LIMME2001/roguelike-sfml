@@ -3,8 +3,7 @@
 #include "SoundManager.h"
 #include <iostream>
 #include "Obstacle.h"
-#include "Runner.h"
-#include "Shooter.h"
+#include "Enemy.h"
 #include "Projectile.h"
 #include "Settings.h"
 #include <cmath>
@@ -15,7 +14,9 @@ Player::Player(sf::Vector2f spawn_pos, int health, float speed, int pickup_radiu
     current_level = 1;
 
     // Set damage frequency
-    damage_frequency = 1;
+    damage_frequency = FLOAT_SETTINGS["player_damage_frequency"];
+
+    index = 11;
 
     //sprite.setTexture(TextureManager::load("resources/images/playersmall.png"));
     sprite.setTexture(TextureManager::load(STRING_SETTINGS["player_textures"]));
@@ -41,14 +42,11 @@ Player::Player(sf::Vector2f spawn_pos, int health, float speed, int pickup_radiu
     sprite.setTextureRect(textures[0]);
     sf::FloatRect rect = sprite.getLocalBounds();
     sprite.setOrigin(rect.width / 2, rect.height / 2);
-   
+
     //Use if player should be bound to the whole window
     w_rect = sf::FloatRect(0, 0, INT_SETTINGS["window_width"], INT_SETTINGS["window_height"]);
-    //Use if player should be bound to the whole window - the xp bar
-    //w_rect = sf::FloatRect(0, 70, INT_SETTINGS["window_width"], INT_SETTINGS["window_height"]-70);
 }
 
-// TODO: Maybe put spawning of new projectiles from Game::handle here instead
 void Player::handle()
 {
 }
@@ -74,7 +72,7 @@ void Player::collision(Element* const other)
             move(sf::Vector2f(-1, 0));
     }
 
-    //Player collide with projectile, player get xp
+    //Player collide with projectile
     if (dynamic_cast<Projectile*>(other))
     {
         if (!dynamic_cast<Projectile*>(other)->get_player_shot())
@@ -89,14 +87,8 @@ void Player::collision(Element* const other)
         increase_xp(static_cast<XP*>(other)->get_xp_value());
     }
 
-    //Player collide with Runner
-    if (dynamic_cast<Runner*>(other)) {
-       update_health(-1);
-    }
-
-    //Projectile collide with Enemy
-    if (dynamic_cast<Shooter*>(other))
-    {
+    //Player collide with Enemy
+    if (dynamic_cast<Enemy*>(other)) {
         update_health(-1);
     }
 
@@ -125,21 +117,19 @@ int Player::get_xp() const
     return collected_xp;
 }
 
-
-
 void Player::upgrade_pickup_radius()
 {
-    pickup_radius = pickup_radius*3/2;
+    pickup_radius = pickup_radius * 3;
 }
 
 void Player::upgrade_speed()
 {
-    speed = speed*5/4;
+    speed = speed * 5 / 4;
 }
 
 int Player::get_player_level()
 {
-    if (get_xp() == 5*current_level*current_level) {
+    if (get_xp() == 5 * current_level * current_level) {
         current_level += 1;
     }
 
@@ -148,12 +138,12 @@ int Player::get_player_level()
 
 int Player::xp_needed()
 {
-    return 5*current_level*current_level - (5*(current_level-1)*(current_level-1));
+    return 5 * current_level * current_level - (5 * (current_level - 1) * (current_level - 1));
 }
 
 int Player::xp_collected_this_level()
 {
-    return get_xp() - 5*(current_level-1)*(current_level-1);
+    return get_xp() - 5 * (current_level - 1) * (current_level - 1);
 }
 
 int Player::get_pickup_radius() const
@@ -161,18 +151,10 @@ int Player::get_pickup_radius() const
     return pickup_radius;
 }
 
-
-/*void Player::level_up()
-{
-        player_level += 1;
-        std::cout << "level up!"<<player_level << std::endl;
-        upgrade = true;
-*/
-
 void Player::update()
 {
     // Animate player
-    if (clock.getElapsedTime().asSeconds() > FLOAT_SETTINGS["animation_speed"])
+    if (clock.getElapsedTime().asSeconds() > FLOAT_SETTINGS["player_animation_speed"])
     {
         if (is_moving)
         {
@@ -185,11 +167,6 @@ void Player::update()
         sprite.setTextureRect(textures[texture_id]);
         clock.restart();
     }
-
-    /*if (collected_xp == std::pow(2, player_level))
-    {
-        level_up();
-    }*/
 
     sf::Vector2f vels[4] = {sf::Vector2f(1, 0.0f), sf::Vector2f(0.0f, -1), sf::Vector2f(-1, 0.0f), sf::Vector2f(0.0f, 1)};
     sf::Keyboard::Key keys[4] = {sf::Keyboard::D, sf::Keyboard::W, sf::Keyboard::A, sf::Keyboard::S};
@@ -220,6 +197,7 @@ void Player::update()
         }
     }
 
+    // Flip sprites to face direction of movement (left/right)
     if (moving_left)
         sprite.setScale(-1, 1);
     else
@@ -227,14 +205,40 @@ void Player::update()
     is_moving = (has_moved ? true : false);
 }
 
+int Player::get_projectile_state() const {
+    return projectile_state;
+}
+
+float Player::get_attack_speed() const {
+    return attack_speed;
+}
+
+void Player::upgrade_attack_speed() {
+    attack_speed = attack_speed + 0.7;
+}
+
+void Player::upgrade_projectile_state() {
+    projectile_state = projectile_state + 1;
+}
+
 // Check if Player should be able to shoot or not
 bool Player::shoot_projectile() {
     sf::Time seconds = shoot_counter.getElapsedTime();
-    if ( seconds.asSeconds() >= 0.6 * pow(0.8, get_player_level() - 1))
+    if ( seconds.asSeconds() >= 0.6 * pow(0.8, get_attack_speed())) //get_attack_speed()+1)
     {
-        sf::Time elapsed { shoot_counter.restart() };
+        shoot_counter.restart();
         return true;
     }
 
     return false;
+}
+
+float Player::get_projectile_speed()
+{
+    return projectile_speed;
+}
+
+void Player::upgrade_projectile_speed()
+{
+    projectile_speed = projectile_speed + 2.5;
 }

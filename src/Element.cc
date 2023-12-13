@@ -4,7 +4,6 @@
 Element::Element(sf::Vector2f spawn_pos): removed{false}, draw_bounds{false}
 {
     sprite.setPosition(spawn_pos);
-    //draw_bounds = 1; // Devtool
 }
 
 int Element::get_index()
@@ -68,7 +67,7 @@ void Element::render(sf::RenderWindow& window)
 }
 
 void Element::update()
-{} //TODO: just a stub
+{}
 
 void Element::handle()
 {}

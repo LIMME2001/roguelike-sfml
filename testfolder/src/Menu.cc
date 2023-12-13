@@ -56,7 +56,7 @@ Menu::Menu(sf::RenderWindow& window): State(), menu_font{}, menu_text{}
 	button[1].setFillColor(sf::Color::Transparent);
 	button[1].setOutlineThickness(10);
 
-	background.setTexture(TextureManager::load(STRING_SETTINGS["menu_bg"]));
+	background.setTexture(TextureManager::load("resources/images/background.jpg"));
 }
 
 void Menu::handle(sf::Event & event, std::stack<State * > & states, sf::RenderWindow & window)

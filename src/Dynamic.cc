@@ -3,7 +3,7 @@
 #include <cmath>
 #include <SFML/Graphics.hpp>
 #include <iostream>
-Dynamic::Dynamic(sf::Vector2f spawn_pos, int hp, float speed): Element(spawn_pos), health {hp}, speed{speed}
+Dynamic::Dynamic(sf::Vector2f spawn_pos, int hp, float speed): Element(spawn_pos), health {hp}, speed {speed}
 {}
 
 void Dynamic::move(const sf::Vector2f& vel)
@@ -15,13 +15,10 @@ void Dynamic::update_health(int d_hp)
 {
     sf::Time seconds = damage_clock.getElapsedTime();
     if ( seconds.asSeconds() >= damage_frequency ) {        // damage_frequenzy unique for every entity
-        
         // Update health if conditions met
         health += d_hp;
-
         // Update damage_clock to hinder insta-death
-        sf::Time elapsed { damage_clock.restart() };
-    
+        damage_clock.restart();
     }
 }
 

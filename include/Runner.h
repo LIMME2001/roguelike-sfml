@@ -10,6 +10,4 @@ class Runner : public Enemy
         Runner(sf::Vector2f spawn_pos = sf::Vector2f(0,0), int HPspawn = 1, float speed = 1.0f, Element* temp_player_pointer = nullptr);
         void update() override;
 };
-
-
 #endif

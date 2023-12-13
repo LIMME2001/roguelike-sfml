@@ -23,19 +23,12 @@ public:
     bool is_removed() const;
     virtual int get_player_level();
 
-
-
     sf::Vector2f dir;
     Element* player_pointer;
-
-
-
 protected:
     sf::Sprite sprite;
     bool removed;
     int index = 0;
-
-
 private:
     bool draw_bounds;
 

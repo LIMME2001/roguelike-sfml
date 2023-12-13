@@ -4,6 +4,8 @@
 // ===============================
 #include <SFML/Graphics.hpp>
 #include <SFML/System/Clock.hpp>
+#include "Settings.h"
+
 // ===============================
 #include "Dynamic.h"
 
@@ -14,17 +16,27 @@ public:
     void handle(); // oklart
     void update(); // oklart
     void increase_xp(int d_xp);
-    int get_xp() const;
     void collision(Element* const other) override;
-    int get_pickup_radius() const;
     void render(sf::RenderWindow& window) override;
-    void level_up();
+
     bool shoot_projectile();
+
+    float get_projectile_speed();
+
     int get_player_level() override;
-    void upgrade_pickup_radius();
-    void upgrade_speed();
     int xp_collected_this_level(); //Used for xp bar
     int xp_needed();
+    int get_projectile_state() const;
+    int get_xp() const;
+    int get_pickup_radius() const;
+    float get_attack_speed() const;
+
+    void level_up();
+    void upgrade_pickup_radius();
+    void upgrade_speed();
+    void upgrade_projectile_speed();
+    void upgrade_attack_speed();
+    void upgrade_projectile_state();
 
 private:
     sf::FloatRect w_rect;
@@ -35,7 +47,11 @@ private:
     int texture_id;
     bool is_moving;
     bool moving_left;
-    
+
+    float projectile_speed{FLOAT_SETTINGS["proj_speed"]};
+    int projectile_state{1};
+    float attack_speed{1};
+
     sf::Clock clock;
     sf::IntRect textures[7];
     sf::Sprite hearts[3];
