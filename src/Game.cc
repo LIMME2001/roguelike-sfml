@@ -171,15 +171,15 @@ void Game::load_new_game()
 // Returns true if an enemy should spawn
 bool Game::check_spawn_enemy()
 {
-	int minspawnfrequency {35};
-	int maxspawnsfrequency {200};
+	int minspawnfrequency {20};
+	int maxspawnfrequency {300};
 
 	Element* temp_element = elements.front();
 	Player* temp_player = dynamic_cast<Player*>(temp_element);
 
     int playerLevel = temp_player -> get_player_level();
 
-    int spawnfrequency = std::max(minspawnfrequency, maxspawnsfrequency - (playerLevel * 10));
+    int spawnfrequency = std::min(minspawnfrequency + (playerLevel * 30), maxspawnfrequency);
     int randomNum = rand() % 20000;
 
     if (randomNum < spawnfrequency) {
@@ -451,8 +451,8 @@ void Game::update(sf::RenderWindow& window)
 		if (check_spawn_enemy()) spawn_runner(elements.front()); // Spawn rate 1
 		if (std::rand() % 2 == 0)
 			if (check_spawn_enemy()) spawn_shooter(elements.front()); // Spawn rate 1/2
-		if (std::rand() % 3 == 0) 
-			if (check_spawn_enemy()) spawn_sprinter(elements.front()); // Spawn rate 1/3
+		if (std::rand() % 2 == 0) 
+			if (check_spawn_enemy()) spawn_sprinter(elements.front()); // Spawn rate 1/2
 
 		// Shoot if player holds left mouse button and can shoot
 		if ( sf::Mouse::isButtonPressed( sf::Mouse::Left )) {

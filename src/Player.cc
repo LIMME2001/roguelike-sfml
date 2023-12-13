@@ -137,7 +137,7 @@ int Player::get_xp() const
 
 void Player::upgrade_pickup_radius()
 {
-    pickup_radius = pickup_radius*3/2;
+    pickup_radius = pickup_radius*3;
 }
 
 void Player::upgrade_speed()
@@ -244,7 +244,7 @@ float Player::get_attack_speed() const {
 }
 
 void Player::upgrade_attack_speed() {
-    attack_speed = attack_speed+0.3;
+    attack_speed = attack_speed+0.7;
 }
 
 void Player::upgrade_projectile_state() {
@@ -270,5 +270,5 @@ float Player::get_projectile_speed()
 
 void Player::upgrade_projectile_speed()
 {
-    projectile_speed= projectile_speed+0.02;
+    projectile_speed= projectile_speed+2.5;
 }
