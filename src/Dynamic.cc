@@ -20,7 +20,7 @@ void Dynamic::update_health(int d_hp)
         health += d_hp;
 
         // Update damage_clock to hinder insta-death
-        sf::Time elapsed { damage_clock.restart() };
+        damage_clock.restart();
     
     }
 }

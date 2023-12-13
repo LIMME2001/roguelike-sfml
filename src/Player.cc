@@ -5,6 +5,7 @@
 #include "Obstacle.h"
 #include "Runner.h"
 #include "Shooter.h"
+#include "Sprinter.h"
 #include "Projectile.h"
 #include "Settings.h"
 #include <cmath>
@@ -16,6 +17,8 @@ Player::Player(sf::Vector2f spawn_pos, int health, float speed, int pickup_radiu
 
     // Set damage frequency
     damage_frequency = FLOAT_SETTINGS["player_damage_frequency"];
+
+    index = 11;
 
     //sprite.setTexture(TextureManager::load("resources/images/playersmall.png"));
     sprite.setTexture(TextureManager::load(STRING_SETTINGS["player_textures"]));
@@ -94,6 +97,11 @@ void Player::collision(Element* const other)
        update_health(-1);
     }
 
+    //Player collilde with Sprinter
+    if (dynamic_cast<Sprinter*>(other)) {
+        update_health(-1);
+    }
+
     //Projectile collide with Enemy
     if (dynamic_cast<Shooter*>(other))
     {
@@ -129,7 +137,7 @@ int Player::get_xp() const
 
 void Player::upgrade_pickup_radius()
 {
-    pickup_radius = pickup_radius*3/2;
+    pickup_radius = pickup_radius*3;
 }
 
 void Player::upgrade_speed()
@@ -172,7 +180,7 @@ int Player::get_pickup_radius() const
 void Player::update()
 {
     // Animate player
-    if (clock.getElapsedTime().asSeconds() > FLOAT_SETTINGS["animation_speed"])
+    if (clock.getElapsedTime().asSeconds() > FLOAT_SETTINGS["player_animation_speed"])
     {
         if (is_moving)
         {
@@ -231,32 +239,36 @@ int Player::get_projectile_state() const {
     return projectile_state;
 }
 
+float Player::get_attack_speed() const {
+    return attack_speed;
+}
+
+void Player::upgrade_attack_speed() {
+    attack_speed = attack_speed+0.7;
+}
+
+void Player::upgrade_projectile_state() {
+    projectile_state = projectile_state+1;
+}
 
 // Check if Player should be able to shoot or not
 bool Player::shoot_projectile() {
     sf::Time seconds = shoot_counter.getElapsedTime();
-    if ( seconds.asSeconds() >= 0.6 * pow(0.8, get_player_level() - 1))
+    if ( seconds.asSeconds() >= 0.6 * pow(0.8, get_attack_speed())) //get_attack_speed()+1)
     {
-        sf::Time elapsed { shoot_counter.restart() };
+        shoot_counter.restart();
         return true;
     }
 
     return false;
 }
 
-float Player::projectile_speed()
+float Player::get_projectile_speed()
 {   
-    float player_projectile_speed {FLOAT_SETTINGS["proj_speed"]};
+    return projectile_speed;
+}
 
-    if (current_level == 1) 
-    {
-        return player_projectile_speed;
-    }
-
-    else {
-
-        player_projectile_speed = get_player_level() + player_projectile_speed;
-
-        return player_projectile_speed;
-    }
+void Player::upgrade_projectile_speed()
+{
+    projectile_speed= projectile_speed+2.5;
 }

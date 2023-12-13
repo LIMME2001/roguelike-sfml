@@ -24,5 +24,4 @@ class Shooter : public Enemy
         
         bool enable_shoot;  // To enable shooting towards player
 };
-
 #endif

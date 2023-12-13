@@ -20,7 +20,7 @@ Shooter::Shooter(sf::Vector2f spawn_pos, int HPspawn, float speed, int move_radi
     sprite.setTexture(TextureManager::load(STRING_SETTINGS["shooter_image"]));
     sf::FloatRect original_rect = sprite.getGlobalBounds();
 
-    // Scale shoter so max(width,height) is runner_size. Keeps image aspect ratio
+    // Scale shoter so max(width,height) is shooter_size. Keeps image aspect ratio
     float scale_factor = std::min(INT_SETTINGS["shooter_size"] / original_rect.width, INT_SETTINGS["shooter_size"] / original_rect.height);
     sprite_scale = sf::Vector2f(scale_factor, scale_factor);
     sprite.setScale(scale_factor, scale_factor);
@@ -67,7 +67,7 @@ bool Shooter::shoot_projectile() {
     sf::Time seconds = time_alive.getElapsedTime();
 
     if ( seconds.asSeconds() >= 2 && enable_shoot ) {
-        sf::Time elapsed { time_alive.restart() };
+        time_alive.restart();
         return true;
     }
 

@@ -4,6 +4,8 @@
 // ===============================
 #include <SFML/Graphics.hpp>
 #include <SFML/System/Clock.hpp>
+#include "Settings.h"
+
 // ===============================
 #include "Dynamic.h"
 
@@ -16,13 +18,11 @@ public:
     void increase_xp(int d_xp);
     void collision(Element* const other) override;
     void render(sf::RenderWindow& window) override;
-    void level_up();
-    void upgrade_pickup_radius();
-    void upgrade_speed();
+    
 
     bool shoot_projectile();
 
-    float projectile_speed();
+    float get_projectile_speed();
     
     int get_player_level() override;
     int xp_collected_this_level(); //Used for xp bar
@@ -30,6 +30,14 @@ public:
     int get_projectile_state() const;
     int get_xp() const;
     int get_pickup_radius() const;
+    float get_attack_speed() const;
+   
+    void level_up();
+    void upgrade_pickup_radius();
+    void upgrade_speed();
+    void upgrade_projectile_speed();
+    void upgrade_attack_speed();
+    void upgrade_projectile_state();
 
 private:
     sf::FloatRect w_rect;
@@ -41,7 +49,9 @@ private:
     bool is_moving;
     bool moving_left;
 
-    int projectile_state;
+    float projectile_speed{FLOAT_SETTINGS["proj_speed"]};
+    int projectile_state{1};
+    float attack_speed{1};
 
     
     sf::Clock clock;

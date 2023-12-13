@@ -22,7 +22,7 @@ Clone the project, cd to directory, run make, run game.
 git@gitlab.liu.se:TDDC76-2023-PRA1/Isak-3.git
 cd Isak-3
 make
-./game
+./play
 ```
 
 ## Clean directory
@@ -51,6 +51,8 @@ https://opengameart.org/content/set-faction9-spaceships     (shooter1.png)
 https://opengameart.org/content/alien-spaceship-sprite-pack (shooter2.png)
 https://opengameart.org/content/astrominer-sprites          (shooter3.png)
 https://opengameart.org/content/assets-free-laser-bullets-pack-2020 (Projectiles)
+https://opengameart.org/content/explosion-set-1-m484-games (Explosion)
+https://opengameart.org/content/blood-splat-animations (Bloodsplatter)
 
 
 ### Sounds
