@@ -1,6 +1,7 @@
 #
 # Makefile
-#
+# Base is taken from: https://gitlab.liu.se/tddi82-material/spelskelett
+# 
 
 # Folders
 SRC = src

@@ -2,10 +2,8 @@
 #include "TextureManager.h"
 #include "Obstacle.h"
 #include "Player.h"
-#include "Runner.h"
-#include "Sprinter.h"
 #include "Element.h"
-#include "Shooter.h"
+#include "Enemy.h"
 #include "Settings.h"
 
 #include <cmath>
@@ -65,24 +63,7 @@ void Projectile::collision(Element* const other)
     }
 
     //Projectile collide with Enemy
-    if (dynamic_cast<Runner*>(other))
-    {
-        if (player_shot) {
-            update_health(-1);
-        }
-
-    }
-
-    //Projectile collide with Enemy
-    if (dynamic_cast<Shooter*>(other))
-    {
-        if (player_shot) {
-            update_health(-1);
-        }
-    }
-
-    //Projectil collid with Enemy
-    if (dynamic_cast<Sprinter*>(other))
+    if (dynamic_cast<Enemy*>(other))
     {
         if (player_shot) {
             update_health(-1);

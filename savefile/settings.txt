@@ -7,16 +7,16 @@ int,set_random_seed,0
 int,number_of_scores,5
 string,game_name,Banger Game!
 string,game_version,1.0.0
-string,menu_bg,resources/images/background/menu_bg1.jpg
-string,game_bg,resources/images/background/game_bg1.png
+string,menu_bg,resources/images/background/menu_bg.jpg
+string,game_bg,resources/images/background/game_bg.png
 
 # Projectile variables
 int,proj_hp,1
 int,proj_size,10
 float,proj_speed,6
 float,projectile_damage_frequency,0
-string,player_proj_image,resources/images/projectile/playerprojectile1.png
-string,enemy_proj_image,resources/images/projectile/enemyprojectile1.png
+string,player_proj_image,resources/images/projectile/playerprojectile.png
+string,enemy_proj_image,resources/images/projectile/enemyprojectile.png
 
 # Player variables
 float,player_animation_speed,0.25
@@ -25,14 +25,14 @@ int,player_pickup_radius,100
 float,player_speed,5
 float,player_damage_frequency,1
 string,player_textures,resources/images/playertextures.png
-string,heart_image,resources/images/heart/heart1.png
+string,heart_image,resources/images/heart/heart.png
 
 # Runner variables
 int,runner_hp,3
 int,runner_size,48
 float,runner_speed,1
 float,runner_damage_frequency,0
-string,runner_image,resources/images/runner/runner1.png
+string,runner_image,resources/images/runner/runner.png
 
 # Shooter variables
 int,shooter_hp,2
@@ -40,23 +40,23 @@ int,shooter_size,48
 int,move_radius,300
 float,shooter_speed,2
 float,shooter_damage_frequency,0
-string,shooter_image,resources/images/shooter/shooter3.png
+string,shooter_image,resources/images/shooter/shooter.png
 
 # Sprinter variables
 int,sprinter_hp,1
 int,sprinter_size,48
 float,sprinter_speed,4
 float,sprinter_damage_frequency,0
-string,sprinter_image,resources/images/sprinter/sprinter1.png
+string,sprinter_image,resources/images/sprinter/sprinter.png
 
 # xp variables
 int,xp_value,1
 float,xp_speed,3
 float,xp_damage_frequency,0
-string,xp_image,resources/images/xp/xp1.png
+string,xp_image,resources/images/xp/xp.png
 
 # Obstacle variables
-string,obstacle_image,resources/images/obstacle/obstacle1.png
+string,obstacle_image,resources/images/obstacle/obstacle.png
 
 # Explosion variables
 float,explosion_animation_speed,0.085
@@ -73,6 +73,7 @@ string,level_up_sound,resources/music/levelup.ogg
 
 # files
 string,new_game_spawn_file,savefile/input/inputfile.csv
+string,leaderboard_file,savefile/score/leaderboard.txt
 
 # fonts
 string,font,resources/fonts/EvilEmpire.ttf

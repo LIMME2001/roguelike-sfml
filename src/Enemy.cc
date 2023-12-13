@@ -24,28 +24,19 @@ void Enemy::collision(Element* const other) {
         sf::FloatRect obst_rect = other->get_bounds();
         sf::FloatRect this_rect = get_bounds();
 
-        sf::Vector2f diff_pos = get_pos() - other->get_pos();
-
         // Angle between enemy and obstacle
+        sf::Vector2f diff_pos = get_pos() - other->get_pos();
         float angle{atan2f(-1 * diff_pos.y, diff_pos.x) * 45 / atanf(1)}; // 45/atan(1)==180/pi;
 
         // Move to closest side of obstacle
-        if (angle > -45 && angle < 45) { // right of obst
+        if (angle > -45 && angle < 45) // right of obst
             move(sf::Vector2f(obst_rect.left + obst_rect.width - this_rect.left, 0));
-        }
-
-        else if (angle < -45 && angle > -135) { // bottom of obst
+        else if (angle < -45 && angle > -135) // bottom of obst
             move(sf::Vector2f(0, obst_rect.top + obst_rect.height - this_rect.top));
-        }
-
-        else if (angle > 45 && angle < 135) { // top of obst
+        else if (angle > 45 && angle < 135) // top of obst
             move(sf::Vector2f(0, obst_rect.top - this_rect.top - this_rect.height));
-        }
-
-        else { // Left of obst
+        else // Left of obst
             move(sf::Vector2f(obst_rect.left - this_rect.left - this_rect.width, 0));
-        }
-
     }
 
     //Enemy collide with projectile
@@ -57,7 +48,7 @@ void Enemy::collision(Element* const other) {
         }
     }
 
-    //Enemy collide with Player
+    // Enemy collide with Player
     if (dynamic_cast<Player*>(other))
     {
         sf::FloatRect player_rect = other->get_bounds();
@@ -69,21 +60,14 @@ void Enemy::collision(Element* const other) {
         float angle{atan2f(-1 * diff_pos.y, diff_pos.x) * 45 / atanf(1)}; // 45/atan(1)==180/pi;
 
         // Move to closest side of player
-        if (angle > -45 && angle < 45) { // right of player
+        if (angle > -45 && angle < 45) // right of player
             move(sf::Vector2f(player_rect.left + player_rect.width - this_rect.left, 0));
-        }
-
-        else if (angle < -45 && angle > -135) { // bottom of player
+        else if (angle < -45 && angle > -135) // bottom of player
             move(sf::Vector2f(0, player_rect.top + player_rect.height - this_rect.top));
-        }
-
-        else if (angle > 45 && angle < 135) { // top of player
+        else if (angle > 45 && angle < 135) // top of player
             move(sf::Vector2f(0, player_rect.top - this_rect.top - this_rect.height));
-        }
-
-        else { // Left of player
+        else  // Left of player
             move(sf::Vector2f(player_rect.left - this_rect.left - this_rect.width, 0));
-        }
     }
 
     if (get_health() <= 0)
@@ -91,7 +75,6 @@ void Enemy::collision(Element* const other) {
         SoundManager::play(STRING_SETTINGS["enemy_death_sound"]);
         removed = true;
     }
-
 }
 
 void Enemy::rotate_towards_player() {
@@ -102,7 +85,7 @@ void Enemy::rotate_towards_player() {
     float dy = player_coords.y - enemy_coords.y;
     float angle = std::atan2(dy, dx) * 180 / M_PI;
 
-    sf::Vector2f inverted_scale{sprite_scale.x, -1*sprite_scale.y};
+    sf::Vector2f inverted_scale{sprite_scale.x, -1 * sprite_scale.y};
 
     if (angle < 90 && angle > -90) sprite.setScale(sprite_scale);
     else sprite.setScale(inverted_scale);

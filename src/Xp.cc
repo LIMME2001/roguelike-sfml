@@ -12,7 +12,7 @@
 using namespace std;
 
 XP::XP(sf::Vector2f spawn_pos, int hp, float speed, int xp_value) : Dynamic(spawn_pos, hp, speed), XP_value (xp_value) {
-    
+
     // Set damage frequency (so it dies instantly)
     damage_frequency = FLOAT_SETTINGS["xp_damage_frequency"];
 
@@ -34,7 +34,7 @@ void XP::update() {
 
 void XP::collision(Element* const other) {
 
-    //XP collide with Player, player get xp
+    //XP collide with Player
     if (dynamic_cast<Player*>(other))
     {
         update_health(-1);

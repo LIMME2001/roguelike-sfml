@@ -50,18 +50,16 @@ bool Shooter::check_distance() //pythagoras sats
     float dy = shooter_coords.y - player_coords.y;
     float distance = std::sqrt(dx * dx + dy * dy);
     if (distance > get_move_radius()) {
-        enable_shoot = false;    // To disable from shoting towards player
+        enable_shoot = false;    // To disable from shooting towards player
         return true;
     }
     else {
-
         enable_shoot = true;    // To enable shooting towards player
         return false;
     }
 }
 
-// shoot_projectile checks if Shooter should shoot, projectile is spawnd in game.cc
-
+// shoot_projectile checks if Shooter should shoot, projectile is spawned in game.cc
 bool Shooter::shoot_projectile() {
 
     sf::Time seconds = time_alive.getElapsedTime();

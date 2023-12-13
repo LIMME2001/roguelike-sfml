@@ -20,10 +20,8 @@ private:
 	sf::RectangleShape button[3];
 	sf::Sprite background;
 	std::vector<sf::Text> leaderboard_text;
-	//sf::Text leaderboard_text[INT_SETTINGS["number_of_scores"]+2];
 	sf::RectangleShape leaderboard_button[1];
 	bool show_scoreboard;
-	//sf::RectangleShape filter;
 	sf::Clock startup_time;
 };
 
