@@ -6,7 +6,7 @@ int,fullscreen,1
 int,set_random_seed,0
 int,number_of_scores,5
 string,game_name,Banger Game!
-string,game_version,0.1.1
+string,game_version,1.0.0
 string,menu_bg,resources/images/background/menu_bg1.jpg
 string,game_bg,resources/images/background/game_bg1.png
 

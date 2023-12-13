@@ -1,6 +1,8 @@
-#player
+#s
+s,135.66
 aaa,60
 bbb,50
+s,42.04
 ccc,40
 ddd,30
 eee,20

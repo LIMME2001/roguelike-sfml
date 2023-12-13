@@ -123,12 +123,12 @@ void Game::initialize_upgrades()
 	sf::FloatRect text_rect;
 	
 	//Load images for the upgrade icons
-	upgrade_icon[0].setTexture(TextureManager::load("resources/images/WD40.png"));
-	upgrade_icon[1].setTexture(TextureManager::load("resources/images/magnet.png"));
-	upgrade_icon[2].setTexture(TextureManager::load("resources/images/firstaid.png"));
-	upgrade_icon[3].setTexture(TextureManager::load("resources/images/moreguns.png"));
-	upgrade_icon[4].setTexture(TextureManager::load("resources/images/fasterbullets.png"));
-	upgrade_icon[5].setTexture(TextureManager::load("resources/images/rapidfire.png"));
+	upgrade_icon[0].setTexture(TextureManager::load("resources/images/upgrades/WD40.png"));
+	upgrade_icon[1].setTexture(TextureManager::load("resources/images/upgrades/magnet.png"));
+	upgrade_icon[2].setTexture(TextureManager::load("resources/images/upgrades/firstaid.png"));
+	upgrade_icon[3].setTexture(TextureManager::load("resources/images/upgrades/moreguns.png"));
+	upgrade_icon[4].setTexture(TextureManager::load("resources/images/upgrades/fasterbullets.png"));
+	upgrade_icon[5].setTexture(TextureManager::load("resources/images/upgrades/rapidfire.png"));
 
 	for(int i = 0; i < number_of_upgrades; i++)
 	{
