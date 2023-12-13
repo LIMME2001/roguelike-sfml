@@ -527,13 +527,7 @@ void Game::update(sf::RenderWindow& window)
 		std::string time_string = stream.str() + "s";
 		update_text(time_text, time_string, "top", sf::Vector2f(INT_SETTINGS["window_width"] / 2, 0));
 
-		// Update xp text
-		std::string xp_string = "LV " + std::to_string(dynamic_cast<Player*>(elements.front())->get_player_level());
-		update_text(xp_text, xp_string, "topright", sf::Vector2f(INT_SETTINGS["window_width"] - xp_bar[0].getOutlineThickness()*3, xp_bar[0].getGlobalBounds().height + 5));
-
-		// Update xp bar
-		sf::FloatRect bar_rect{xp_bar[1].getGlobalBounds()};
-		update_button(xp_bar[2], sf::Vector2f(bar_rect.width*(dynamic_cast<Player*>(elements.front())->xp_collected_this_level())/(dynamic_cast<Player*>(elements.front())->xp_needed()), bar_rect.height), "topleft", sf::Vector2f(bar_rect.left, bar_rect.top));
+		update_xp_bar();
 
 		game_over = elements.front()->is_removed();
 		if (game_over) {
@@ -622,6 +616,17 @@ void Game::update(sf::RenderWindow& window)
 	{
 		update_upgrade_state();
 	}
+}
+
+void Game::update_xp_bar()
+{
+	// Update xp text
+	std::string xp_string = "LV " + std::to_string(dynamic_cast<Player*>(elements.front())->get_player_level());
+	update_text(xp_text, xp_string, "topright", sf::Vector2f(INT_SETTINGS["window_width"] - xp_bar[0].getOutlineThickness()*3, xp_bar[0].getGlobalBounds().height + 5));
+
+	// Update xp bar
+	sf::FloatRect bar_rect{xp_bar[1].getGlobalBounds()};
+	update_button(xp_bar[2], sf::Vector2f(bar_rect.width*(dynamic_cast<Player*>(elements.front())->xp_collected_this_level())/(dynamic_cast<Player*>(elements.front())->xp_needed()), bar_rect.height), "topleft", sf::Vector2f(bar_rect.left, bar_rect.top));
 }
 
 //Update animation for text and background for upgrade state
