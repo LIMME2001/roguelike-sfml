@@ -2,10 +2,7 @@
 
 A small roguelike game for project in TDDC76. Made in c++ using SFML.
 
-<p align="center">
-  <img width="460" height="300" src="resources/images/Bangerpreview.png">
-</p>
-
+<img align="center" width="460" height="300" src="resources/images/Bangerpreview.png">
 
 ## Description
 
