@@ -278,7 +278,7 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 	if (event.type == sf::Event::KeyPressed)
 	{
 		// Escape pressed
-		if (event.key.code == sf::Keyboard::P)
+		if (event.key.code == sf::Keyboard::U)
 		{
 			upgrade_state = !upgrade_state;
 			game_music.setVolume(100);
@@ -351,44 +351,48 @@ void Game::reset_after_upgrade()
 //Get the upgrade which button has been pressed if possible
 void Game::get_upgrade(int button_i)
 {
+	bool reset{true};
 	for(int i{0}; i < number_of_upgrades; i++)
 	{
 		if(upgrades[i].button_index == button_i)
 		{
+			reset = true;
 			if(upgrades[i].name == "WD-40")
 			{
 				static_cast<Player*>(elements.front()) -> upgrade_speed();
-				reset_after_upgrade();
 			}
 			else if(upgrades[i].name == "Magnet")
 			{
 				static_cast<Player*>(elements.front()) -> upgrade_pickup_radius();
-				reset_after_upgrade();
 			}
 			else if(upgrades[i].name == "First Aid")
 			{
+				reset = false;
 				if(static_cast<Player*>(elements.front()) -> get_health() < 3)
 				{	
 					static_cast<Player*>(elements.front()) ->update_health(1);
-					reset_after_upgrade();
+					reset = true;
 				}
 			}
 			else if(upgrades[i].name == "More Guns")
 			{
+				reset = false;
 				if(static_cast<Player*>(elements.front()) -> get_projectile_state() < 3)
 				{	
 					static_cast<Player*>(elements.front()) -> upgrade_projectile_state();
-					reset_after_upgrade();
+					reset = true;
 				}
 			}
 			else if(upgrades[i].name == "Faster Bullets")
 			{
 				static_cast<Player*>(elements.front()) -> upgrade_projectile_speed();
-				reset_after_upgrade();
 			}
 			else if(upgrades[i].name == "Rapid Fire")
 			{
 				static_cast<Player*>(elements.front()) -> upgrade_attack_speed();
+			}
+			if(reset)
+			{
 				reset_after_upgrade();
 			}
 		}
@@ -620,6 +624,7 @@ void Game::update(sf::RenderWindow& window)
 	}
 }
 
+//Update animation for text and background for upgrade state
 void Game::update_upgrade_state()
 {
 	//update upgrade text
@@ -640,10 +645,24 @@ void Game::update_upgrade_state()
 	bg.setFillColor(current_color);
 }
 
+void Game::render_upgrade_state(sf::RenderWindow& window)
+{
+	window.draw(bg);
+	for (sf::RectangleShape upgrade_b : upgrade_button)
+	{
+		window.draw(upgrade_b);
+	}
+	for (sf::Text upgrade_t : upgrade_text)
+	{
+		window.draw(upgrade_t);
+	}
+	for (sf::Sprite upgrade_i : upgrade_icon)
+	{
+		window.draw(upgrade_i);
+	}
+}
 
-
-
-void Game::render(sf::RenderWindow & window)
+void Game::render(sf::RenderWindow& window)
 {
 	// Clear screen
 	window.clear();
@@ -673,19 +692,7 @@ void Game::render(sf::RenderWindow & window)
 	// If in upgrade state
 	if(running && !game_over && upgrade_state)
 	{
-		window.draw(bg);
-		for (sf::RectangleShape upgrade_b : upgrade_button)
-		{
-			window.draw(upgrade_b);
-		}
-		for (sf::Text upgrade_t : upgrade_text)
-		{
-			window.draw(upgrade_t);
-		}
-		for (sf::Sprite upgrade_i : upgrade_icon)
-		{
-			window.draw(upgrade_i);
-		}
+		render_upgrade_state(window);
 	}
 
 	// If we have lost
