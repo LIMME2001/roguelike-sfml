@@ -235,13 +235,13 @@ void Game::spawn_sprinter(Element* player_pointer) {
 	float rand_y_pos = rand() % INT_SETTINGS["window_height"];
 
 	if (side == 0) // Left side
-		temp_sprinter = new Sprinter(sf::Vector2f(0 - 32, rand_y_pos), enemy_hp, enemy_speed);
+		temp_sprinter = new Sprinter(sf::Vector2f(0 - enemy_size, rand_y_pos), enemy_hp, enemy_speed);
 	else if (side == 1) // Right side
-		temp_sprinter = new Sprinter(sf::Vector2f(INT_SETTINGS["window_width"] + 32, rand_y_pos), enemy_hp, enemy_speed);
+		temp_sprinter = new Sprinter(sf::Vector2f(INT_SETTINGS["window_width"] + enemy_size, rand_y_pos), enemy_hp, enemy_speed);
 	else if (side == 2) // Top side
-		temp_sprinter = new Sprinter(sf::Vector2f(rand_x_pos, 0 - 32), enemy_hp, enemy_speed);
+		temp_sprinter = new Sprinter(sf::Vector2f(rand_x_pos, 0 - enemy_size), enemy_hp, enemy_speed);
 	else // Bottom side
-		temp_sprinter = new Sprinter(sf::Vector2f(rand_x_pos, INT_SETTINGS["window_height"] + 32), enemy_hp, enemy_speed);
+		temp_sprinter = new Sprinter(sf::Vector2f(rand_x_pos, INT_SETTINGS["window_height"] + enemy_size), enemy_hp, enemy_speed);
 	
 	elements.push_back(temp_sprinter);
 	temp_sprinter->player_pointer = player_pointer;
@@ -436,16 +436,14 @@ void Game::update(sf::RenderWindow& window)
 				SoundManager::play(STRING_SETTINGS["gunshot_sound"]);
 				sf::Vector2f mouse_vector = static_cast<sf::Vector2f>(sf::Mouse::getPosition(window));
 				
+				sf::Vector2f double_vector1 = sf::Vector2f(mouse_vector.x + 15, mouse_vector.y + 15);
+				sf::Vector2f double_vector2 = sf::Vector2f(mouse_vector.x - 15, mouse_vector.y - 15); 
 				float projectile_speed = static_cast<Player*>(elements.front()) -> get_projectile_speed();
 				if ( static_cast<Player*>(elements.front()) -> get_projectile_state() == 2 ) {
-					sf::Vector2f double_vector1 = sf::Vector2f(mouse_vector.x+ 15, mouse_vector.y + 15);
-					sf::Vector2f double_vector2 = sf::Vector2f(mouse_vector.x- 15, mouse_vector.y - 15); 
 					elements.push_back(new Projectile(elements.front()->get_pos(), double_vector1, INT_SETTINGS["proj_hp"], projectile_speed, true));
 					elements.push_back(new Projectile(elements.front()->get_pos(), double_vector2, INT_SETTINGS["proj_hp"], projectile_speed, true));
 				}
 				else if ( static_cast<Player*>(elements.front()) -> get_projectile_state() == 3 ) {
-					sf::Vector2f double_vector1 = sf::Vector2f(mouse_vector.x+ 15, mouse_vector.y + 15);
-					sf::Vector2f double_vector2 = sf::Vector2f(mouse_vector.x- 15, mouse_vector.y - 15); 
 					elements.push_back(new Projectile(elements.front()->get_pos(), double_vector1, INT_SETTINGS["proj_hp"], projectile_speed, true));
 					elements.push_back(new Projectile(elements.front()->get_pos(), double_vector2, INT_SETTINGS["proj_hp"], projectile_speed, true));
 					elements.push_back(new Projectile(elements.front()->get_pos(), mouse_vector, INT_SETTINGS["proj_hp"], projectile_speed, true));

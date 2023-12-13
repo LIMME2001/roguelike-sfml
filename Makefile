@@ -21,11 +21,11 @@ LDFLAGS=-lsfml-window -lsfml-graphics -lsfml-system -lsfml-audio
 # Object modules
 OBJECTS := $(patsubst $(SRC)/%.cc,$(OBJDIR)/%.o,$(wildcard $(SRC)/*))
 
-.PHONY: game clean zap
+.PHONY: play clean zap
 
 # Link the objectfiles to create game.
-game: $(OBJECTS) 
-	$(CCC) -I$(IDIR) $(CCFLAGS) -o game $(OBJECTS) $(LDFLAGS)
+play: $(OBJECTS) 
+	$(CCC) -I$(IDIR) $(CCFLAGS) -o play $(OBJECTS) $(LDFLAGS)
 
 # Create objectfiles
 $(OBJDIR)/%.o: $(SRC)/%.cc | dir
@@ -41,4 +41,4 @@ clean:
 
 # 'make zap' also removes the executable and backup files.
 zap: clean
-	rm -rf game *~
+	rm -rf play *~
