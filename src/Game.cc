@@ -272,27 +272,13 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 		window.close();
 	}
 
-	// TODO: Maybe run handle for each element and put this is player's handle?
-	if (game_over != true && level != elements.front()->get_player_level()) {
-		level = elements.front()->get_player_level();
-		if(level > 1)
-		{
-			update_upgrade_buttons();
-			upgrade_state = true;
-			upgrade_time = 0;
-			game_music.setVolume(30);
-			bg.setFillColor(sf::Color(0, 0, 0, 30));
-			SoundManager::play(STRING_SETTINGS["level_up_sound"]);
-		}
-	}
-
-	//Upgrade
+	//Handle upgrade
 	handle_upgrade_state(event, window);
 
 	if (event.type == sf::Event::KeyPressed)
 	{
 		// Escape pressed
-		if (event.key.code == sf::Keyboard::E)
+		if (event.key.code == sf::Keyboard::P)
 		{
 			upgrade_state = !upgrade_state;
 			game_music.setVolume(100);
@@ -317,6 +303,20 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 
 void Game::handle_upgrade_state(sf::Event& event, sf::RenderWindow& window)
 {
+	if (game_over != true && level != elements.front()->get_player_level()) 
+	{
+		level = elements.front()->get_player_level();
+		if(level > 1)
+		{
+			update_upgrade_buttons();
+			upgrade_state = true;
+			upgrade_time = 0;
+			game_music.setVolume(30);
+			bg.setFillColor(sf::Color(0, 0, 0, 30));
+			SoundManager::play(STRING_SETTINGS["level_up_sound"]);
+		}
+	}
+	
 	if(upgrade_state && upgrade_time > 1.5)
 	{
 		
@@ -395,7 +395,8 @@ void Game::get_upgrade(int button_i)
 	}
 }
 
-//Randomize the upgrades which will be avalible in each upgrade button
+//Randomize the upgrades which will be avalible in each upgrade button. 
+//TODO: Make it so that the maxed out upgrades won't appear
 void Game::update_upgrade_buttons()
 {		
 	int index_array[number_of_upgrades];
@@ -612,27 +613,33 @@ void Game::update(sf::RenderWindow& window)
 			}
 		}
 	}
+	//Update State
 	if (upgrade_state)
 	{
-		
-		//update upgrade text
-		sf::FloatRect text_rect{};
-		for (int i = 0; i < 9; i++)
-		{	
-			text_rect = upgrade_text[i].getGlobalBounds();
-			upgrade_text[i].setPosition(text_rect.left, text_height + 60*std::sin(upgrade_time + i*15*3.14159/180));
-		}
-		upgrade_time += 0.05;
-
-		//update background color 
-		sf::Color current_color = bg.getFillColor();
-		int color_shift_speed = 1;
-		current_color.r = static_cast<sf::Uint8>((std::sin(color_shift_speed * upgrade_time) + 1) * 127.5);
-        current_color.g = static_cast<sf::Uint8>((std::sin(color_shift_speed * upgrade_time + 2) + 1) * 127.5);
-        current_color.b = static_cast<sf::Uint8>((std::sin(color_shift_speed * upgrade_time + 4) + 1) * 127.5);
-        bg.setFillColor(current_color);
+		update_upgrade_state();
 	}
 }
+
+void Game::update_upgrade_state()
+{
+	//update upgrade text
+	sf::FloatRect text_rect{};
+	for (int i = 0; i < 9; i++)
+	{	
+		text_rect = upgrade_text[i].getGlobalBounds();
+		upgrade_text[i].setPosition(text_rect.left, text_height + 60*std::sin(upgrade_time + i*15*3.14159/180));
+	}
+	upgrade_time += 0.05;
+
+	//update background color 
+	sf::Color current_color = bg.getFillColor();
+	int color_shift_speed = 1;
+	current_color.r = static_cast<sf::Uint8>((std::sin(color_shift_speed * upgrade_time) + 1) * 127.5);
+	current_color.g = static_cast<sf::Uint8>((std::sin(color_shift_speed * upgrade_time + 2) + 1) * 127.5);
+	current_color.b = static_cast<sf::Uint8>((std::sin(color_shift_speed * upgrade_time + 4) + 1) * 127.5);
+	bg.setFillColor(current_color);
+}
+
 
 
 

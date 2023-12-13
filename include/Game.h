@@ -33,6 +33,7 @@ public:
 	void update_upgrade_buttons();
 	void initialize_upgrades();
 	void handle_upgrade_state(sf::Event& event, sf::RenderWindow& window);
+	void update_upgrade_state();
 
 private:
 	float time_alive;
