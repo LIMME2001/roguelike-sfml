@@ -17,8 +17,6 @@ public:
     // INHERITED FUNCTIONS
     void update();
 
-    // MEMBERFUNCTIONS
-
 private:
 
     // HANDLE ANIMATION

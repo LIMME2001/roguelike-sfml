@@ -10,12 +10,11 @@ Explosion::Explosion(sf::Vector2f spawn_pos, bool machine) : Static(spawn_pos), 
 {
     
     // HANDLE TEXTURE AND SPRITE ====================================
+    
+    animation_speed = FLOAT_SETTINGS["explosion_animation_speed"];
 
     if (machine) {
         
-        // Set animation speed
-        animation_speed = 0.085;
-
         sprite.setTexture(TextureManager::load(STRING_SETTINGS["explosion_texture"]));   // If we use same texture regardless who shot
 
         // Disecting explosion texture into animation-frames
@@ -33,9 +32,6 @@ Explosion::Explosion(sf::Vector2f spawn_pos, bool machine) : Static(spawn_pos), 
     }
 
     else {
-
-        // Set animation speed
-        animation_speed = 0.085;
 
         sprite.setTexture(TextureManager::load(STRING_SETTINGS["blood_texture"]));   // If we use same texture regardless who shot
 
