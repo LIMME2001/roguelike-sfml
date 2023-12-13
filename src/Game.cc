@@ -127,7 +127,7 @@ void Game::initialize_upgrade_state()
 	upgrades[0] = {"WD-40", "Increase the speed of the player.", 0, 0, 0};
 	upgrades[1]	= {"Magnet", "Increase XP pick-up radius.", 1, 0, 1};
 	upgrades[2]	= {"First Aid", "Get one heart back.", 2, 0, 2};
-	upgrades[3]	= {"More Guns", "Add one more bullet to every pull of the trigger", 3, 0, -1};
+	upgrades[3]	= {"More Guns", "Shoot more projectiles at once", 3, 0, -1};
 	upgrades[4]	= {"Faster Bullets", "Increase the bullet speed", 4, 0, -1};
 	upgrades[5]	= {"Rapid Fire", "Increase the fire rate", 5, 0, -1};
 }
@@ -156,15 +156,15 @@ void Game::load_new_game()
 // Returns true if an enemy should spawn
 bool Game::check_spawn_enemy()
 {
-	int minspawnfrequency {35};
-	int maxspawnsfrequency {200};
+	int minspawnfrequency {20};
+	int maxspawnfrequency {300};
 
 	Element* temp_element = elements.front();
 	Player* temp_player = dynamic_cast<Player*>(temp_element);
 
     int playerLevel = temp_player -> get_player_level();
 
-    int spawnfrequency = std::max(minspawnfrequency, maxspawnsfrequency - (playerLevel * 10));
+    int spawnfrequency = std::min(minspawnfrequency + (playerLevel * 30), maxspawnfrequency);
     int randomNum = rand() % 20000;
 
     if (randomNum < spawnfrequency) {
@@ -426,8 +426,8 @@ void Game::update(sf::RenderWindow& window)
 		if (check_spawn_enemy()) spawn_runner(elements.front()); // Spawn rate 1
 		if (std::rand() % 2 == 0)
 			if (check_spawn_enemy()) spawn_shooter(elements.front()); // Spawn rate 1/2
-		if (std::rand() % 3 == 0) 
-			if (check_spawn_enemy()) spawn_sprinter(elements.front()); // Spawn rate 1/3
+		if (std::rand() % 2 == 0) 
+			if (check_spawn_enemy()) spawn_sprinter(elements.front()); // Spawn rate 1/2
 
 		// Shoot if player holds left mouse button and can shoot
 		if ( sf::Mouse::isButtonPressed( sf::Mouse::Left )) {
