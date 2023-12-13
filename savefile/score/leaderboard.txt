@@ -1,4 +1,4 @@
-#l
+#Linusg
 l,389.17
 love,81.20
 love,74.61
@@ -7,8 +7,10 @@ love,60.47
 aaa,60
 love,50.98
 bbb,50
+Linusg,45.75
 s,43.20
 s,40.58
+LinusG,40.15
 ccc,40
 s,38.43
 lve,32.49
