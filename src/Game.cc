@@ -77,14 +77,18 @@ Game::~Game()
 	elements.clear();
 }
 
+//Initialize everything found in the upgrade state
 void Game::initialize_upgrade_state()
 {
 	std::string chars[9] = {"L", "e", "v", "e", "l", " ", "U", "p", "!"};
 	sf::Text temp_text{};
-	setup_menu_text(game_font, temp_text, sf::Color::Yellow, "Level Up!", INT_SETTINGS["window_height"]/7, "center", sf::Vector2f(INT_SETTINGS["window_width"]/2, INT_SETTINGS["window_height"]/5));
-	sf::FloatRect text_rect{temp_text.getGlobalBounds()};
 	int distance{5};
 
+	//Setup a temporary "Level Up!" text which is the baseline for the animated characters
+	setup_menu_text(game_font, temp_text, sf::Color::Yellow, "Level Up!", INT_SETTINGS["window_height"]/7, "center", sf::Vector2f(INT_SETTINGS["window_width"]/2, INT_SETTINGS["window_height"]/5));
+	sf::FloatRect text_rect{temp_text.getGlobalBounds()};
+
+	//Setup the "Level Up!" characters
 	setup_menu_text(game_font, upgrade_text[0], sf::Color::Yellow, chars[0], INT_SETTINGS["window_height"]/7, "topleft", sf::Vector2f(text_rect.left, text_rect.top));
 	for (int i = 1; i < 9; i++)
 	{	
@@ -94,6 +98,7 @@ void Game::initialize_upgrade_state()
 	}
 	text_height = upgrade_text[0].getGlobalBounds().top;
 
+	//Set the parameters for all the upgrade buttons
 	add_button(upgrade_button[0], sf::Vector2f(INT_SETTINGS["window_width"]/1.5f, INT_SETTINGS["window_width"]/12), "top", sf::Vector2f(text_rect.left + text_rect.width / 2.0f, text_rect.top  + text_rect.height+80), sf::Color::Yellow, 10, sf::Color{0,0,0, 200});
 	text_rect = upgrade_button[0].getGlobalBounds();
 	setup_menu_text(game_font, upgrade_text[9], sf::Color::Yellow, "WD-40", INT_SETTINGS["window_height"]/20, "topleft", sf::Vector2f(text_rect.left + text_rect.width/7, text_rect.top + 20));
@@ -108,7 +113,16 @@ void Game::initialize_upgrade_state()
 	text_rect = upgrade_button[2].getGlobalBounds();
 	setup_menu_text(game_font, upgrade_text[13], sf::Color::Yellow, "First Aid", INT_SETTINGS["window_height"]/20, "topleft", sf::Vector2f(text_rect.left + text_rect.width/7, text_rect.top + 20));
 	setup_menu_text(game_font, upgrade_text[14], sf::Color::Yellow, "Get one heart back.", INT_SETTINGS["window_height"]/30, "left", sf::Vector2f(text_rect.left + text_rect.width/7, text_rect.top + 3*(text_rect.height-20)/4));
+
+	initialize_upgrades();
+}
+
+//Initialize all the upgrades that can be found in the upgrade menu
+void Game::initialize_upgrades()
+{
+	sf::FloatRect text_rect;
 	
+	//Load images for the upgrade icons
 	upgrade_icon[0].setTexture(TextureManager::load("resources/images/WD40.png"));
 	upgrade_icon[1].setTexture(TextureManager::load("resources/images/magnet.png"));
 	upgrade_icon[2].setTexture(TextureManager::load("resources/images/firstaid.png"));
@@ -124,12 +138,13 @@ void Game::initialize_upgrade_state()
 		upgrade_icon[i].setPosition(INT_SETTINGS["window_width"]*2, INT_SETTINGS["window_height"]*2);
 	}
 
-	upgrades[0] = {"WD-40", "Increase the speed of the player.", 0, 0, 0};
-	upgrades[1]	= {"Magnet", "Increase XP pick-up radius.", 1, 0, 1};
-	upgrades[2]	= {"First Aid", "Get one heart back.", 2, 0, 2};
-	upgrades[3]	= {"More Guns", "Add one more bullet to every pull of the trigger", 3, 0, -1};
-	upgrades[4]	= {"Faster Bullets", "Increase the bullet speed", 4, 0, -1};
-	upgrades[5]	= {"Rapid Fire", "Increase the fire rate", 5, 0, -1};
+	//Determine the possible upgrades
+	upgrades[0] = {"WD-40", "Increase the speed of the player.", 0, 0};
+	upgrades[1]	= {"Magnet", "Increase XP pick-up radius.", 1, 1};
+	upgrades[2]	= {"First Aid", "Get one heart back.", 2, 2};
+	upgrades[3]	= {"More Guns", "Add one more bullet to every pull of the trigger", 3, -1};
+	upgrades[4]	= {"Faster Bullets", "Increase the bullet speed", 4, -1};
+	upgrades[5]	= {"Rapid Fire", "Increase the fire rate", 5, -1};
 }
 
 // Reads file with obstacles and adds them to the game
@@ -272,27 +287,7 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 	}
 
 	//Upgrade
-	if(upgrade_state && upgrade_time > 1.5)
-	{
-		
-		if (event.type == sf::Event::MouseButtonPressed)
-		{
-			sf::Vector2f mouse_pos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(window));
-
-			if (upgrade_button[0].getGlobalBounds().contains(mouse_pos))
-			{
-				get_upgrade(0);
-			}
-			if (upgrade_button[1].getGlobalBounds().contains(mouse_pos))
-			{
-				get_upgrade(1);
-			}
-			if (upgrade_button[2].getGlobalBounds().contains(mouse_pos))
-			{	
-				get_upgrade(2);
-			}
-		}
-	}
+	handle_upgrade_state(event, window);
 
 	if (event.type == sf::Event::KeyPressed)
 	{
@@ -320,6 +315,32 @@ void Game::handle(sf::Event& event, std::stack<State * > & states, sf::RenderWin
 	}
 }
 
+void Game::handle_upgrade_state(sf::Event& event, sf::RenderWindow& window)
+{
+	if(upgrade_state && upgrade_time > 1.5)
+	{
+		
+		if (event.type == sf::Event::MouseButtonPressed)
+		{
+			sf::Vector2f mouse_pos = static_cast<sf::Vector2f>(sf::Mouse::getPosition(window));
+
+			if (upgrade_button[0].getGlobalBounds().contains(mouse_pos))
+			{
+				get_upgrade(0);
+			}
+			if (upgrade_button[1].getGlobalBounds().contains(mouse_pos))
+			{
+				get_upgrade(1);
+			}
+			if (upgrade_button[2].getGlobalBounds().contains(mouse_pos))
+			{	
+				get_upgrade(2);
+			}
+		}
+	}
+}
+
+//reset the timer, volume and upgrade_state
 void Game::reset_after_upgrade()
 {
 	upgrade_state = false;
@@ -327,6 +348,7 @@ void Game::reset_after_upgrade()
 	gametime.restart();
 }
 
+//Get the upgrade which button has been pressed if possible
 void Game::get_upgrade(int button_i)
 {
 	for(int i{0}; i < number_of_upgrades; i++)
@@ -337,13 +359,11 @@ void Game::get_upgrade(int button_i)
 			{
 				static_cast<Player*>(elements.front()) -> upgrade_speed();
 				reset_after_upgrade();
-				upgrades[i].amount += 1;
 			}
 			else if(upgrades[i].name == "Magnet")
 			{
 				static_cast<Player*>(elements.front()) -> upgrade_pickup_radius();
 				reset_after_upgrade();
-				upgrades[i].amount += 1;
 			}
 			else if(upgrades[i].name == "First Aid")
 			{
@@ -351,7 +371,6 @@ void Game::get_upgrade(int button_i)
 				{	
 					static_cast<Player*>(elements.front()) ->update_health(1);
 					reset_after_upgrade();
-					upgrades[i].amount += 1;
 				}
 			}
 			else if(upgrades[i].name == "More Guns")
@@ -360,45 +379,48 @@ void Game::get_upgrade(int button_i)
 				{	
 					static_cast<Player*>(elements.front()) -> upgrade_projectile_state();
 					reset_after_upgrade();
-					upgrades[i].amount += 1;
 				}
 			}
 			else if(upgrades[i].name == "Faster Bullets")
 			{
 				static_cast<Player*>(elements.front()) -> upgrade_projectile_speed();
 				reset_after_upgrade();
-				upgrades[i].amount += 1;
 			}
 			else if(upgrades[i].name == "Rapid Fire")
 			{
 				static_cast<Player*>(elements.front()) -> upgrade_attack_speed();
 				reset_after_upgrade();
-				upgrades[i].amount += 1;
 			}
 		}
 	}
 }
 
+//Randomize the upgrades which will be avalible in each upgrade button
 void Game::update_upgrade_buttons()
 {		
 	int index_array[number_of_upgrades];
-
+	sf::FloatRect text_rect;
+	
+	//Reset the upgrades shown and create an array with all the upgrade indexes
 	for(int i{0}; i < number_of_upgrades; ++i)
 	{
 		upgrade_icon[i].setPosition(INT_SETTINGS["window_width"]*2, INT_SETTINGS["window_height"]*2);
 		upgrades[i].button_index = -1;
 		index_array[i] = i;
 	}
-
+	
+	//Randomize the position of upgrade indexes in the index_array
 	size_t array_size = sizeof(index_array) / sizeof(index_array[0]);
 	std::random_device rd;
 	std::mt19937 gen(rd());
 	std::shuffle(index_array, index_array + array_size, gen);
 
+	//Update which random upgrades will be showed on each button
 	upgrades[index_array[0]].button_index = 0;
 	upgrades[index_array[1]].button_index = 1;
 	upgrades[index_array[2]].button_index = 2;
 
+	//Update the strings and pictures in the upgrade buttons
 	upgrade_text[9].setString(upgrades[index_array[0]].name);
 	upgrade_text[10].setString(upgrades[index_array[0]].description);
 
@@ -407,8 +429,6 @@ void Game::update_upgrade_buttons()
 
 	upgrade_text[13].setString(upgrades[index_array[2]].name);
 	upgrade_text[14].setString(upgrades[index_array[2]].description);
-	
-	sf::FloatRect text_rect;
 	
 	for(int i = 0; i < 3; i++)
 	{
@@ -614,6 +634,8 @@ void Game::update(sf::RenderWindow& window)
 	}
 }
 
+
+
 void Game::render(sf::RenderWindow & window)
 {
 	// Clear screen
@@ -658,7 +680,6 @@ void Game::render(sf::RenderWindow & window)
 			window.draw(upgrade_i);
 		}
 	}
-	
 
 	// If we have lost
 	else if (game_over)

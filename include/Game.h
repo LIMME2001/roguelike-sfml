@@ -9,7 +9,7 @@
 #include <SFML/Audio.hpp>
 #include "Player.h"
 
-struct Upgrades{std::string name; std::string description; int index; int amount; int button_index;};
+struct Upgrades{std::string name; std::string description; int index; int button_index;};
 
 class Game : public State
 {
@@ -31,6 +31,8 @@ public:
 	void reset_after_upgrade();
 	void get_upgrade(int button_i);
 	void update_upgrade_buttons();
+	void initialize_upgrades();
+	void handle_upgrade_state(sf::Event& event, sf::RenderWindow& window);
 
 private:
 	float time_alive;
