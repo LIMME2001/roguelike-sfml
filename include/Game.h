@@ -36,6 +36,7 @@ public:
 	void update_upgrade_state();
 	void render_upgrade_state(sf::RenderWindow& window);
 	void update_xp_bar();
+	float update_time_text();
 
 private:
 	float time_alive;

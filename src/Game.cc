@@ -518,15 +518,7 @@ void Game::update(sf::RenderWindow& window)
 			}
 		}
 
-		// Update time text
-		time_alive += gametime.restart().asSeconds();
-		float t = std::ceil(time_alive * 100) / 100;
-		std::stringstream stream;
-		stream << std::fixed << std::setprecision(2) << t;
-
-		std::string time_string = stream.str() + "s";
-		update_text(time_text, time_string, "top", sf::Vector2f(INT_SETTINGS["window_width"] / 2, 0));
-
+		float t = update_time_text();
 		update_xp_bar();
 
 		game_over = elements.front()->is_removed();
@@ -562,7 +554,6 @@ void Game::update(sf::RenderWindow& window)
 						data.push_back({username.erase(0, 1), std::to_string(t).substr(0,std::to_string(t).size()-4)});
 					}
 					data.push_back(row);
-					
 				}
 			}
 			if (!done)
@@ -598,10 +589,8 @@ void Game::update(sf::RenderWindow& window)
 					if (elements.at(i) -> get_index() != 3) { machine = true; }
 					else { machine = false;  }
 
-					elements.push_back( new Explosion(elements.at(i) -> get_pos(), machine) );
-					
+					elements.push_back( new Explosion(elements.at(i) -> get_pos(), machine) );	
 				}
-				
 				std::swap(elements.at(i), elements.back());
 				delete elements.back();
 				elements.pop_back();
@@ -618,15 +607,30 @@ void Game::update(sf::RenderWindow& window)
 	}
 }
 
+//Update the Xp bar and Lvl text
 void Game::update_xp_bar()
 {
-	// Update xp text
+	// Update Lvl text
 	std::string xp_string = "LV " + std::to_string(dynamic_cast<Player*>(elements.front())->get_player_level());
 	update_text(xp_text, xp_string, "topright", sf::Vector2f(INT_SETTINGS["window_width"] - xp_bar[0].getOutlineThickness()*3, xp_bar[0].getGlobalBounds().height + 5));
 
 	// Update xp bar
 	sf::FloatRect bar_rect{xp_bar[1].getGlobalBounds()};
 	update_button(xp_bar[2], sf::Vector2f(bar_rect.width*(dynamic_cast<Player*>(elements.front())->xp_collected_this_level())/(dynamic_cast<Player*>(elements.front())->xp_needed()), bar_rect.height), "topleft", sf::Vector2f(bar_rect.left, bar_rect.top));
+}
+
+float Game::update_time_text()
+{
+	// Update time text
+	time_alive += gametime.restart().asSeconds();
+	float t = std::ceil(time_alive * 100) / 100;
+	std::stringstream stream;
+	stream << std::fixed << std::setprecision(2) << t;
+
+	std::string time_string = stream.str() + "s";
+	update_text(time_text, time_string, "top", sf::Vector2f(INT_SETTINGS["window_width"] / 2, 0));
+
+	return t;
 }
 
 //Update animation for text and background for upgrade state
