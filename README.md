@@ -22,7 +22,7 @@ sudo apt-get install libsfml-dev
 
 Clone the project, cd to directory, make, run game.
 ```
-git@gitlab.liu.se:TDDC76-2023-PRA1/Isak-3.git
+git clone git@gitlab.liu.se:TDDC76-2023-PRA1/Isak-3.git
 cd Isak-3
 make
 ./play
